@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch phong thuỷ</title>
+<meta name="claude:search" content="Ứng dụng lịch phong thuỷ tiếng Việt: xem ngày âm, can chi, hoàng đạo, trực, 28 tú, sao Ngọc Hạp và giờ tốt. Nhập giới tính, ngày giờ sinh của bất kỳ ai để xem cung mệnh, hạn năm, hướng nhà theo la bàn Bát Trạch, hợp tuổi; chọn ngày giờ cụ thể cho khai trương, cưới hỏi, động thổ. Mỗi phần có kết luận tốt, xấu, nên và không nên kèm lý do. Giống lịch vạn sự kèm la bàn.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c2940">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Phong thuỷ">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#15120d);--card:light-dark(#fffdf7,#1f1a13);--ink:light-dark(#2a2118,#f1e8d6);--mute:light-dark(#7a6c57,#b8a98e);--jade:light-dark(#2e6b52,#82d1ab);--red:light-dark(#b23a2a,#ff8f7c);--bad:light-dark(#b23a2a,#ff8f7c);--gold:light-dark(#b98a2a,#e2b65a);--goldbg:light-dark(#f3dc96,#4d3c1b);--goldsoft:light-dark(#faf0cf,#2c2416);--line:light-dark(#e4d8bf,#3a3226);--okbg:light-dark(#e9f2ea,#16291f);--badbg:light-dark(#f8e7df,#341b15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-family:"Noto Serif",Georgia,serif;font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);color:var(--ink)}
+h3{font-size:18px}
+.band{padding:clamp(20px,3.5vw,40px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,select,input{font:inherit;font-size:16px}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--jade);color:light-dark(#fff,#0f241a);font-weight:700;cursor:pointer}
+button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;margin:2px 4px 2px 0;border:1px solid var(--line);background:var(--card)}
+.chip.t{color:var(--jade);border-color:currentColor}.chip.x{color:var(--bad);border-color:currentColor}
+.card{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.k{font-size:14px;color:var(--mute)}.v{font-weight:700}
+small,.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--bg)}
+.appbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center}
+.brand h1{font-size:clamp(22px,3vw,28px);color:var(--jade)}
+.pick{display:flex;gap:8px;flex-wrap:wrap}.pick>div{width:170px}
+.hero{display:grid;gap:16px 20px;grid-template-columns:minmax(0,200px) minmax(0,1fr);grid-template-areas:"sheet cal" "info cal";align-items:start;padding:8px 0 4px}
+.hero .sheet{grid-area:sheet}.hero .info{grid-area:info}.hero .mcal{grid-area:cal}
+.mcal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 6px 18px -12px #6b4e1a}
+.mcal .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.mcal .mh b{font-family:"Noto Serif",Georgia,serif;font-size:18px;text-align:center;flex:1}
+.mcal .mh button{min-height:40px;width:44px;padding:0;border-radius:12px;font-size:20px}
+.mcal .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mcal .wdh{font-size:12px;font-weight:700;color:var(--mute);text-align:center;padding:2px 0}
+.mcal .c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:10px;min-height:52px;padding:4px 2px;font-weight:700;color:#fff;line-height:1.1;width:100%}
+.mcal .c .s{font-size:17px}.mcal .c .l{font-size:11px;font-weight:500;opacity:.9}.mcal .c .p{font-size:10px;font-weight:500;opacity:.85}
+.mcal .c.tot{background:#2e6b52}.mcal .c.kha{background:#4f7f3f}.mcal .c.trung{background:#8a6316}.mcal .c.xau{background:#a83426}
+.mcal .c.o{opacity:.35}
+.mcal .c[aria-current=date]{outline:3px solid var(--ink);outline-offset:1px}
+.mcal .c.td .s{text-decoration:underline}
+.mcal .lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--mute)}.mcal .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.mcal .best{margin:8px 0 0;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,150px) minmax(0,1fr);grid-template-areas:"sheet info" "cal cal"}.mcal .c{min-height:46px}.mcal .c .s{font-size:15px}}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 6px 18px -12px #6b4e1a}
+.sheet .top{background:#2e6b52;color:#fff;font-weight:700;padding:8px;font-size:15px}
+.sheet .sd{font-family:"Noto Serif",Georgia,serif;font-size:clamp(72px,14vw,104px);font-weight:700;line-height:1;margin:10px 0 0;color:var(--ink)}
+.sheet .wd{font-weight:700;color:var(--mute);padding-bottom:10px}
+.lsheet{border-top:1px dashed var(--gold);margin:0 12px;padding:10px 0 14px;line-height:1.35}
+.lsheet b{display:block;font-family:"Noto Serif",Georgia,serif;font-size:clamp(28px,5vw,36px);color:var(--jade)}
+.lsheet div{font-weight:700;font-size:15px}.lsheet .k{font-weight:400;font-size:13px}
+.info{display:grid;gap:12px;align-content:start}
+.lun{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lun b{font-family:"Noto Serif",Georgia,serif;font-size:clamp(34px,6vw,48px);color:var(--jade);line-height:1}
+.lun span{font-weight:700}
+.seal{display:inline-grid;place-items:center;border:2px solid var(--red);color:var(--red);font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:15px;padding:4px 12px;border-radius:6px;transform:rotate(-3deg)}
+.seal.ok{border-color:var(--jade);color:var(--jade)}
+.verdict{border-left:5px solid var(--gold);background:var(--card);border-radius:12px;padding:10px 14px;line-height:1.45}.verdict b{display:block;font-family:"Noto Serif",Georgia,serif;font-size:clamp(18px,2.6vw,24px)}.verdict.tot,.verdict.kha{border-color:var(--jade)}.verdict.xau{border-color:var(--bad)}.verdict span{display:block;font-size:15px}.verdict .sc{font-weight:800;font-size:18px}@media(max-width:600px){.verdict .hl2{display:none}.verdict b{font-size:24px}}
+.facts{display:block}
+.facts>div{border-top:1px solid var(--gold);padding-top:6px}
+[hidden]{display:none!important}
+.facts .v{font-size:15px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:14px}.sheet .sd{font-size:64px}.pick>div{width:calc(50% - 4px)}.pick{width:100%}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 max(4vw,16px)}
+nav a{flex:none;display:flex;gap:6px;align-items:center;padding:12px 14px;color:var(--mute);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;min-height:44px}
+nav a svg{width:20px;height:20px;flex:none}
+nav a[aria-current=true]{border-color:var(--jade);color:var(--jade)}
+@media(max-width:760px){
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 16px -12px #6b4e1a}
+  nav .wrap{padding:0;gap:0;overflow:hidden}
+  nav a{flex:1 1 0;flex-direction:column;gap:2px;padding:8px 2px 6px;font-size:12px;border-bottom:0;border-top:3px solid transparent;text-align:center}
+  nav a[aria-current=true]{border-top-color:var(--jade);background:var(--goldsoft)}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<header>
+  <div class="appbar">
+    <div class="brand"><svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true"><circle r="16" fill="var(--goldbg)" stroke="var(--gold)"/><circle r="10" fill="none" stroke="var(--gold)"/><path d="M0 -13 L3 0 L-3 0Z" fill="var(--red)"/><path d="M0 13 L3 0 L-3 0Z" fill="var(--ink)"/></svg><h1>Lịch phong thuỷ</h1></div>
+    <span class="bar-t" id="bar-t"></span>
+  </div>
+</header>
+<div id="scrim" aria-hidden="true"></div>
+
+<nav aria-label="Mục"><div class="wrap" id="tabs">
+  <a href="#hom-nay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="nl">Xem ngày giờ</span><span class="ns">Ngày giờ</span></a>
+  <a href="#ho-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Xem tuổi</a>
+  <a href="#nha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 5.5l2 6.5-2 6.5-2-6.5z" fill="currentColor" fill-opacity=".25"/></svg><span class="nl">Xem hướng</span><span class="ns">Hướng</span></a>
+  <a href="#hop-tuoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg><span class="nl">Xem tuổi hợp</span><span class="ns">Tuổi hợp</span></a>
+  <a href="#lo-ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5"/></svg>Lỗ Ban</a>
+  <a href="#danh-ba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg>Danh bạ</a>
+</div></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+.ns{display:none}@media(max-width:760px){.nl{display:none}.ns{display:inline}}
+.concl{border-radius:18px;padding:18px;margin:16px 0;border:1px solid var(--line);background:var(--card);border-left:6px solid var(--gold)}
+.concl.tot{border-left-color:var(--jade);background:var(--okbg)}.concl.kha{border-left-color:var(--jade)}
+.concl.xau{border-left-color:var(--bad);background:var(--badbg)}.concl.trung{border-left-color:var(--gold)}
+.concl .hl{font-family:"Noto Serif",Georgia,serif;font-size:clamp(18px,2.2vw,22px);font-weight:700;margin:0 0 12px;line-height:1.35}
+.concl .tag{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:1px 8px;margin-bottom:8px;color:light-dark(#fff,#1a140c);background:var(--mute)}
+.concl.tot .tag,.concl.kha .tag{background:var(--jade)}.concl.xau .tag{background:var(--bad)}.concl.trung .tag{background:var(--gold)}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.cols h4{margin:0 0 6px;font-size:15px}
+.cols ul{margin:0;padding-left:18px}.cols li{margin-bottom:6px}
+.cols li span{display:block;font-size:13px;color:var(--mute)}
+.c-tot h4,.c-nen h4{color:var(--jade)}.c-xau h4,.c-kn h4{color:var(--bad)}
+.gio{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+.gio button{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);color:var(--ink);font-weight:400;line-height:1.4;min-height:44px}
+.gio button.on{border:2px solid var(--jade)}
+.gio button[aria-pressed=true]{background:#2e6b52;color:#fff;border-color:#2e6b52}.gio button[aria-pressed=true] .note{color:#d7eadf}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:761px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{--tc:#4a3f33;display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--tc);background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(0,0,0,.08));color:#fff;border:0;border-radius:16px;padding:12px 14px 14px;min-height:100px;font-weight:400;width:100%;box-shadow:0 6px 14px -10px rgba(0,0,0,.6);transition:transform .15s}
+.tile:hover{transform:translateY(-1px)}
+.tile .tl{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:6px;opacity:.92;text-transform:uppercase;letter-spacing:.02em}
+.tile .tv{font-weight:700;font-size:16px;line-height:1.35}
+.tile.none.c-blue{--tc:#2f5d8a}.tile.none.c-plum{--tc:#6d3f74}.tile.none.c-ink{--tc:#4a3f33}.tile.none.c-jade{--tc:#2e6b52}.tile.none.c-gold{--tc:#8a6316}.tile.none.c-red{--tc:#a33a2a}
+.tile.tot{--tc:#2e6b52}.tile.kha{--tc:#4f7f3f}.tile.trung{--tc:#8a6316}.tile.xau{--tc:#a83426}
+.tile[aria-expanded=true]{outline:3px solid var(--ink);outline-offset:2px}
+.tile.flat{min-height:0}
+.qform{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:end;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0 18px;box-shadow:0 6px 18px -14px #6b4e1a}
+.qform .full{grid-column:1/-1}
+.qform .go{display:flex;flex-wrap:wrap;gap:8px}
+.qform .go button[type=submit]{flex:1 1 200px;font-size:17px;min-height:50px}
+.pp{display:grid;gap:10px;grid-column:1/-1}.ppn{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));background:var(--goldsoft);border-radius:12px;padding:12px}
+@media(max-width:600px){.ppn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tip{margin:6px 0 10px}
+.dbl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.dbi{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--jade);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.dbi b{font-size:17px}.dbi .acts{display:flex;gap:8px;flex-wrap:wrap}.dbi .acts button{min-height:36px;padding:4px 14px;font-size:14px}
+.ppn .y{grid-column:auto}
+.ppsum{font-size:14px;color:var(--mute);margin:0}
+.cpbest{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.cpbest h4{margin:0 0 8px;font-size:15px}.cpbest ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.cpbest li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.cpbest i{width:16px;height:16px;border-radius:4px;display:block}
+.cpbest .now{margin:10px 0 0;font-weight:700}
+.fmsg{color:var(--bad);font-weight:700;margin:0}.fmsg:empty{display:none}
+#tile-panels .panel{margin-top:14px}
+.tp>h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tp>h3 button{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5);min-height:32px;padding:2px 12px;font-size:14px;border-radius:999px;width:auto}
+.subh{margin:22px 0 8px;font-family:"Noto Serif",Georgia,serif;font-size:18px}
+.panel{border-radius:18px;margin:20px 0;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.panel>h3{padding:10px 16px;margin:0;color:#fff;font-size:17px}
+.panel>.pb{padding:16px}
+.p-gold{border-color:var(--gold);background:var(--goldsoft)}.p-gold>h3{background:#a5781c}
+.p-jade{border-color:#2e6b52;background:var(--okbg)}.p-jade>h3{background:#2e6b52}
+.xs{--pc:#2e6b52;border:1px solid color-mix(in srgb,var(--pc) 45%,var(--line));background:color-mix(in srgb,var(--pc) 7%,var(--card));scroll-margin-top:12px}
+@media(min-width:761px){.xs{scroll-margin-top:72px}}
+.xs>h3{background:var(--pc)}
+.xs.c-gold{--pc:#a5781c}.xs.c-red{--pc:#a33a2a}.xs.c-blue{--pc:#2f5d8a}.xs.c-plum{--pc:#6d3f74}.xs.c-ink{--pc:#4a3f33}
+.xs .intro{margin:0 0 10px;font-size:14px;color:var(--mute)}
+details.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details.ex>summary{list-style:none;display:grid;grid-template-columns:12px minmax(0,1fr) 20px;gap:4px 10px;align-items:center;padding:10px 12px;cursor:pointer;min-height:44px}
+details.ex>summary::-webkit-details-marker{display:none}
+details.ex>summary .lb{font-size:13px;color:var(--mute);grid-column:2}
+details.ex>summary .vl{font-weight:700;grid-column:2;line-height:1.35}
+details.ex>summary .dot{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--line)}
+details.ex>summary .chev{grid-row:1/3;grid-column:3;color:var(--mute);transition:transform .2s}
+details.ex[open]>summary .chev{transform:rotate(180deg)}
+details.ex[open]>summary{border-bottom:1px dashed var(--line)}
+details.ex>summary .dot.tot{background:var(--jade)}details.ex>summary .dot.kha{background:#6f9e57}details.ex>summary .dot.trung{background:var(--gold)}details.ex>summary .dot.xau{background:var(--bad)}
+details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-height:1.55}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;align-items:center}
+.jump a{font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.jump .ex-all{font-size:14px;padding:6px 14px;min-height:36px;border-radius:999px;width:auto}
+@media (prefers-reduced-motion:reduce){details.ex>summary .chev{transition:none}}
+.hd-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.hd-card>h4{margin:0 0 10px;font-family:"Noto Serif",Georgia,serif;font-size:19px}
+.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.sbs{display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.sb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
+.sb .bar{grid-column:1/-1}.sb b{white-space:nowrap}
+.sbb{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;font-weight:400;width:100%}.sbb[aria-pressed=true]{border:2px solid #6d3f74}
+</style>
+<main>
+<section class="view band" id="v-hom-nay"><div class="wrap">
+  <h2>Xem ngày giờ</h2>
+  <form class="qform" id="f-day">
+    <div class="pp" id="dn"></div>
+    <input type="hidden" id="d"><input type="hidden" id="dt">
+    <p class="ppsum full">Lịch tháng sẽ tô màu ngày tốt xấu theo tuổi này. Bấm vào một ngày để xem ngày đó, bấm vào một giờ để xem chi tiết giờ.</p>
+    <div class="go"><button type="submit" id="d-go">Xem lịch</button></div>
+  </form>
+  <div id="day-res" hidden>
+    <div class="hero">
+      <div class="sheet"><div class="top" id="sm"></div><div class="sd" id="sd"></div><div class="wd" id="lsub"></div>
+        <div class="lsheet"><div class="k">Âm lịch</div><b id="ld"></b><div id="lday"></div><div id="lm"></div><div id="ly"></div></div></div>
+      <div class="info">
+        <div><span id="hd" class="seal"></span> <span id="hdn" style="font-weight:700;margin-left:6px"></span></div>
+        <div class="facts" id="facts"></div>
+      </div>
+      <div class="mcal" id="mcal"></div>
+    </div>
+    <p class="note tip">Bấm vào từng ô để xem chi tiết.</p>
+    <div class="tiles" id="day-tiles"></div>
+    <div id="day-panels">
+    <section class="panel xs c-gold tp" id="tp-day-tong" data-static hidden><h3 tabindex="-1">Đánh giá chung<button type="button" class="tp-x">Đóng</button></h3><div class="pb"><div id="day-c"></div></div></section>
+    <section class="panel xs c-jade tp" id="tp-day-gio" data-static hidden><h3 tabindex="-1">Giờ trong ngày<button type="button" class="tp-x">Đóng</button></h3><div class="pb">
+      <p class="intro">Bấm vào một khung giờ để xem chi tiết giờ đó. Viền xanh: hoàng đạo, tốt theo Lý Thuần Phong và không xung tuổi người xem.</p>
+      <div class="gio" id="gio"></div>
+      <div id="gio-d"></div>
+    </div></section>
+    <section class="panel xs c-plum tp" id="tp-day-viec" data-static hidden><h3 tabindex="-1">Việc nên làm<button type="button" class="tp-x">Đóng</button></h3><div class="pb">
+      <p class="intro">Điểm từng việc trong ngày (thang 100: từ 75 tốt, 60–74 khá, 45–59 trung bình, dưới 45 nên tránh). Bấm vào một việc để xem giải thích chi tiết cho việc đó.</p>
+      <div id="day-acts"></div>
+      <div id="x-chon" style="scroll-margin-top:72px">
+      <h4 class="subh" id="c-head"></h4>
+      <select id="c-act" hidden aria-hidden="true"></select><input type="hidden" id="c-time" value="09:00"><input type="hidden" id="c-n" value="30">
+      <div id="m-c"></div>
+      <div class="hd-card" id="m-info" style="margin-top:0"></div>
+      <h4 class="subh" id="c-list-t">Ngày tốt hơn</h4>
+      <div id="c-list"></div>
+      </div>
+    </div></section>
+    <div id="day-dyn"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>.people{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.people button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;min-height:38px;padding:4px 14px}
+.people button[aria-pressed=true]{border:2px solid var(--jade);color:var(--jade);font-weight:800;background:var(--okbg)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%}</style>
+<section class="view band" id="v-ho-so"><div class="wrap">
+  <h2>Xem tuổi</h2>
+  <form class="qform" id="f-prof">
+    <div class="pp" id="pr"></div>
+    <div><label for="p-y">Xem hạn năm (âm lịch)</label><input type="number" id="p-y" min="1900" max="2100" inputmode="numeric"></div>
+    <div class="go"><button type="submit">Xem tuổi</button></div>
+  </form>
+  <div id="prof-res" hidden>
+    <p class="note tip" id="prof-t"></p>
+    <div class="tiles" id="prof-tiles"></div>
+    <div id="prof-panels"><div id="prof-dyn"></div></div>
+  </div>
+</div></section>
+
+<style>.row summary{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;gap:12px;align-items:center;padding:10px 0;cursor:pointer;min-height:44px}
+.row{border-bottom:1px solid var(--line)}
+.checks{display:flex;flex-wrap:wrap;gap:8px 16px}.checks label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:15px;min-height:32px}.checks input{width:auto;min-height:0}</style>
+
+<style>.compass{display:grid;gap:24px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.compass{grid-template-columns:minmax(0,1fr)}}
+svg text{font-family:inherit}
+.read{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:center}
+.read b{font-size:clamp(56px,11vw,88px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.read span{font-size:24px;font-weight:800;color:var(--jade)}
+.read b{font-family:"Noto Serif",Georgia,serif}
+.tilt{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:99px;padding:6px 16px 6px 6px;width:max-content;max-width:100%;margin:8px auto}
+.tilt svg{flex:none}.tilt.bad b{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:360px}
+.ps div{border-radius:8px;padding:8px;text-align:center;background:var(--goldsoft);border:1px solid var(--line);font-size:14px}
+.ps b{display:block;font-size:22px}.ps .w{background:var(--badbg)}.ps .g{background:var(--okbg)}.ps .m{outline:3px solid var(--ink);outline-offset:-3px}.ps small{display:block;font-size:11px;color:var(--mute)}</style>
+<section class="view band" id="v-nha"><div class="wrap">
+  <h2>Xem hướng</h2>
+  <form class="qform" id="f-nha">
+    <div class="pp" id="hn"></div>
+    <div><label for="n-obj">Bạn muốn xem</label><select id="n-obj">
+      <option value="nha">Nhà ở (hướng cửa chính)</option><option value="van_phong">Văn phòng, trụ sở, chi nhánh</option><option value="cua_hang">Cửa hàng, quầy kinh doanh</option>
+      <option value="ban_lam_viec">Bàn làm việc (hướng ngồi)</option><option value="giuong">Giường ngủ (hướng đầu giường)</option><option value="bep">Bếp nấu</option>
+      <option value="ban_tho">Bàn thờ</option><option value="phong">Vị trí một phòng trong nhà</option></select></div>
+    <div><label for="n-date">Xem phi tinh cho ngày</label><input type="date" id="n-date"></div>
+    <div class="full compass">
+      <div>
+        <div class="read"><b id="cp-deg">135°</b><span id="cp-dir">Đông Nam</span></div>
+        <p class="note" style="text-align:center;margin:0" id="cp-son"></p>
+        <div class="tilt" id="cp-tilt" hidden><svg width="40" height="40" viewBox="-20 -20 40 40"><circle r="18" fill="none" stroke="var(--line)"/><circle r="6" fill="none" stroke="var(--line)"/><circle id="cp-bub" r="5" fill="var(--gold)"/></svg><div><b id="cp-tv">Nghiêng 0°</b><br><span class="note">giữ máy nằm phẳng</span></div></div>
+        <svg id="cp" viewBox="-175 -185 350 360" role="img" aria-label="La bàn 24 sơn" style="width:100%;max-width:420px;display:block;margin:auto"></svg>
+        <div class="btns"><button type="button" id="cp-live">Bật la bàn trực tiếp</button><button type="button" class="ghost" id="cp-cap">Chốt lần đo</button><button type="button" class="ghost" id="cp-clr">Xoá các lần đo</button></div>
+        <p class="note" id="cp-msg" style="text-align:center"></p>
+        <div id="cp-best" class="cpbest"></div>
+      </div>
+      <div>
+        <div class="grid" style="align-items:end">
+          <div><label for="n-degv">Số độ (nhập tay)</label><input type="number" id="n-degv" min="0" max="360" step="0.5" value="135"></div>
+          <div><label for="n-3">Các lần đo đã chốt</label><input id="n-3" placeholder="134, 136, 135.5"></div>
+        </div>
+        <input type="range" id="n-deg" min="0" max="359.5" step="0.5" value="135" style="padding:0;margin-top:8px" aria-label="Kéo chỉnh độ hướng">
+        <p class="note" id="n-how" style="margin:10px 0 0"></p>
+        <div class="go" style="margin-top:12px"><button type="submit">Xem hướng</button></div>
+      </div>
+    </div>
+  </form>
+  <div id="nha-res" hidden>
+    <p class="note tip" id="n-who"></p>
+    <div class="tiles" id="nha-tiles"></div>
+    <div id="nha-panels"><div id="nha-dyn"></div></div>
+  </div>
+</div></section>
+
+<section class="view band" id="v-hop-tuoi"><div class="wrap">
+  <h2>Xem tuổi hợp</h2>
+  <form class="qform" id="f-hop">
+    <div><label for="h-rel">Mối quan hệ</label><select id="h-rel"><option value="vo_chong">Vợ chồng, người yêu</option><option value="doi_tac">Đối tác làm ăn</option><option value="cap_tren">Cấp trên – cấp dưới</option><option value="dong_nghiep">Đồng nghiệp, bạn bè</option><option value="gia_dinh">Cha mẹ – con cái</option></select></div>
+    <div class="pp" id="h1"></div>
+    <div class="pp" id="h2"></div>
+    <div class="go"><button type="submit">Xem tuổi hợp</button></div>
+  </form>
+  <div id="hop-res" hidden>
+    <p class="note tip">Bấm vào từng ô để xem chi tiết.</p>
+    <div class="tiles" id="hop-tiles"></div>
+    <div id="hop-panels"><div id="hop-dyn"></div></div>
+  </div>
+</div></section>
+
+<section class="view band" id="v-danh-ba"><div class="wrap">
+  <h2>Danh bạ</h2>
+  <p class="note" style="margin:6px 0 0">Lưu sẵn những người hay xem (gia chủ, vợ, chồng, con, bố mẹ, đối tác…). Ở các tab xem, chọn tên là dùng được ngay, không phải nhập lại.</p>
+  <form class="qform" id="f-db">
+    <div><label for="db-name">Tên gọi / vai trò</label><input id="db-name" list="db-roles" autocomplete="off" placeholder="Ví dụ: Gia chủ, Vợ, Con trai"><datalist id="db-roles"><option value="Gia chủ"><option value="Vợ"><option value="Chồng"><option value="Con trai"><option value="Con gái"><option value="Bố"><option value="Mẹ"><option value="Đối tác"><option value="Sếp"><option value="Đồng nghiệp"></datalist></div>
+    <div><label for="db-g">Giới tính</label><select id="db-g"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
+    <div><label for="db-y">Năm sinh</label><input type="number" id="db-y" min="1900" max="2100" inputmode="numeric" placeholder="Ví dụ 1985"></div>
+    <div><label for="db-d">Ngày sinh (nếu biết)</label><select id="db-d"></select></div>
+    <div><label for="db-m">Tháng sinh (nếu biết)</label><select id="db-m"></select></div>
+    <div><label for="db-t">Giờ sinh (nếu biết)</label><input type="time" id="db-t"></div>
+    <div class="go"><button type="submit" id="db-save">Lưu</button><button type="button" class="ghost" id="db-clear">Nhập mới</button></div>
+  </form>
+  <p class="note" id="db-msg" role="status"></p>
+  <div id="db-list" class="dbl"></div>
+</div></section>
+
+<section class="view band" id="v-lo-ban"><div class="wrap">
+  <h2>Thước Lỗ Ban</h2>
+  <form class="qform" id="f-lb">
+    <div><label for="lb-mm">Kích thước cần xem (mm)</label><input type="number" id="lb-mm" value="810" min="1"></div>
+    <div class="go"><button type="submit">Xem kích thước</button></div>
+  </form>
+  <div id="lb-res" hidden>
+    <div id="lb-c"></div>
+    <div id="lb-out" class="grid"></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.
+</div></footer>
+
+<script type="module">
+import * as P from './core.js';
+{
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+const todayStr = () => { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; };
+const nowTime = () => { const t = new Date(); return `${pad(t.getHours())}:${pad(t.getMinutes())}`; };
+const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return { day: d, month: m, year: y }; };
+const WD = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const TONE = { tot: 'Tốt', kha: 'Khá', trung: 'Trung bình', xau: 'Xấu' };
+const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+// ---- danh sách người ----
+let S = store.get('ptp2');
+if (!S) S = { people: [], ui: {} };
+S.ui ||= {}; S.ui.q ||= {}; S.ui.tile ||= {};
+for (const x of S.people) if (!x.year) x.year = +String(x.birth || '').slice(0, 4) || 1990; // dữ liệu cũ
+const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const save = () => store.set('ptp2', S);
+const fmtDate = (s) => s.split('-').reverse().join('/');
+/** người: { name, gender, year, birth (yyyy-mm-dd hoặc ''), time } */
+function toProfile(x) {
+  if (x.birth) {
+    const hour = x.time ? +x.time.slice(0, 2) : undefined;
+    return P.buildProfile({ name: x.name, gender: x.gender, birth: { ...parse(x.birth), hour } });
+  }
+  return P.buildProfile({ name: x.name, gender: x.gender, birth: { day: 1, month: 1, year: +x.year }, yearOnly: true });
+}
+const desc = (x) => `${x.gender === 'nam' ? 'Nam' : 'Nữ'}, ${x.birth ? 'sinh ' + fmtDate(x.birth) + (x.time ? ' lúc ' + x.time : '') : 'năm sinh ' + x.year}`;
+
+// ---- ô chọn người dùng chung: nhập trực tiếp hoặc chọn người đã lưu ----
+const PP_LABEL = { dn: 'Người xem', pr: 'Người cần xem', hn: 'Tính theo tuổi', h1: 'Người thứ nhất', h2: 'Người thứ hai' };
+const PP_KEYS = ['dn', 'pr', 'hn', 'h1', 'h2'];
+const DAY_OPTS = '<option value="">—</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+const MON_OPTS = '<option value="">—</option>' + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Tháng ${i + 1}</option>`).join('');
+/** Ghép năm + ngày + tháng (dương lịch) thành yyyy-mm-dd; '' nếu chưa đủ; lỗi nếu ngày không tồn tại. */
+function makeBirth(year, d, m, label) {
+  if (!d && !m) return '';
+  if (!d || !m) throw new Error(`${label}: chọn đủ cả ngày và tháng sinh, hoặc để trống cả hai.`);
+  const t = new Date(year, m - 1, d);
+  if (t.getMonth() !== m - 1) throw new Error(`${label}: ngày ${d}/${m}/${year} không có thật.`);
+  return `${year}-${pad(m)}-${pad(d)}`;
+}
+function ppRender(k) {
+  const sel = S.ui[k + '-who'] || '_new';
+  const q = S.ui[k + '-q'] || { gender: k === 'h2' ? 'nu' : 'nam', year: k === 'h2' ? 1990 : 1985, birth: '', time: '' };
+  $(k).innerHTML = `<label for="${k}-who">${PP_LABEL[k]}</label><select id="${k}-who"><option value="_new">Nhập thông tin</option>${S.people.length ? `<optgroup label="Danh bạ">${S.people.map((x) => `<option value="${esc(x.id)}">${esc(x.name)} (${esc(x.year)}, ${x.gender === 'nam' ? 'nam' : 'nữ'})</option>`).join('')}</optgroup>` : ''}</select>
+    <div class="ppn" id="${k}-n">
+      <div><label for="${k}-g">Giới tính</label><select id="${k}-g"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
+      <div><label for="${k}-y">Năm sinh</label><input type="number" id="${k}-y" min="1900" max="2100" inputmode="numeric" value="${esc(q.year)}"></div>
+      <div><label for="${k}-d">Ngày sinh (nếu biết)</label><select id="${k}-d">${DAY_OPTS}</select></div>
+      <div><label for="${k}-m">Tháng sinh (nếu biết)</label><select id="${k}-m">${MON_OPTS}</select></div>
+      <div><label for="${k}-t">Giờ sinh (nếu biết)</label><input type="time" id="${k}-t" value="${esc(q.time)}"></div>
+    </div><p class="ppsum" id="${k}-s"></p>`;
+  $(k + '-who').value = S.people.some((x) => x.id === sel) ? sel : '_new';
+  $(k + '-g').value = q.gender;
+  const bd = q.birth ? parse(q.birth) : null;
+  $(k + '-d').value = bd ? String(bd.day) : ''; $(k + '-m').value = bd ? String(bd.month) : '';
+  ppSync(k);
+}
+function ppSync(k) {
+  const v = $(k + '-who').value, x = S.people.find((p) => p.id === v);
+  $(k + '-n').hidden = !!x;
+  $(k + '-s').textContent = x ? desc(x) : 'Chỉ cần năm sinh; thêm ngày giờ sinh nếu muốn xem Tứ trụ chính xác.';
+}
+function ppRead(k) {
+  const v = $(k + '-who').value;
+  S.ui[k + '-who'] = v;
+  const x = S.people.find((p) => p.id === v);
+  if (x) return { ...x };
+  const year = +$(k + '-y').value;
+  if (!year || year < 1900 || year > 2100) throw new Error(`Nhập năm sinh cho ô “${PP_LABEL[k]}”.`);
+  const birth = makeBirth(year, +$(k + '-d').value, +$(k + '-m').value, PP_LABEL[k]);
+  const q = { gender: $(k + '-g').value, year, birth, time: birth ? $(k + '-t').value : '' };
+  S.ui[k + '-q'] = q;
+  return { name: '', ...q };
+}
+const ppAll = () => PP_KEYS.forEach(ppRender);
+
+// ---- khung kết luận ----
+function concl(c, title) {
+  const col = (cls, h, arr) => arr.length ? `<div class="${cls}"><h4>${h}</h4><ul>${arr.map((i) => `<li>${esc(i.text)}<span>${esc(i.why)}</span></li>`).join('')}</ul></div>` : '';
+  return `<div class="concl ${c.tone}"><span class="tag">${title ? esc(title) + ': ' : ''}${TONE[c.tone]}</span><p class="hl">${esc(c.headline)}</p><div class="cols">
+    ${col('c-tot', 'Điểm tốt', c.tot)}${col('c-xau', 'Điểm xấu', c.xau)}${col('c-nen', 'Nên làm', c.nen)}${col('c-kn', 'Không nên', c.khongNen)}</div></div>`;
+}
+// ---- danh sách mục bấm mở giải thích ----
+function exItems(x) {
+  const open = new Set(S.ui.exOpen || []);
+  return (x.intro ? `<p class="intro">${esc(x.intro)}</p>` : '') + x.items.map((it) => {
+    const key = x.id + ':' + it.label;
+    return `<details class="ex" data-k="${esc(key)}"${open.has(key) ? ' open' : ''}><summary><span class="dot ${it.tone || ''}" aria-hidden="true"></span><span class="lb">${esc(it.label)}</span><span class="vl">${esc(it.value)}</span><span class="chev" aria-hidden="true">▾</span></summary><div class="bd">${it.body.map((t) => `<p>${esc(t)}</p>`).join('')}</div></details>`;
+  }).join('');
+}
+// ---- lưới ô + khung chi tiết (dùng cho mọi tab) ----
+// t: { id, title, value, tone, color, html? } — html rỗng nghĩa là khung tĩnh có sẵn (id tp-<tab>-<id>)
+function tiles(tab, list) {
+  const sel = S.ui.tile[tab] || '';
+  $(tab + '-tiles').innerHTML = list.map((t) => `<button type="button" class="tile ${t.tone || 'none'} c-${t.color || 'ink'}" data-tile="${t.id}" data-tab="${tab}" aria-expanded="${sel === t.id}" aria-controls="tp-${tab}-${t.id}"><span class="tl">${esc(t.title)}<span aria-hidden="true">${sel === t.id ? '▴' : '▾'}</span></span><span class="tv">${esc(t.value)}</span></button>`).join('');
+  $(tab + '-dyn').innerHTML = list.filter((t) => t.html != null).map((t) => `<section class="panel xs c-${t.color || 'ink'} tp" id="tp-${tab}-${t.id}"${sel === t.id ? '' : ' hidden'}><h3 tabindex="-1">${esc(t.full || t.title)}<button type="button" class="tp-x" data-tab="${tab}">Đóng</button></h3><div class="pb">${t.html}</div></section>`).join('');
+  for (const el of document.querySelectorAll(`#${tab}-panels [data-static]`)) el.hidden = el.id !== `tp-${tab}-${sel}`;
+  syncSheet();
+}
+/** Khung chi tiết hiện dạng tấm trượt (điện thoại) / ngăn bên phải (máy tính). */
+function curTab() { return { 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop' }[location.hash.slice(1) || 'hom-nay']; }
+function syncSheet() { const t = curTab(); document.body.classList.toggle('sheet-open', !!(t && S.ui.tile[t])); }
+function closeSheet() {
+  const tab = curTab(); if (!tab || !S.ui.tile[tab]) return;
+  const id = S.ui.tile[tab]; S.ui.tile[tab] = ''; run(tab);
+  const t = document.querySelector(`[data-tab="${tab}"][data-tile="${id}"]`); if (t) t.focus();
+}
+const lv = (s) => (s >= 75 ? 'tot' : s >= 60 ? 'kha' : s >= 45 ? 'trung' : 'xau');
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// =================== XEM NGÀY GIỜ ===================
+let selHour = { date: '', h: 4 };
+const barCol = (a) => (a.blocked ? 'var(--line)' : a.score >= 75 ? 'var(--jade)' : a.score >= 60 ? '#6f9e57' : a.score >= 45 ? 'var(--gold)' : 'var(--bad)');
+const scoreBars = (arr, click = false) => `<div class="sbs">${[...arr].sort((a, b) => b.score - a.score).map((a) => `<${click ? `button type="button" data-act="${a.act}"` : 'div'} class="sb${click ? ' sbb' : ''}"><span>${esc(a.name)}</span><b>${a.blocked ? 'Loại' : a.score + '/100 điểm'}</b><div class="bar"><i style="width:${a.blocked ? 100 : a.score}%;background:${barCol(a)}"></i></div></${click ? 'button' : 'div'}>`).join('')}</div>`;
+function renderDay() {
+  const q = S.ui.q.day; if (!q) return;
+  const me = toProfile(q.person);
+  const d = parse(q.date);
+  const i = P.getDayInfo(d.day, d.month, d.year);
+  const L = i.lunar;
+  $('day-res').hidden = false;
+  $('sm').textContent = `Tháng ${d.month} · ${d.year}`;
+  $('sd').textContent = d.day;
+  $('lsub').textContent = WD[i.weekday];
+  $('ld').textContent = `${L.day}/${L.month}${L.leap ? ' nhuận' : ''}`;
+  $('lday').textContent = `Ngày ${i.names.day}`;
+  $('lm').textContent = `Tháng ${i.names.month}`;
+  $('ly').textContent = `Năm ${i.names.year}`;
+  $('hd').textContent = i.than12.hoangDao ? 'Hoàng đạo' : 'Hắc đạo';
+  $('hd').className = 'seal' + (i.than12.hoangDao ? ' ok' : '');
+  $('hdn').textContent = i.than12.name;
+  const c = P.concludeDay(i, me);
+  $('day-c').innerHTML = concl(c, 'Kết luận ngày');
+  renderMonth(me, q.date);
+  // giờ
+  const hChi = P.hourChi(+(q.time || '09:00').slice(0, 2));
+  if (selHour.date !== q.date + q.time) selHour = { date: q.date + q.time, h: hChi };
+  const ok = (g) => g.hoangDao && g.lyThuanPhong[0].tot && !P.isXung(g.chi, me.chi);
+  $('gio').innerHTML = i.gio.map((g) => `<button type="button" data-h="${g.chi}" class="${ok(g) ? 'on' : ''}" aria-pressed="${g.chi === selHour.h}"><b>${g.name}</b> <span class="note">${g.range}</span><br>${esc(g.than)} · ${g.hoangDao ? 'hoàng đạo' : 'hắc đạo'}<br><span class="note">${esc(g.lyThuanPhong[0].name)}${P.isXung(g.chi, me.chi) ? ' · xung tuổi' : ''}</span></button>`).join('');
+  const hc = P.concludeHour(i, selHour.h, [me]);
+  const hf = [['Khung giờ', hc.gio.range], ['Can chi giờ', hc.canChi], ['Nạp âm giờ', hc.napAm], ['Thần giờ', `${hc.gio.than} (${hc.gio.hoangDao ? 'hoàng đạo' : 'hắc đạo'})`], ['Lý Thuần Phong', hc.ltp.name], ['Tuổi xung giờ', `Tuổi ${hc.xungTuoi}${hc.xungPeople.length ? ' (gồm ' + hc.xungPeople.join(', ') + ')' : ''}`]];
+  const gioMode = q.mode === 'gio';
+  if (gioMode) $('facts').innerHTML = `<div class="verdict ${hc.conclusion.tone}"><b>Giờ ${esc(hc.gio.name)} ${TONE[hc.conclusion.tone].toLowerCase()}</b><span class="sc">${hc.general}/100 điểm</span><span class="hl2">${esc(hc.gio.range)} · ${esc(hc.canChi)} · ${hc.gio.hoangDao ? 'hoàng đạo' : 'hắc đạo'} · ${esc(hc.ltp.name)}. Cả ngày: ${TONE[c.tone].toLowerCase()} (${c.general}/100).</span><span class="note">Chấm cho ${esc(me.input.name || 'người xem')} (${esc(me.tuoi)})</span><button type="button" class="ghost vbtn" data-mode="ngay">Xem cả ngày ${esc(fmtDate(q.date).slice(0, 5))}</button></div>`;
+  else $('facts').innerHTML = `<div class="verdict ${c.tone}"><b>Ngày ${TONE[c.tone].toLowerCase()}</b><span class="sc">${c.general}/100 điểm</span><span class="hl2">${esc(c.headline.replace(/^Ngày [^.]*\(\d+\/100\)\.\s*/, ''))}</span><span class="note">Chấm cho ${esc(me.input.name || 'người xem')} (${esc(me.tuoi)})</span></div>`;
+  $('gio-d').innerHTML = `<div class="hd-card"><h4>Chi tiết giờ ${esc(hc.gio.name)}${selHour.h === hChi ? ' (giờ bạn chọn xem)' : ''}</h4><div class="hf">${hf.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>
+    <p style="margin:10px 0 0">${esc(hc.ltp.y)}</p>${concl(hc.conclusion, 'Kết luận giờ')}<h4 style="font-size:16px;margin-top:4px">Điểm từng việc trong giờ này</h4>${scoreBars(hc.byActivity)}</div>`;
+  // việc
+  $('day-acts').innerHTML = scoreBars(c.byActivity, true);
+  for (const b of document.querySelectorAll('#day-acts .sbb')) b.setAttribute('aria-pressed', String(b.dataset.act === $('c-act').value));
+  renderPlan(me, q);
+  // ô
+  const dx = P.explainDay(i, me);
+  const best = i.gio.filter(ok);
+  const hNow = i.gio[hChi];
+  const top = [...c.byActivity].filter((a) => !a.blocked).sort((a, b) => b.score - a.score)[0];
+  const T = { 'than-sao': 'Thần, trực, sao', 'kieng-ky': 'Kiêng kỵ', 'voi-tuoi': 'Hợp tuổi', 'xuat-hanh': 'Hướng xuất hành', lich: 'Lịch, tiết khí, lễ' };
+  const dayTiles = dx.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, html: exItems(x) }));
+  const hTop = [...hc.byActivity].filter((a) => !a.blocked).sort((a, b) => b.score - a.score)[0];
+  if (gioMode) {
+    const hfHtml = `<div class="hf">${hf.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('')}</div><p>${esc(hc.ltp.y)}</p><p class="note">Giờ ${esc(hc.gio.name)} do thần ${esc(hc.gio.than)} cai quản (${hc.gio.hoangDao ? 'hoàng đạo: thuận khởi sự' : 'hắc đạo: việc lớn nên tránh'}). Lý Thuần Phong tính theo ngày, tháng âm lịch và khắc giờ, dùng nhiều nhất cho xuất hành, cầu tài.</p>`;
+    $('gio-d').innerHTML = '<p class="note">Bấm một giờ khác để xem: các ô phía trên sẽ cập nhật theo giờ đó.</p>';
+    tiles('day', [
+      { id: 'gkl', title: 'Đánh giá giờ', full: `Kết luận giờ ${hc.gio.name} (${hc.gio.range})`, value: `${hc.gio.name} (${hc.gio.range}) · ${hc.general}/100 điểm`, tone: hc.conclusion.tone, color: 'gold', html: concl(hc.conclusion, 'Kết luận giờ') },
+      { id: 'gtt', title: 'Thông tin giờ', full: `Thông tin giờ ${hc.gio.name}`, value: `${hc.canChi} · ${hc.gio.than} · ${hc.ltp.name}`, tone: hc.gio.hoangDao ? 'tot' : 'xau', color: 'blue', html: hfHtml },
+      { id: 'gviec', title: 'Việc nên làm giờ này', full: `Điểm từng việc trong giờ ${hc.gio.name}`, value: hTop && hTop.score >= 60 ? `${hTop.name}: ${hTop.score}/100` : `Chưa có việc lớn nào thuận (cao nhất ${hTop ? hTop.score : 0}/100)`, tone: hTop ? lv(hTop.score) : 'xau', color: 'plum', html: scoreBars(hc.byActivity) },
+      { id: 'gio', title: 'Các giờ khác', value: `Giờ tốt: ${best.map((g) => g.name).join(', ') || 'không có'}`, tone: best.length ? 'tot' : 'trung', color: 'jade' },
+      { id: 'tong', title: 'Ngày đang xem', value: `${i.names.day} · ${TONE[c.tone]} ${c.general}/100`, tone: c.tone, color: 'gold' },
+      ...dayTiles,
+      { id: 'viec', title: 'Chọn giờ cho việc', value: 'Tìm giờ, ngày tốt hơn cho một việc', tone: 'none', color: 'plum' },
+    ]);
+  } else {
+    $('gio-d').innerHTML = '';
+    tiles('day', [
+      { id: 'tong', title: 'Đánh giá chung', value: `${TONE[c.tone]} · ${c.general}/100 điểm`, tone: c.tone, color: 'gold' },
+      { id: 'gio', title: 'Giờ tốt, giờ xấu', value: `Giờ tốt: ${best.map((g) => g.name).join(', ') || 'không có'}`, tone: best.length ? 'tot' : 'trung', color: 'jade' },
+      { id: 'viec', title: 'Việc nên làm', value: top && top.score >= 60 ? `${top.name}: ${top.score}/100` : `Chưa có việc lớn nào thuận (cao nhất ${top ? top.score : 0}/100)`, tone: top ? lv(top.score) : 'xau', color: 'plum' },
+      ...dayTiles,
+    ]);
+  }
+  $('tp-day-tong').querySelector('h3').firstChild.textContent = gioMode ? 'Ngày đang xem' : 'Đánh giá chung';
+  $('tp-day-gio').querySelector('h3').firstChild.textContent = gioMode ? 'Các giờ khác trong ngày' : 'Giờ tốt, giờ xấu trong ngày';
+}
+/** Lịch tháng: mỗi ô ngày tô màu theo điểm chung của ngày với tuổi người xem. */
+const calCache = new Map();
+function renderMonth(me, iso) {
+  const d = parse(iso);
+  let ym = S.ui.calYM && S.ui.calYM.for === iso ? S.ui.calYM : { y: d.year, m: d.month, for: iso };
+  S.ui.calYM = ym;
+  const { y, m } = ym;
+  const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
+  const lead = (first.getDay() + 6) % 7; // tuần bắt đầu thứ Hai
+  const key = `${me.input.gender}${me.lunarBirth.year}${me.input.yearOnly ? 'y' : me.lunarBirth.day + '.' + me.lunarBirth.month}|${y}-${m}`;
+  let cells = calCache.get(key);
+  if (!cells) {
+    cells = [];
+    for (let k = 1; k <= days; k++) {
+      const i = P.getDayInfo(k, m, y), c = P.concludeDay(i, me);
+      cells.push({ k, i, L: i.lunar, tone: c.tone, score: c.general, hd: i.than12.hoangDao, name: i.names.day });
+    }
+    calCache.set(key, cells);
+  }
+  const act = S.ui.calAct || '';
+  const view = cells.map((x) => {
+    if (!act) return { ...x, blocked: false };
+    const r = P.scoreDay(x.i, act, [me]);
+    return { ...x, score: r.score, blocked: r.blocked, tone: r.blocked ? 'xau' : lv(r.score) };
+  });
+  const today = todayStr();
+  const isoOf = (k) => `${y}-${pad(m)}-${pad(k)}`;
+  const best = view.filter((x) => !x.blocked).sort((a, b) => b.score - a.score).slice(0, 4).sort((a, b) => a.k - b.k);
+  const actName = act ? P.ACTIVITIES[act].name.toLowerCase() : '';
+  $('mcal').innerHTML = `<div class="mh"><button type="button" class="ghost" data-cal="-1" aria-label="Tháng trước">‹</button><label class="mj"><b>Tháng ${m}/${y} ▾</b><input type="month" id="cal-m" value="${y}-${pad(m)}" aria-label="Chọn tháng khác"></label><button type="button" class="ghost" data-cal="1" aria-label="Tháng sau">›</button></div>
+    <div class="ca"><label for="cal-act">Tô màu theo</label><select id="cal-act"><option value="">Đánh giá chung cả ngày</option>${Object.entries(P.ACTIVITIES).map(([k, a]) => `<option value="${k}"${k === act ? ' selected' : ''}>Việc: ${esc(a.name)}</option>`).join('')}</select></div>
+    <div class="mg">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((w) => `<div class="wdh">${w}</div>`).join('')}${'<div></div>'.repeat(lead)}${view.map((x) => `<button type="button" class="c ${x.tone}${isoOf(x.k) === today ? ' td' : ''}" data-goto="${isoOf(x.k)}"${isoOf(x.k) === iso ? ' aria-current="date"' : ''} aria-label="Ngày ${x.k}/${m}, âm lịch ${x.L.day}/${x.L.month}, ${x.blocked ? 'bị loại' : x.score + ' điểm'}"><span class="s">${x.k}</span><span class="l">${x.L.day === 1 || x.k === 1 ? x.L.day + '/' + x.L.month : x.L.day}</span><span class="p">${x.blocked ? '✕' : x.score}</span></button>`).join('')}</div>
+    <div class="lg"><span class="lk"><b class="ks">25</b>ngày dương</span><span class="lk"><b class="kl">13</b>ngày âm</span><span class="lk"><b class="kp">72</b>điểm${act ? ' việc này' : ''}</span></div>
+    <div class="lg"><span><i style="background:#1d7656"></i>Tốt</span><span><i style="background:#4a7d3a"></i>Khá</span><span><i style="background:#a8741a"></i>Trung bình</span><span><i style="background:#bf3a2b"></i>Xấu${act ? ', ✕ là ngày bị loại' : ''}</span></div>
+    <p class="best">${act ? `Ngày tốt nhất tháng cho việc ${esc(actName)}` : 'Ngày tốt nhất tháng'} với tuổi ${esc(me.tuoi)}: <b>${best.map((x) => `${x.k}/${m} (${x.score})`).join(', ') || 'không có'}</b>. Bấm một ngày để xem${act ? ' kết luận cho việc này' : ''}.</p>`;
+}
+function renderPlan(me, q) {
+  const people = [me];
+  const act = $('c-act').value;
+  const date = parse(q.date);
+  // xem giờ: dùng giờ đang xem; xem ngày: tự chọn giờ tốt nhất trong ngày cho việc này
+  let hh, mm = 0;
+  if (q.mode === 'gio') [hh, mm] = q.time.split(':').map(Number);
+  else {
+    const tries = Array.from({ length: 12 }, (_, c) => { const h = (c * 2 + 24) % 24; return { h, m: P.concludeMoment(date, h, 0, act, people) }; });
+    const day = tries.filter((t) => t.h >= 5 && t.h <= 21).sort((a, b) => b.m.score - a.m.score)[0];
+    hh = day.h;
+  }
+  const m = P.concludeMoment(date, hh, mm, act, people);
+  $('c-head').textContent = `${P.ACTIVITIES[act].name} · ngày ${fmtDate(q.date)}${q.mode === 'gio' ? ' lúc ' + q.time : ' · giờ tốt nhất: ' + m.hourInfo.name + ' (' + m.hourInfo.range + ')'}`;
+  $('m-c').innerHTML = concl(m.conclusion, 'Kết luận việc');
+  const i = m.info;
+  const nm = P.ACTIVITIES[act].name;
+  $('m-info').innerHTML = `<div class="hf">
+    <div><div class="k">Ngày (âm ${i.lunar.day}/${i.lunar.month})</div><div class="v">${esc(i.names.day)} · trực ${esc(i.truc)} · ${esc(i.than12.name)}</div></div>
+    <div><div class="k">Giờ ${esc(m.hourInfo.name)} (${esc(m.hourInfo.range)})</div><div class="v">${esc(m.hourInfo.canChi)} · ${esc(m.hourInfo.than)} · ${esc(m.hourInfo.ltp)}</div></div>
+    <div><div class="k">Điểm cho việc ${esc(nm.toLowerCase())}</div><div class="v">Ngày ${m.blocked ? 'bị loại' : m.dayScore + '/100'} · giờ ${m.hourDelta >= 0 ? '+' : ''}${m.hourDelta} · tổng ${m.blocked ? 'loại' : m.score + '/100 điểm'}</div></div>
+    <div><div class="k">Xét theo tuổi</div><div class="v">${esc(me.tuoi)}${me.input.name ? ' (' + esc(me.input.name) + ')' : ''}</div></div></div>`;
+  const plan = P.planDays(date, 30, act, people);
+  $('c-list-t').textContent = `Ngày tốt hơn cho việc ${nm.toLowerCase()} trong 30 ngày tới`;
+  const iso = (x) => `${x.solar.year}-${pad(x.solar.month)}-${pad(x.solar.day)}`;
+  const lvd = (d) => (d.blocked ? 'xau' : lv(d.score));
+  $('c-list').innerHTML = plan.ranked.slice(0, 10).map((d) => `
+    <details class="ex"><summary><span class="dot ${lvd(d)}" aria-hidden="true"></span>
+      <span class="lb">${WD[d.info.weekday]}, ${d.date.slice(0, 5)} · âm ${d.info.lunar.day}/${d.info.lunar.month} · ${esc(d.info.names.day)}</span>
+      <span class="vl">${d.blocked ? 'Loại' : d.score + '/100 điểm'} <span class="note">${d.blocked ? '' : esc(d.level)}</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="bd"><div class="bar" style="margin:8px 0"><i style="width:${d.blocked ? 100 : d.score}%;background:${barCol({ score: d.score, blocked: d.blocked })}"></i></div>
+      ${d.reasons.map((r) => `<span class="chip ${r.delta > 0 ? 't' : r.delta < 0 || r.text.includes('loại') ? 'x' : ''}">${r.delta > 0 ? '+' : ''}${r.delta || ''} ${esc(r.text)}</span>`).join('')}
+      <p><b>Giờ tốt:</b> ${esc(d.gioTot.join(' · ') || 'không có')}</p>
+      ${iso(d.info) === q.date ? '<p class="note">Đang xem ngày này.</p>' : `<button type="button" data-goto="${iso(d.info)}">Xem ngày này</button>`}</div>
+    </details>`).join('');
+}
+
+// =================== XEM TUỔI ===================
+function renderProfile() {
+  const q = S.ui.q.prof; if (!q) return;
+  const me = toProfile(q.person);
+  $('prof-res').hidden = false;
+  const c = P.concludeProfile(me, q.year);
+  const secs = P.explainProfile(me, q.year);
+  $('prof-t').textContent = `${q.person.name ? q.person.name + ': ' : ''}${me.tuoi} · ${desc(q.person)}. Bấm vào từng ô để xem chi tiết.`;
+  const T = { 'ban-menh': 'Bản mệnh', huong: 'Hướng hợp, kỵ', 'mau-so': 'Màu, số, nghề', 'hop-tuoi': 'Tuổi hợp, kỵ', 'han-nam': `Hạn năm ${q.year}`, 'han-10': 'Hạn 10 năm tới', 'tu-tru': 'Tứ trụ' };
+  tiles('prof', [
+    { id: 'tong', title: 'Tổng kết', value: c.headline.split('. ').slice(1).join('. ').replace(/\.$/, '') || TONE[c.tone], tone: c.tone, color: 'gold', html: concl(c, 'Tổng kết') },
+    ...secs.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, html: exItems(x) })),
+  ]);
+}
+
+// =================== XEM HƯỚNG ===================
+const QUAI = [['Bắc', 0, '☵', 'Khảm'], ['Đông Bắc', 45, '☶', 'Cấn'], ['Đông', 90, '☳', 'Chấn'], ['Đông Nam', 135, '☴', 'Tốn'], ['Nam', 180, '☲', 'Ly'], ['Tây Nam', 225, '☷', 'Khôn'], ['Tây', 270, '☱', 'Đoài'], ['Tây Bắc', 315, '☰', 'Càn']];
+const pt = (r, a) => { const t = (a - 90) * Math.PI / 180; return [r * Math.cos(t), r * Math.sin(t)]; };
+function arc(r1, r2, a1, a2) {
+  const f = (r, a) => pt(r, a).map((x) => x.toFixed(2)).join(' ');
+  return `M${f(r2, a1)} A${r2} ${r2} 0 0 1 ${f(r2, a2)} L${f(r1, a2)} A${r1} ${r1} 0 0 0 ${f(r1, a1)}Z`;
+}
+const txt = (r, a, t, o = '') => { const [x, y] = pt(r, a); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})" ${o}>${t}</text>`; };
+let dialKey = '';
+const DN_BAD_COL = { 'Hoạ Hại': '#c98a3a', 'Lục Sát': '#c0663a', 'Ngũ Quỷ': '#b23a2a', 'Tuyệt Mệnh': '#7e1a12' };
+const GOOD_COL = ['#16603e', '#2e7d55', '#4f9a6b', '#78b28d'];
+/** Thứ hạng hướng cho từng loại đối tượng: trả về [{huong, deg, dn, rank, col}] theo 8 hướng. */
+function dirRanks(cung, obj) {
+  const bt = P.BAT_TRACH[cung];
+  const pri = (P.DOI_TUONG[obj]?.uuTien?.length ? P.DOI_TUONG[obj].uuTien : P.DU_NIEN.slice(0, 4));
+  return QUAI.map(([h, c, sym]) => {
+    const dn = P.DU_NIEN[bt.indexOf(h)], r = pri.indexOf(dn);
+    return { huong: h, deg: c, sym, dn, rank: r, good: r >= 0, col: r >= 0 ? GOOD_COL[r] : DN_BAD_COL[dn] };
+  });
+}
+function buildDial(cung, obj) {
+  const R = dirRanks(cung, obj);
+  let s = '<g id="cp-rot">';
+  s += `<circle r="170" fill="var(--goldbg)" stroke="var(--gold)" stroke-width="1.5"/>`;
+  for (const x of R) s += `<path d="${arc(141, 147, x.deg - 22.5, x.deg + 22.5)}" fill="${x.col}"/>`;
+  for (let k = 0; k < 8; k++) s += `<path d="${arc(141, 147, k * 45 + 22.5 - 2, k * 45 + 22.5 + 2)}" fill="#e8c35a"/>`; // vùng sát ranh giới
+  s += `<circle r="141" fill="none" stroke="var(--gold)"/>`;
+  for (let d = 0; d < 360; d++) {
+    const len = d % 10 === 0 ? 10 : d % 5 === 0 ? 7 : 4; const [x1, y1] = pt(168, d), [x2, y2] = pt(168 - len, d);
+    s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--ink)" stroke-opacity=".7" stroke-width="${d % 10 ? .5 : 1}"/>`;
+    if (d % 10 === 0) s += txt(152, d, d, 'font-size="8.5" fill="var(--ink)"');
+  }
+  P.SON24.forEach((n, i) => {
+    const c = i * 15 - 15, isQuai = ['Tý', 'Ngọ', 'Mão', 'Dậu', 'Cấn', 'Tốn', 'Khôn', 'Càn'].includes(n);
+    s += `<path d="${arc(112, 140, c - 7.5, c + 7.5)}" fill="${isQuai ? '#b23a2a' : 'var(--goldsoft)'}" stroke="var(--gold)"/>`;
+    s += txt(126, c, n, `font-size="10" font-weight="800" fill="${isQuai ? '#fff' : 'var(--ink)'}"`);
+  });
+  for (const x of R) {
+    s += `<path d="${arc(64, 110, x.deg - 22.5, x.deg + 22.5)}" fill="${x.col}" stroke="var(--goldbg)" stroke-width="2"/>`;
+    s += txt(99, x.deg, (x.rank === 0 ? '★ ' : '') + x.huong, 'font-size="9.5" font-weight="800" fill="#fff"') + txt(86, x.deg, x.dn, 'font-size="8" fill="#fff"') + txt(73, x.deg, x.good ? `Hạng ${x.rank + 1}` : 'Xấu', 'font-size="7.5" fill="#fff" fill-opacity=".9"');
+  }
+  s += `<circle r="60" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/><circle r="56" fill="none" stroke="var(--line)"/></g>`;
+  s += `<path d="M0 -172 L-9 -184 L9 -184Z" fill="var(--red)"/><line x1="0" y1="-170" x2="0" y2="-60" stroke="var(--red)" stroke-width="1"/>`;
+  s += `<text id="cp-mid" y="0" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Cung ${esc(cung)}</text><text y="16" text-anchor="middle" font-size="8.5" fill="var(--mute)">★ tốt nhất · xanh tốt</text><text y="27" text-anchor="middle" font-size="8.5" fill="var(--mute)">đỏ xấu · vàng: ranh giới</text>`;
+  $('cp').innerHTML = s; dialKey = cung + obj;
+}
+function showHeading(deg) {
+  if (!$('cp-rot')) return;
+  $('cp-rot').setAttribute('transform', `rotate(${(-deg).toFixed(1)})`);
+  const s = P.son24(deg);
+  $('cp-deg').textContent = `${Math.round(deg)}°`;
+  $('cp-dir').textContent = P.huong8(deg);
+  $('cp-son').textContent = `Sơn ${s.son} · toạ ${P.son24((deg + 180) % 360).son}${s.khongVong ? ' · sát ranh giới hai quái, đo lại' : s.kiemHuong ? ' · gần ranh giới sơn' : ''}`;
+}
+/** Cập nhật la bàn và hướng dẫn đo theo ô nhập (chưa bấm Xem). */
+function previewNha() {
+  let me; try { me = toProfile(ppRead('hn')); } catch { return; }
+  const obj = $('n-obj').value;
+  if (dialKey !== me.cungPhi + obj) buildDial(me.cungPhi, obj);
+  const deg = live.on && live.heading !== null ? live.heading : (+$('n-degv').value || 0);
+  if (!live.on) showHeading(deg);
+  const dt = P.DOI_TUONG[obj];
+  $('n-how').textContent = `Cách đo: ${dt.doHuong} Máy nằm phẳng, chốt 3 lần ở 3 điểm cách nhau 1–2 m.`;
+  bestList(me, obj, deg);
+}
+function bestList(me, obj, deg) {
+  const R = dirRanks(me.cungPhi, obj);
+  const rng = (c) => `${(c - 22.5 + 360) % 360}°–${(c + 22.5) % 360}°`;
+  const good = R.filter((x) => x.good).sort((a, b) => a.rank - b.rank), bad = R.filter((x) => !x.good);
+  const cur = R.find((x) => x.huong === P.huong8(deg));
+  const tgt = good[0];
+  const d = ((tgt.deg - deg + 540) % 360) - 180;
+  const what = { nha: 'cửa chính', van_phong: 'cửa chính', cua_hang: 'cửa hàng', ban_lam_viec: 'hướng ngồi', giuong: 'đầu giường', bep: 'mặt bếp', ban_tho: 'bàn thờ', phong: 'phòng' }[obj];
+  $('cp-best').innerHTML = `<h4>${obj === 'phong' ? 'Góc tốt trong nhà' : 'Nên quay ' + what + ' về'} (theo cung ${esc(me.cungPhi)})</h4><ol>${good.map((x) => `<li><i style="background:${x.col}"></i><span><b>${x.rank === 0 ? '★ ' : ''}${x.huong}</b> ${rng(x.deg)} · ${x.dn}</span></li>`).join('')}</ol>
+    <p class="note" style="margin:8px 0 4px">Tránh: ${bad.map((x) => `${x.huong} (${x.dn})`).join(', ')}.</p>
+    <p class="now">${cur.good && cur.rank === 0 ? `Hướng đang đo (${Math.round(deg)}°, ${cur.huong}) đã là hướng tốt nhất.` : obj === 'phong' ? `Góc đang chỉ: ${cur.huong} (${cur.dn}).` : `Đang ở ${Math.round(deg)}° (${cur.huong}, ${cur.dn}${cur.good ? `: đã tốt, hạng ${cur.rank + 1}` : ': hướng xấu'}). ${cur.good ? 'Nếu muốn' : 'Nên'} chuyển về hướng tốt nhất (${tgt.huong}, giữa ${tgt.deg}°): xoay ${Math.abs(Math.round(d))}° ${d >= 0 ? 'theo chiều kim đồng hồ (sang phải)' : 'ngược chiều kim đồng hồ (sang trái)'}.`}</p>`;
+}function renderHouse() {
+  const q = S.ui.q.nha; if (!q) return;
+  const me = toProfile(q.person);
+  let deg = q.deg, cm = null;
+  if (q.three.length >= 2) { cm = P.circularMean(q.three); deg = Math.round(cm.mean * 10) / 10; }
+  const r = P.concludeView(q.obj, deg, me, parse(q.date));
+  if (cm && !cm.ok) r.conclusion.xau.unshift({ text: `Các lần đo lệch nhau ${cm.spread.toFixed(1)}°`, why: 'Quá 5°: đo lại xa cửa sắt, ô tô, tủ điện, giữ máy nằm phẳng.' });
+  $('nha-res').hidden = false;
+  $('n-who').textContent = `Tuổi ${me.tuoi}, cung ${me.cungPhi}${cm ? ` · trung bình ${q.three.length} lần đo: ${deg}°` : ''}. Bấm vào từng ô để xem chi tiết.`;
+  const mark = ['ban_lam_viec', 'giuong', 'ban_tho'].includes(q.obj) ? null : r.huong;
+  const order = ['Đông Nam', 'Nam', 'Tây Nam', 'Đông', 'Trung cung', 'Tây', 'Đông Bắc', 'Bắc', 'Tây Bắc'];
+  const grid = (g) => `<div class="ps">${order.map((o) => `<div class="${[2, 3, 5, 7].includes(g[o]) ? 'w' : 'g'}${o === mark ? ' m' : ''}"><b>${g[o]}</b>${o}<small>${P.SAO_PHI[g[o]]}</small></div>`).join('')}</div>`;
+  const ptHtml = `<p class="intro">Phi tinh (Huyền Không) cho biết năm nay, tháng này góc nào trong nhà có khí tốt để tận dụng, góc nào có sao xấu cần hoá giải hoặc tránh động thổ. Chia nhà thành 9 ô theo hướng, tính từ tâm nhà.</p>${concl(r.phiTinh.conclusion, 'Kết luận phi tinh')}
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><div><p class="k">Năm ${r.ys.solarYear} (từ Lập xuân) · sao ${r.ys.center} nhập trung</p>${grid(r.ys.grid)}</div><div><p class="k">Tháng này · sao ${r.ms.center} nhập trung</p>${grid(r.ms.grid)}</div></div>
+    <p class="note">Xanh: sao tốt (1, 4, 6, 8, 9). Hồng: sao xấu (2, 3, 5, 7). Viền đậm: vị trí đang xem. Phía trên bảng là hướng Nam (cách vẽ truyền thống).</p>`;
+  const badY = Object.entries(r.ys.grid).filter(([k, v]) => k !== 'Trung cung' && [2, 3, 5, 7].includes(v)).map(([k]) => k);
+  const pa = r.phuongAn.items[0];
+  const [pn, pm] = r.phiTinh.sections;
+  const badM = pm.items.filter((x) => x.label.includes('trùng sao xấu năm')).map((x) => x.label.split(' ·')[0]);
+  tiles('nha', [
+    { id: 'kl', title: 'Kết luận', value: `${r.huong} ${deg}° · ${r.duNien}`, tone: r.conclusion.tone, color: 'gold', full: 'Kết luận ' + r.doiTuong.ten.toLowerCase(), html: concl(r.conclusion, 'Kết luận ' + r.doiTuong.ten.toLowerCase()) },
+    { id: 'kp', title: r.good && q.obj !== 'bep' ? 'Tận dụng, lưu ý' : 'Khắc phục, hoá giải', full: r.phuongAn.title, value: pa ? pa.value : '', tone: r.good ? 'tot' : 'kha', color: 'gold', html: exItems(r.phuongAn) },
+    { id: 'tam', title: '8 hướng theo tuổi', full: r.tamHuong.title, value: `Tốt: ${me.huongTot.map((x) => x.huong).join(', ')}`, tone: 'tot', color: 'blue', html: exItems(r.tamHuong) },
+    { id: 'pt', title: 'Phi tinh tổng quan', full: 'Phi tinh: sao tốt xấu theo năm, tháng', value: mark ? `${mark}: sao ${r.ys.grid[mark]} ${P.SAO_PHI[r.ys.grid[mark]]}` : `Sao ${r.ys.center} nhập trung năm ${r.ys.solarYear}`, tone: r.phiTinh.conclusion.tone, color: 'red', html: ptHtml },
+    { id: 'pn', title: `Phi tinh năm ${r.ys.solarYear}`, full: pn.title, value: `Góc xấu: ${badY.join(', ')}`, tone: 'trung', color: 'red', html: exItems(pn) },
+    { id: 'pm', title: 'Phi tinh tháng này', full: pm.title, value: badM.length ? `Cẩn thận: ${badM.join(', ')}` : `Sao ${r.ms.center} nhập trung`, tone: badM.length ? 'xau' : 'trung', color: 'plum', html: exItems(pm) },
+  ]);
+}
+// la bàn trực tiếp: iOS webkitCompassHeading, Android deviceorientationabsolute
+const live = { on: false, heading: null, tilt: 0, sx: 0, sy: 0, got: false };
+function onOrient(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) h = e.webkitCompassHeading;
+  else if (e.absolute && typeof e.alpha === 'number') h = 360 - e.alpha;
+  if (h === null) return;
+  const so = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+  h = (h + so + 360) % 360;
+  const r = Math.PI / 180;
+  live.sx = live.sx * 0.8 + Math.sin(h * r) * 0.2; live.sy = live.sy * 0.8 + Math.cos(h * r) * 0.2; // lọc nhiễu theo góc tròn
+  live.heading = (Math.atan2(live.sx, live.sy) / r + 360) % 360;
+  const b = (e.beta || 0) * r, g = (e.gamma || 0) * r;
+  live.tilt = Math.acos(Math.max(-1, Math.min(1, Math.cos(b) * Math.cos(g)))) / r;
+  live.got = true;
+  showHeading(live.heading);
+  if (!live.t || Date.now() - live.t > 500) { live.t = Date.now(); previewNha(); }
+  $('cp-tilt').hidden = false;
+  $('cp-tilt').classList.toggle('bad', live.tilt > 10);
+  $('cp-tv').textContent = `Nghiêng ${Math.round(live.tilt)}°`;
+  $('cp-bub').setAttribute('cx', Math.max(-12, Math.min(12, (e.gamma || 0) / 3)).toFixed(1));
+  $('cp-bub').setAttribute('cy', Math.max(-12, Math.min(12, (e.beta || 0) / 3)).toFixed(1));
+}
+async function startLive() {
+  let perm = 'granted';
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') perm = await DeviceOrientationEvent.requestPermission();
+  } catch (e) { perm = 'error'; }
+  const isIOS = typeof DeviceOrientationEvent !== 'undefined' && 'webkitCompassHeading' in DeviceOrientationEvent.prototype;
+  if (perm !== 'granted' && isIOS) { $('cp-msg').textContent = 'iPhone chưa cho phép đọc la bàn. Vào Cài đặt > Safari > Chuyển động & hướng, bật lên rồi thử lại; hoặc nhập số độ bằng tay.'; return; }
+  const ev = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
+  addEventListener(ev, onOrient, true);
+  live.on = true; live.got = false; live.sx = live.sy = 0;
+  $('cp-live').textContent = 'Tắt la bàn trực tiếp';
+  $('cp-msg').textContent = 'Đang đọc la bàn… xoay số 8 vài lần nếu số nhảy lung tung.';
+  setTimeout(() => { if (live.on && !live.got) { stopLive(); $('cp-msg').textContent = 'Không nhận được tín hiệu la bàn: khung xem của claude.ai chặn cảm biến. Mở bản cài riêng (PWA) để dùng la bàn trực tiếp, hoặc nhập số độ bằng tay.'; } }, 2500);
+}
+function stopLive() {
+  removeEventListener('deviceorientationabsolute', onOrient, true); removeEventListener('deviceorientation', onOrient, true);
+  live.on = false; $('cp-live').textContent = 'Bật la bàn trực tiếp'; $('cp-tilt').hidden = true; previewNha();
+}
+$('cp-live').addEventListener('click', () => (live.on ? stopLive() : startLive()));
+$('cp-cap').addEventListener('click', () => {
+  const v = live.on && live.heading !== null ? live.heading : +$('n-degv').value;
+  if (live.on && live.tilt > 10) { $('cp-msg').textContent = `Máy đang nghiêng ${Math.round(live.tilt)}°: đặt phẳng (dưới 10°) rồi chốt lại.`; return; }
+  const arr = $('n-3').value.trim() ? $('n-3').value.split(',').map((x) => x.trim()).filter(Boolean) : [];
+  arr.push(v.toFixed(1)); if (arr.length > 5) arr.shift();
+  $('n-3').value = arr.join(', '); $('n-degv').value = v.toFixed(1); $('n-deg').value = v.toFixed(1);
+  $('cp-msg').textContent = `Đã chốt lần ${arr.length}: ${v.toFixed(1)}°.${arr.length < 3 ? ' Di chuyển 1–2 m rồi chốt tiếp.' : ' Bấm “Xem hướng” để xem kết quả.'}`;
+  previewNha();
+});
+$('cp-clr').addEventListener('click', () => { $('n-3').value = ''; $('cp-msg').textContent = 'Đã xoá các lần đo.'; });
+
+// =================== XEM TUỔI HỢP ===================
+function renderHop() {
+  const q = S.ui.q.hop; if (!q) return;
+  const a = toProfile(q.a), b = toProfile(q.b);
+  const r = P.explainCompat(a, b, q.rel, q.year);
+  $('hop-res').hidden = false;
+  const sec = (id) => r.sections.find((x) => x.id === id);
+  const mat = sec('cac-mat').items;
+  const good = mat.filter((x) => x.tone === 'tot').length, bad = mat.filter((x) => x.tone === 'xau').length;
+  const T = { 'cac-mat': 'Phân tích từng mặt', 'nen-lam': 'Nên làm', 'nam-thuan': 'Năm thuận', 'hoa-giai': 'Cách hoá giải', 'hai-nguoi': 'Thông tin hai người' };
+  const V = {
+    'cac-mat': `${good} mặt hợp, ${bad} mặt xung`,
+    'nen-lam': 'Làm việc chung: ' + sec('nen-lam').items[0].value.replace(/^Ngày/, 'ngày'),
+    'nam-thuan': (() => { const y = sec('nam-thuan')?.items.filter((x) => x.tone === 'tot').map((x) => x.label.split(' ·')[0]); return y && y.length ? 'Năm thuận: ' + y.slice(0, 3).join(', ') : 'Chưa có năm thật thuận'; })(),
+    'hoa-giai': sec('hoa-giai').items[0].label,
+    'hai-nguoi': `${a.tuoi} – ${b.tuoi}`,
+  };
+  const TN = { 'cac-mat': good > bad ? 'tot' : good < bad ? 'xau' : 'trung', 'nen-lam': 'tot', 'nam-thuan': 'kha', 'hoa-giai': bad ? 'trung' : 'tot' };
+  tiles('hop', [
+    { id: 'kl', title: 'Kết luận', value: `${cap(r.conclusion.headline.match(/: ([^(]+) \(/)?.[1] || TONE[r.conclusion.tone])} · ${r.score}/100 điểm`, tone: r.conclusion.tone, color: 'gold', full: 'Kết luận tuổi hợp', html: concl(r.conclusion, 'Kết luận tuổi hợp') },
+    ...r.sections.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: V[x.id] || '', tone: TN[x.id], color: x.color, html: exItems(x) })),
+  ]);
+}
+
+// =================== LỖ BAN ===================
+function renderLoBan() {
+  const q = S.ui.q.lb; if (!q) return;
+  const mm = q.mm;
+  $('lb-res').hidden = false;
+  const rs = ['52.2', '42.9', '38.8'].map((t) => ({ t, r: P.loBan(mm, t) }));
+  const tot = rs.filter((x) => x.r.tot), xau = rs.filter((x) => !x.r.tot);
+  $('lb-c').innerHTML = concl({
+    tone: xau.length === 0 ? 'tot' : tot.length >= 2 ? 'kha' : tot.length ? 'trung' : 'xau',
+    headline: `${mm} mm rơi vào cung tốt ở ${tot.length}/3 loại thước. Chỉ cần đạt ở đúng loại thước dùng cho vật đó.`,
+    tot: tot.map((x) => ({ text: `Thước ${x.t} cm: cung ${x.r.cung}`, why: `Dùng cho ${x.r.dung.toLowerCase()}.` })),
+    xau: xau.map((x) => ({ text: `Thước ${x.t} cm: cung ${x.r.cung}`, why: `Dùng cho ${x.r.dung.toLowerCase()}.` })),
+    nen: xau.map((x) => ({ text: `Nếu là ${x.r.dung.split(':')[1]?.trim() || x.r.dung}: chỉnh thành ${x.r.goiYGanNhat} mm`, why: `Số gần nhất rơi vào cung tốt của thước ${x.t} cm.` })),
+    khongNen: [{ text: 'Đo theo kích thước phủ bì cho cửa', why: 'Cửa, cửa sổ đo khoảng thông thuỷ (lọt lòng) bằng thước 52,2 cm.' }],
+  }, 'Kết luận kích thước');
+  $('lb-out').innerHTML = rs.map(({ t, r }) => `<div class="tile ${r.tot ? 'tot' : 'xau'} flat"><span class="tl">Thước ${t} cm · ${esc(r.dung)}</span><span class="tv" style="font-size:26px">${r.cung}</span></div>`).join('');
+}
+
+// =================== điều hướng ===================
+const VIEWS = ['hom-nay', 'ho-so', 'nha', 'hop-tuoi', 'lo-ban', 'danh-ba'];
+function route() {
+  if (location.hash === '#chon-ngay') { history.replaceState(null, '', '#hom-nay'); S.ui.tile.day = 'viec'; }
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'hom-nay';
+  for (const x of VIEWS) $('v-' + x).classList.toggle('on', x === v);
+  for (const a of document.querySelectorAll('#tabs a')) a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + v));
+  if (v === 'nha') previewNha();
+  for (const t of Object.keys(S.ui.tile)) if (S.ui.tile[t]) { S.ui.tile[t] = ''; if (S.ui.q[t]) run(t); }
+  syncSheet();
+  $('bar-t').textContent = document.querySelector(`#tabs a[href="#${v}"] .nl`)?.textContent || document.querySelector(`#tabs a[href="#${v}"]`).textContent.trim();
+  scrollTo(0, 0);
+}
+const RENDER = { day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, lb: renderLoBan };
+const FORM = { day: 'f-day', prof: 'f-prof', nha: 'f-nha', hop: 'f-hop', lb: 'f-lb' };
+S.ui.edit ||= {};
+const who = (x) => x.name ? x.name : `${x.gender === 'nam' ? 'Nam' : 'Nữ'} ${x.year}`;
+function summary(tab) {
+  const q = S.ui.q[tab]; if (!q) return '';
+  if (tab === 'day') return `Lịch theo tuổi ${who(q.person)}`;
+  if (tab === 'prof') return `${who(q.person)}${q.person.birth ? ', sinh ' + fmtDate(q.person.birth) : ''} · hạn năm ${q.year}`;
+  if (tab === 'nha') return `${P.DOI_TUONG[q.obj].ten} · ${q.three.length >= 2 ? 'trung bình ' + q.three.length + ' lần đo' : q.deg + '°'} · theo tuổi ${who(q.person)}`;
+  if (tab === 'hop') return `${P.QUAN_HE[q.rel].ten}: ${who(q.a)} và ${who(q.b)}`;
+  if (tab === 'lb') return `Kích thước ${q.mm} mm`;
+}
+function formState(tab) {
+  const f = $(FORM[tab]); let sm = $(FORM[tab] + '-sum');
+  if (!sm) { sm = document.createElement('div'); sm.className = 'qsum'; sm.id = FORM[tab] + '-sum'; sm.innerHTML = `<span></span><button type="button" class="ghost" data-edit="${tab}">Sửa thông tin</button>`; f.after(sm); }
+  const done = !!S.ui.q[tab] && !S.ui.edit[tab];
+  f.hidden = done; sm.hidden = !done; sm.firstChild.textContent = summary(tab);
+}
+function run(tab) { try { RENDER[tab](); } catch (e) { console.error(tab, e); } formState(tab); save(); }
+const show = (id) => setTimeout(() => $(id).closest('.view').scrollIntoView({ block: 'start', behavior: smooth() }), 30);
+
+// ---- nút Xem của từng tab ----
+function onSubmit(id, fn) {
+  $(id).addEventListener('submit', (e) => {
+    e.preventDefault();
+    let m = $(id).querySelector('.fmsg');
+    if (!m) { m = document.createElement('p'); m.className = 'fmsg full'; m.setAttribute('role', 'alert'); $(id).append(m); }
+    m.textContent = '';
+    const tab = Object.keys(FORM).find((k) => FORM[k] === id);
+    try { S.ui.edit[tab] = false; fn(); } catch (err) { S.ui.edit[tab] = true; formState(tab); m.textContent = err.message || 'Thông tin chưa hợp lệ.'; }
+  });
+}
+onSubmit('f-day', () => {
+  const date = S.ui.q.day?.date || todayStr();
+  S.ui.q.day = { mode: 'ngay', person: ppRead('dn'), date, time: date === todayStr() ? nowTime() : '09:00' };
+  if (S.ui.tile.day && !['tong', 'gio', 'viec'].includes(S.ui.tile.day) && !(S.ui.tile.day in { 'than-sao': 1, 'kieng-ky': 1, 'voi-tuoi': 1, 'xuat-hanh': 1, lich: 1 })) S.ui.tile.day = '';
+  $('c-time').value = S.ui.q.day.time;
+  run('day'); show('day-res');
+});
+onSubmit('f-prof', () => {
+  const t = parse(todayStr());
+  S.ui.q.prof = { person: ppRead('pr'), year: +$('p-y').value || P.solarToLunar(t.day, t.month, t.year).year };
+  run('prof'); show('prof-res');
+});
+onSubmit('f-nha', () => {
+  const raw = $('n-3').value.trim();
+  S.ui.q.nha = { person: ppRead('hn'), obj: $('n-obj').value, date: $('n-date').value || todayStr(), deg: +$('n-degv').value || 0, three: raw ? raw.split(',').map(Number).filter((x) => !isNaN(x)) : [] };
+  S.ui['n-obj'] = $('n-obj').value; S.ui['n-degv'] = $('n-degv').value;
+  run('nha'); show('nha-res');
+});
+onSubmit('f-hop', () => {
+  const t = parse(todayStr());
+  S.ui.q.hop = { rel: $('h-rel').value, a: ppRead('h1'), b: ppRead('h2'), year: P.solarToLunar(t.day, t.month, t.year).year };
+  S.ui['h-rel'] = $('h-rel').value;
+  run('hop'); show('hop-res');
+});
+onSubmit('f-lb', () => { S.ui.q.lb = { mm: +$('lb-mm').value || 0 }; run('lb'); show('lb-res'); });
+
+// ---- khởi tạo ----
+const t0 = parse(todayStr());
+$('d').value = S.ui.q.day?.date || todayStr();
+$('dt').value = S.ui.q.day?.time || nowTime();
+$('n-date').value = todayStr();
+$('p-y').value = S.ui.q.prof?.year || P.solarToLunar(t0.day, t0.month, t0.year).year;
+$('c-act').innerHTML = Object.entries(P.ACTIVITIES).map(([k, a]) => `<option value="${k}">${esc(a.name)}</option>`).join('');
+for (const id of ['c-act', 'c-n', 'c-time', 'n-degv', 'n-obj', 'h-rel', 'lb-mm']) if (S.ui[id] != null) $(id).value = S.ui[id];
+$('n-deg').value = $('n-degv').value;
+$('db-d').innerHTML = DAY_OPTS; $('db-m').innerHTML = MON_OPTS;
+ppAll(); renderDB();
+
+// ---- sự kiện chung ----
+document.addEventListener('toggle', (e) => {
+  const el = e.target; if (!el.matches || !el.matches('details.ex[data-k]')) return;
+  const set = new Set(S.ui.exOpen || []); el.open ? set.add(el.dataset.k) : set.delete(el.dataset.k);
+  S.ui.exOpen = [...set]; save();
+}, true);
+document.addEventListener('click', (e) => {
+  const tile = e.target.closest('[data-tile]');
+  if (tile) {
+    const tab = tile.dataset.tab, id = tile.dataset.tile;
+    S.ui.tile[tab] = id; run(tab);
+    const pnl = $(`tp-${tab}-${id}`); pnl.scrollTop = 0; pnl.querySelector('h3').focus();
+    return;
+  }
+  const close = e.target.closest('.tp-x');
+  if (close || e.target.id === 'scrim') { closeSheet(); return; }
+  const ed = e.target.closest('[data-edit]');
+  if (ed) { S.ui.edit[ed.dataset.edit] = true; formState(ed.dataset.edit); $(FORM[ed.dataset.edit]).querySelector('select,input').focus(); return; }
+  const act = e.target.closest('#day-acts [data-act]');
+  if (act) { $('c-act').value = act.dataset.act; S.ui['c-act'] = act.dataset.act; run('day'); setTimeout(() => $('x-chon').scrollIntoView({ block: 'start', behavior: smooth() }), 0); return; }
+  const cal = e.target.closest('[data-cal]');
+  if (cal) { const ym = S.ui.calYM; let mm = ym.m + +cal.dataset.cal, yy = ym.y; if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; } S.ui.calYM = { ...ym, y: yy, m: mm }; run('day'); return; }
+  const md = e.target.closest('[data-mode]');
+  if (md) { S.ui.q.day.mode = md.dataset.mode; S.ui.tile.day = ''; run('day'); return; }
+  const go = e.target.closest('[data-goto]');
+  if (go) { const inCal = !!go.closest('#mcal'); $('d').value = go.dataset.goto; S.ui.q.day.date = go.dataset.goto; S.ui.q.day.mode = 'ngay'; S.ui.q.day.time = go.dataset.goto === todayStr() ? nowTime() : '09:00'; $('c-time').value = S.ui.q.day.time; S.ui['c-time'] = S.ui.q.day.time; if (!inCal) S.ui.tile.day = 'tong'; if (inCal && S.ui.calAct) { $('c-act').value = S.ui.calAct; S.ui.tile.day = 'viec'; } run('day'); if (inCal && S.ui.calAct) setTimeout(() => $('x-chon').scrollIntoView({ block: 'start' }), 0); if (!inCal) show('day-res'); return; }
+  const h = e.target.closest('#gio button[data-h]');
+  if (h) {
+    selHour.h = +h.dataset.h;
+    { S.ui.q.day.mode = 'gio'; const hh = (selHour.h * 2 + 24) % 24; S.ui.q.day.time = `${pad(hh)}:00`; selHour.date = S.ui.q.day.date + S.ui.q.day.time; $('dt').value = S.ui.q.day.time; S.ui.tile.day = 'gkl'; run('day'); show('day-res'); return; }
+    run('day'); $('gio-d').scrollIntoView({ block: 'nearest', behavior: smooth() });
+  }
+});
+// ---- tab Người đã lưu ----
+let dbEdit = '';
+function renderDB() {
+  $('db-list').innerHTML = S.people.length ? S.people.map((x) => `<div class="dbi"><b>${esc(x.name)}</b><span class="note">${esc(desc(x))} · ${esc(toProfile(x).tuoi)}</span><div class="acts"><button type="button" class="ghost" data-dbe="${esc(x.id)}">Sửa</button><button type="button" class="ghost" data-dbd="${esc(x.id)}">Xoá</button></div></div>`).join('') : '<p class="note">Chưa lưu ai. Nhập thông tin ở trên rồi bấm Lưu.</p>';
+}
+function dbFill(x) { dbEdit = x ? x.id : ''; $('db-name').value = x?.name || ''; $('db-g').value = x?.gender || 'nam'; $('db-y').value = x?.year || ''; const bd = x?.birth ? parse(x.birth) : null; $('db-d').value = bd ? String(bd.day) : ''; $('db-m').value = bd ? String(bd.month) : ''; $('db-t').value = x?.time || ''; $('db-save').textContent = x ? 'Lưu thay đổi' : 'Lưu'; }
+$('f-db').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const year = +$('db-y').value;
+  const name = $('db-name').value.trim();
+  if (!name) { $('db-msg').textContent = 'Nhập tên gọi hoặc vai trò (ví dụ: Gia chủ).'; $('db-name').focus(); return; }
+  if (!year || year < 1900 || year > 2100) { $('db-msg').textContent = 'Nhập năm sinh.'; $('db-y').focus(); return; }
+  let birth; try { birth = makeBirth(year, +$('db-d').value, +$('db-m').value, 'Ngày sinh'); } catch (err) { $('db-msg').textContent = err.message; return; }
+  const x = { id: dbEdit || uid(), name, gender: $('db-g').value, year, birth, time: birth ? $('db-t').value : '' };
+  const i = S.people.findIndex((p) => p.id === x.id);
+  if (i >= 0) S.people[i] = x; else S.people.push(x);
+  $('db-msg').textContent = `Đã lưu ${name}. Ở các tab xem, chọn “${name}” trong ô chọn người.`;
+  dbFill(null); renderDB(); ppAll(); save();
+});
+$('db-clear').addEventListener('click', () => { dbFill(null); $('db-msg').textContent = ''; $('db-name').focus(); });
+$('db-list').addEventListener('click', (e) => {
+  const ed = e.target.closest('[data-dbe]'), del = e.target.closest('[data-dbd]');
+  if (ed) { dbFill(S.people.find((x) => x.id === ed.dataset.dbe)); $('db-msg').textContent = 'Đang sửa. Bấm “Lưu thay đổi” khi xong.'; $('f-db').scrollIntoView({ block: 'start', behavior: smooth() }); $('db-name').focus(); }
+  if (del) {
+    const x = S.people.find((p) => p.id === del.dataset.dbd);
+    if (!x || !confirm(`Xoá ${x.name} khỏi danh sách?`)) return;
+    S.people = S.people.filter((p) => p.id !== x.id); if (dbEdit === x.id) dbFill(null);
+    $('db-msg').textContent = `Đã xoá ${x.name}.`; renderDB(); ppAll(); save();
+  }
+});
+document.addEventListener('change', (e) => {
+  const id = e.target.id || '';
+  if (/^(dn|pr|hn|h1|h2)-who$/.test(id)) { const k = id.slice(0, 2); ppSync(k); S.ui[id] = e.target.value; save(); }
+  if (id.startsWith('hn-') || id === 'n-obj') previewNha();
+  if (id === 'cal-act') { S.ui.calAct = e.target.value; if (e.target.value) { $('c-act').value = e.target.value; S.ui['c-act'] = e.target.value; } run('day'); $('cal-act').focus(); return; }
+  if (id === 'cal-m' && e.target.value) { const [yy, mm] = e.target.value.split('-').map(Number); S.ui.calYM = { ...S.ui.calYM, y: yy, m: mm }; run('day'); return; }
+  if (e.target.closest('#c-people') || id === 'c-act' || id === 'c-n' || id === 'c-time') { for (const k of ['c-act', 'c-n', 'c-time']) S.ui[k] = $(k).value; if (S.ui.q.day) run('day'); }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'n-deg') { $('n-degv').value = e.target.value; previewNha(); }
+  if (e.target.id === 'n-degv') { $('n-deg').value = e.target.value; previewNha(); }
+});
+addEventListener('hashchange', route);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+route();
+for (const t of Object.keys(RENDER)) run(t);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<style>
+/* ===== Giao diện 2: nền lạnh, gọn; la bàn và tờ lịch giữ chất liệu truyền thống ===== */
+:root{--bg:light-dark(#eef1f5,#0e131c);--card:light-dark(#ffffff,#161d29);--ink:light-dark(#1b2333,#e6eaf2);--mute:light-dark(#5d6879,#98a3b6);--line:light-dark(#dde3eb,#283246);--soft:light-dark(#f4f6f9,#1c2433);
+  --jade:light-dark(#1d7656,#5ccf9f);--bad:light-dark(#bf3a2b,#ff8a78);--red:light-dark(#bf3a2b,#ff8a78);--gold:light-dark(#b07a1e,#e0b45a);--okbg:light-dark(#e7f4ee,#12291f);--navy:#1c2940;--cin:#c0392b;
+  --r-lg:20px;--r-md:14px;--r-sm:10px;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18)}
+:root{--badbg:light-dark(#fbece9,#33191a)}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16px;letter-spacing:-.005em}
+h1,h2,h3,.concl .hl,.subh,.hd-card>h4,.mcal .mh b,.sheet .sd,.lsheet b,.verdict b,.read b{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em}
+h3{font-weight:700}
+input,select{border-radius:var(--r-sm);border-color:var(--line);background:var(--card)}
+input:focus,select:focus{border-color:var(--jade)}
+button{border-radius:var(--r-sm);font-weight:700}
+button.ghost{background:var(--card)}
+/* thanh trên */
+header{position:sticky;top:0;z-index:15;background:var(--navy);color:#fff}
+.appbar{border:0;padding:10px max(4vw,16px);min-height:56px}
+.brand h1{color:#fff;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.bar-t{font-weight:700;opacity:.75;font-size:15px}
+@media(max-width:760px){.brand h1{font-size:17px}}
+/* điều hướng: máy tính là cột bên trái, điện thoại là thanh dưới */
+nav{background:var(--card);border-color:var(--line)}
+nav a{color:var(--mute);font-weight:600}
+nav a[aria-current=true]{color:var(--jade);border-color:var(--jade)}
+@media(min-width:1024px){
+  nav{position:fixed;top:56px;bottom:0;left:0;width:228px;border:0;border-right:1px solid var(--line);z-index:10}
+  nav .wrap{flex-direction:column;gap:4px;padding:16px 12px;overflow:visible}
+  nav a{border:0;border-radius:var(--r-sm);padding:10px 12px}
+  nav a[aria-current=true]{background:var(--okbg)}
+  main,footer{margin-left:228px}
+  .band{padding:28px 40px}
+}
+@media(max-width:760px){nav a[aria-current=true]{background:var(--okbg)}nav{box-shadow:0 -4px 16px -10px rgba(16,24,40,.4)}header{position:static}}
+@media(min-width:761px) and (max-width:1023px){nav{top:56px}}
+.wrap{max-width:1080px}
+.band{padding-top:20px}
+.view>.wrap>h2{margin-bottom:4px}
+/* khung nhập */
+.qform{border-radius:var(--r-lg);border-color:var(--line);box-shadow:var(--shadow);padding:18px;gap:14px 16px}
+.ppn{background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md)}
+.qform .go button[type=submit]{border-radius:var(--r-md);min-height:52px}
+.qsum{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px 10px 16px;margin:12px 0 16px;box-shadow:var(--shadow)}
+.qsum span{font-weight:600}
+.qsum button{min-height:40px;padding:6px 14px}
+/* tờ lịch: chất liệu lịch bloc truyền thống */
+.sheet{border-radius:var(--r-lg);box-shadow:var(--shadow);border-color:var(--line)}
+.sheet .top{background:var(--cin);letter-spacing:.02em}
+.sheet .sd{font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.lsheet{border-top:1px dashed var(--line)}
+.lsheet b{font-weight:800;color:var(--cin)}
+.seal{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:800;border-radius:8px}
+.verdict{border-radius:var(--r-md);box-shadow:var(--shadow);border-left-width:6px}
+.verdict b{font-weight:800}
+.mcal{border-radius:var(--r-lg);box-shadow:var(--shadow);border-color:var(--line)}
+.mcal .mh b{font-weight:800}
+.mcal .c{border-radius:var(--r-sm)}
+.mcal .c.tot{background:#1d7656}.mcal .c.kha{background:#4a7d3a}.mcal .c.trung{background:#a8741a}.mcal .c.xau{background:#bf3a2b}
+/* ô kết quả: phẳng, đủ màu, bo góc nhỏ hơn khung lớn */
+.tiles{gap:12px}
+.tile{background-image:none;border-radius:var(--r-md);box-shadow:none;min-height:96px;padding:12px 14px}
+.tile:hover{transform:none;filter:brightness(1.06)}
+.tile .tl{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;opacity:.88}
+.tile .tv{font-size:16px;font-weight:700}
+.tile.tot{--tc:#1d7656}.tile.kha{--tc:#4a7d3a}.tile.trung{--tc:#a8741a}.tile.xau{--tc:#bf3a2b}
+.tile.none.c-blue{--tc:#2d5a8c}.tile.none.c-plum{--tc:#6a4278}.tile.none.c-ink{--tc:#3c4658}.tile.none.c-jade{--tc:#1d7656}.tile.none.c-gold{--tc:#a8741a}.tile.none.c-red{--tc:#bf3a2b}
+.tile[aria-expanded=true]{outline:3px solid var(--ink);outline-offset:2px}
+/* khung chi tiết: tấm trượt từ dưới lên (điện thoại), ngăn bên phải (máy tính) */
+#scrim{position:fixed;inset:0;background:rgba(10,15,25,.48);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+body.sheet-open #scrim{opacity:1;pointer-events:auto}
+body.sheet-open{overflow:hidden}
+#tile-panels .panel,.tp{margin:0!important}
+.tp{position:fixed;z-index:31;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;overscroll-behavior:contain;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--bg);border:0;box-shadow:0 -10px 40px -10px rgba(0,0,0,.4);animation:sheetUp .22s ease-out}
+.tp>h3{position:sticky;top:0;z-index:1;padding:14px 16px;font-size:17px}
+.tp>h3:focus{outline:none}
+.tp>.pb{padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+@keyframes sheetUp{from{transform:translateY(32px)}to{transform:none}}
+@media(min-width:761px){
+  .tp{left:auto;top:0;bottom:0;width:min(560px,92vw);max-height:none;border-radius:var(--r-lg) 0 0 var(--r-lg);animation:sheetIn .22s ease-out}
+  @keyframes sheetIn{from{transform:translateX(32px)}to{transform:none}}
+}
+.tp .cols{grid-template-columns:minmax(0,1fr)}
+.xs>h3{background:var(--pc)}
+.xs.c-gold{--pc:#a8741a}.xs.c-red{--pc:#b0362a}.xs.c-blue{--pc:#2d5a8c}.xs.c-plum{--pc:#6a4278}.xs.c-ink{--pc:#3c4658}.xs.c-jade{--pc:#1d7656}
+.tp.xs{background:var(--bg)}
+.tp>h3 button{border-radius:999px}
+/* khối nội dung */
+.concl{border-radius:var(--r-md);box-shadow:var(--shadow);border-color:var(--line)}
+.concl .hl{font-weight:800;font-size:18px;letter-spacing:-.01em}
+details.ex{border-radius:var(--r-sm);border-color:var(--line)}
+.hd-card{border-radius:var(--r-md);border-color:var(--line)}
+.gio button{border-radius:var(--r-sm)}
+.gio button[aria-pressed=true]{background:#1d7656;border-color:#1d7656}
+.dbi{border-radius:var(--r-md);box-shadow:var(--shadow);border-color:var(--line);border-left-color:var(--jade)}
+.cpbest{border-radius:var(--r-md)}
+.people button{border-radius:999px}
+footer{background:transparent!important;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.tp{animation:none}#scrim{transition:none}}
+.mcal .mh .mj{flex:1;display:flex;justify-content:center}
+.mcal .mh .mj{position:relative;cursor:pointer;border-radius:var(--r-sm);padding:4px 8px}
+.mcal .mh .mj:hover,.mcal .mh .mj:focus-within{background:var(--soft)}
+.mcal .mh .mj:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.mcal .mh input[type=month]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;min-height:0;padding:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mcal .ca{display:grid;gap:4px;margin:0 0 10px}.mcal .ca label{font-size:14px;font-weight:600;color:var(--mute)}.mcal .ca select{min-height:40px;font-size:14px}
+.mcal .c{gap:2px;min-height:68px;padding:5px 2px}
+.mcal .c .s{font-size:17px;font-weight:800;line-height:1}
+.mcal .c .l{font-size:10.5px;font-weight:600;opacity:1;background:rgba(0,0,0,.28);border-radius:6px;padding:1px 6px;min-width:22px;text-align:center}
+.mcal .c .p{font-size:10.5px;font-weight:800;opacity:1;background:#fff;color:var(--tcol,#1b2333);border-radius:999px;padding:1px 6px;min-width:22px;text-align:center}
+.mcal .c.tot{--tcol:#1d7656}.mcal .c.kha{--tcol:#4a7d3a}.mcal .c.trung{--tcol:#8a5d12}.mcal .c.xau{--tcol:#bf3a2b}
+.mcal .lk{display:inline-flex;align-items:center;gap:5px}
+.mcal .lk b{display:inline-block;font-size:11px;border-radius:6px;padding:0 5px;line-height:16px}
+.mcal .ks{background:#3c4658;color:#fff;font-size:13px!important}.mcal .kl{background:#6b7280;color:#fff}.mcal .kp{background:#fff;color:#1d7656;border:1px solid var(--line);border-radius:999px!important}
+@media(max-width:760px){.mcal{padding:10px}.mcal .mg{gap:3px}.mcal .c{min-height:62px}.mcal .c .s{font-size:15px}.mcal .c .l,.mcal .c .p{font-size:10px;padding:1px 4px;min-width:0}}
+.vbtn{margin-top:10px;min-height:38px;padding:4px 14px;font-size:14px}
+</style>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body>
+</html>
