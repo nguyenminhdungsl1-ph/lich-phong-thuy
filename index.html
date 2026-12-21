@@ -298,7 +298,7 @@ svg text{font-family:inherit}
       </div>
       <div>
         <div class="grid" style="align-items:end">
-          <div><label for="n-degv">Số độ (nhập tay)</label><input type="number" id="n-degv" min="0" max="360" step="0.5" value="135"></div>
+          <div><label for="n-degv">Số độ (tự theo la bàn khi bật, hoặc nhập tay)</label><input type="number" id="n-degv" min="0" max="360" step="0.5" value="135"></div>
           <div><label for="n-3">Các lần đo đã chốt</label><input id="n-3" placeholder="134, 136, 135.5"></div>
         </div>
         <input type="range" id="n-deg" min="0" max="359.5" step="0.5" value="135" style="padding:0;margin-top:8px" aria-label="Kéo chỉnh độ hướng">
@@ -359,7 +359,7 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 21 (21/12/2026).
 </div></footer>
 
 <script type="module">
@@ -757,7 +757,7 @@ function onOrient(e) {
   live.tilt = Math.acos(Math.max(-1, Math.min(1, Math.cos(b) * Math.cos(g)))) / r;
   live.got = true;
   showHeading(live.heading);
-  if (!live.t || Date.now() - live.t > 500) { live.t = Date.now(); previewNha(); }
+  if (!live.t || Date.now() - live.t > 500) { live.t = Date.now(); const v = (Math.round(live.heading * 2) / 2).toFixed(1); $('n-degv').value = v; $('n-deg').value = v; S.ui['n-degv'] = v; previewNha(); }
   $('cp-tilt').hidden = false;
   $('cp-tilt').classList.toggle('bad', live.tilt > 10);
   $('cp-tv').textContent = `Nghiêng ${Math.round(live.tilt)}°`;
@@ -1117,6 +1117,6 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 @media(max-width:760px){.mcal{padding:10px}.mcal .mg{gap:3px}.mcal .c{min-height:62px}.mcal .c .s{font-size:15px}.mcal .c .l,.mcal .c .p{font-size:10px;padding:1px 4px;min-width:0}}
 .vbtn{margin-top:10px;min-height:38px;padding:4px 14px;font-size:14px}
 </style>
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+<script>if ("serviceWorker" in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").then((r) => r.update()).catch(() => {}); let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done) { done = true; location.reload(); } }); }</script>
 </body>
 </html>
