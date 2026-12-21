@@ -280,32 +280,34 @@ svg text{font-family:inherit}
 <section class="view band" id="v-nha"><div class="wrap">
   <h2>Xem hướng</h2>
   <form class="qform" id="f-nha">
-    <div class="pp" id="hn"></div>
-    <div><label for="n-obj">Bạn muốn xem</label><select id="n-obj">
+    <div class="full"><label for="n-obj">Bạn muốn xem</label><select id="n-obj">
       <option value="nha">Nhà ở (hướng cửa chính)</option><option value="van_phong">Văn phòng, trụ sở, chi nhánh</option><option value="cua_hang">Cửa hàng, quầy kinh doanh</option>
       <option value="ban_lam_viec">Bàn làm việc (hướng ngồi)</option><option value="giuong">Giường ngủ (hướng đầu giường)</option><option value="bep">Bếp nấu</option>
       <option value="ban_tho">Bàn thờ</option><option value="phong">Vị trí một phòng trong nhà</option></select></div>
-    <div><label for="n-date">Xem phi tinh cho ngày</label><input type="date" id="n-date"></div>
     <div class="full compass">
-      <div>
+      <div class="cpw">
         <div class="read"><b id="cp-deg">135°</b><span id="cp-dir">Đông Nam</span></div>
         <p class="note" style="text-align:center;margin:0" id="cp-son"></p>
         <div class="tilt" id="cp-tilt" hidden><svg width="40" height="40" viewBox="-20 -20 40 40"><circle r="18" fill="none" stroke="var(--line)"/><circle r="6" fill="none" stroke="var(--line)"/><circle id="cp-bub" r="5" fill="var(--gold)"/></svg><div><b id="cp-tv">Nghiêng 0°</b><br><span class="note">giữ máy nằm phẳng</span></div></div>
-        <svg id="cp" viewBox="-175 -185 350 360" role="img" aria-label="La bàn 24 sơn" style="width:100%;max-width:420px;display:block;margin:auto"></svg>
-        <div class="btns"><button type="button" id="cp-live">Bật la bàn trực tiếp</button><button type="button" class="ghost" id="cp-cap">Chốt lần đo</button><button type="button" class="ghost" id="cp-clr">Xoá các lần đo</button></div>
-        <p class="note" id="cp-msg" style="text-align:center"></p>
-        <div id="cp-best" class="cpbest"></div>
+        <svg id="cp" viewBox="-175 -185 350 360" role="img" aria-label="La bàn 24 sơn"></svg>
+        <div class="btns"><button type="button" id="cp-live">Bật la bàn</button><button type="button" class="ghost" id="cp-cap">Chốt lần đo</button><button type="button" class="ghost" id="cp-clr">Xoá lần đo</button></div>
+        <p class="note" id="cp-msg" style="text-align:center;margin:0"></p>
       </div>
-      <div>
-        <div class="grid" style="align-items:end">
-          <div><label for="n-degv">Số độ (tự theo la bàn khi bật, hoặc nhập tay)</label><input type="number" id="n-degv" min="0" max="360" step="0.5" value="135"></div>
-          <div><label for="n-3">Các lần đo đã chốt</label><input id="n-3" placeholder="134, 136, 135.5"></div>
+      <div class="cpr">
+        <div class="degrow">
+          <div><label for="n-degv">Số độ</label><input type="number" id="n-degv" min="0" max="360" step="0.5" value="135" inputmode="decimal"></div>
+          <button type="submit">Xem hướng</button>
         </div>
-        <input type="range" id="n-deg" min="0" max="359.5" step="0.5" value="135" style="padding:0;margin-top:8px" aria-label="Kéo chỉnh độ hướng">
-        <p class="note" id="n-how" style="margin:10px 0 0"></p>
-        <div class="go" style="margin-top:12px"><button type="submit">Xem hướng</button></div>
+        <p class="ppsum" id="n-for"></p>
       </div>
     </div>
+    <div class="full"><div id="cp-best" class="cpbest" style="margin:0"></div></div>
+    <div class="pp" id="hn"></div>
+    <div><label for="n-3">Các lần đo đã chốt</label><input id="n-3" placeholder="134, 136, 135.5"></div>
+    <div><label for="n-date">Xem phi tinh cho ngày</label><input type="date" id="n-date"></div>
+    <div class="full"><label for="n-deg">Kéo chỉnh số độ</label><input type="range" id="n-deg" min="0" max="359.5" step="0.5" value="135" style="padding:0">
+      <p class="note" id="n-how" style="margin:10px 0 0"></p>
+      <div class="go" style="margin-top:12px"><button type="submit">Xem hướng</button></div></div>
   </form>
   <div id="nha-res" hidden>
     <p class="note tip" id="n-who"></p>
@@ -359,7 +361,7 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 21 (21/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 22 (21/12/2026).
 </div></footer>
 
 <script type="module">
@@ -701,6 +703,7 @@ function previewNha() {
   const dt = P.DOI_TUONG[obj];
   $('n-how').textContent = `Cách đo: ${dt.doHuong} Máy nằm phẳng, chốt 3 lần ở 3 điểm cách nhau 1–2 m.`;
   bestList(me, obj, deg);
+  $('n-for').textContent = `Tính theo tuổi ${me.tuoi} (cung ${me.cungPhi}). Đổi người ở mục “Tính theo tuổi” bên dưới.`;
 }
 function bestList(me, obj, deg) {
   const R = dirRanks(me.cungPhi, obj);
@@ -1116,6 +1119,21 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 .mcal .ks{background:#3c4658;color:#fff;font-size:13px!important}.mcal .kl{background:#6b7280;color:#fff}.mcal .kp{background:#fff;color:#1d7656;border:1px solid var(--line);border-radius:999px!important}
 @media(max-width:760px){.mcal{padding:10px}.mcal .mg{gap:3px}.mcal .c{min-height:62px}.mcal .c .s{font-size:15px}.mcal .c .l,.mcal .c .p{font-size:10px;padding:1px 4px;min-width:0}}
 .vbtn{margin-top:10px;min-height:38px;padding:4px 14px;font-size:14px}
+#f-nha .compass{gap:14px 24px;align-items:start}
+#f-nha .cpw svg#cp{width:100%;max-width:400px;display:block;margin:4px auto 0}
+#f-nha .degrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:end}
+#f-nha .degrow input{font-size:22px;font-weight:800;text-align:center;min-height:52px}
+#f-nha .degrow button{min-height:52px;font-size:17px;border-radius:var(--r-md)}
+#f-nha .btns{margin:4px 0}
+#f-nha .btns button{min-height:42px;padding:6px 12px;font-size:14px}
+#n-for{margin:8px 0 0}
+@media(max-width:760px){
+  #f-nha .read b{font-size:46px}
+  #f-nha .cpw svg#cp{max-width:262px}
+  #f-nha .cpr{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5}
+  #f-nha .cpr{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px;box-shadow:0 -6px 18px -10px rgba(16,24,40,.35)}
+  #f-nha .cpr #n-for{font-size:12.5px}
+}
 </style>
 <script>if ("serviceWorker" in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").then((r) => r.update()).catch(() => {}); let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done) { done = true; location.reload(); } }); }</script>
 </body>
