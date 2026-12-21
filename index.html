@@ -895,6 +895,7 @@ onSubmit('f-prof', () => {
 });
 onSubmit('f-nha', () => {
   const raw = $('n-3').value.trim();
+  if (live.on && live.heading !== null) { const v = (Math.round(live.heading * 2) / 2).toFixed(1); $('n-degv').value = v; $('n-deg').value = v; }
   S.ui.q.nha = { person: ppRead('hn'), obj: $('n-obj').value, date: $('n-date').value || todayStr(), deg: +$('n-degv').value || 0, three: raw ? raw.split(',').map(Number).filter((x) => !isNaN(x)) : [] };
   S.ui['n-obj'] = $('n-obj').value; S.ui['n-degv'] = $('n-degv').value;
   run('nha'); show('nha-res');

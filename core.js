@@ -3962,6 +3962,15 @@ var PHONG_HOP = {
   "Tuyệt Mệnh": "nhà vệ sinh, kho, cầu thang"
 };
 var tiet = (d) => mod(DU_NIEN_INFO[d].hanh + 1, 5);
+var HOA_DN = {
+  "Hoạ Hại": { ngan: "đồ kim loại (đồng, inox)", vat: "chặn giấy bằng đồng, đồng hồ kim loại, tượng đồng nhỏ; màu trắng, xám, vàng kim", tranh: "đồ màu vàng đất, nâu, đá, gốm sứ", viec: "Giữ lời nói, kiểm tra kỹ giấy tờ, tránh hứa hẹn vội", viecWhy: "Hướng Hoạ Hại dễ sinh thị phi vặt, hao hụt nhỏ." },
+  "Lục Sát": { ngan: "chậu cây xanh lá to", vat: "kim tiền, trầu bà, lưỡi hổ, đồ gỗ; màu xanh lá", tranh: "bể cá, bình nước, đồ màu đen, xanh dương", viec: "Tránh tranh luận, đàm phán căng thẳng khi đang quay về hướng này", viecWhy: "Hướng Lục Sát dễ sinh cãi vã, rắc rối tình cảm, mất tập trung." },
+  "Ngũ Quỷ": { ngan: "đá, gốm sứ, pha lê", vat: "quả cầu đá, bình gốm, pha lê; màu vàng, nâu đất", tranh: "đèn đỏ, đồ màu đỏ, tím, nhiều cây xanh", viec: "Cẩn thận tiền bạc, giấy tờ tài chính, thiết bị điện; đề phòng tiểu nhân", viecWhy: "Hướng Ngũ Quỷ dễ hao tài, mất mát, cháy chập." },
+  "Tuyệt Mệnh": { ngan: "bình nước sạch hoặc bể cá nhỏ", vat: "bình nước, bể cá nhỏ, tranh sông nước; màu đen, xanh dương", tranh: "đồ kim loại, đồ màu trắng, bạc", viec: "Hạn chế ngồi, nằm lâu; tránh quyết định lớn khi đang quay về hướng này", viecWhy: "Tuyệt Mệnh là hướng xấu nhất với tuổi; nên ưu tiên đổi hướng khi có thể." }
+};
+var VERB = { nha: "Cửa chính quay về", van_phong: "Cửa trụ sở quay về", cua_hang: "Cửa hàng quay về", ban_lam_viec: "Đang ngồi quay mặt về", giuong: "Đầu giường quay về", bep: "Mặt bếp nhìn về", ban_tho: "Bàn thờ nhìn về", phong: "Góc" };
+var CHO_DAT = { nha: "hai bên cửa chính hoặc ngay sảnh vào", van_phong: "hai bên cửa, quầy lễ tân", cua_hang: "hai bên cửa, quầy thu ngân", ban_lam_viec: "trên bàn, phía trước mặt hoặc góc bàn", giuong: "trên tab đầu giường", bep: "ở cửa bếp hoặc trên kệ bếp (không đặt nước sát lửa)", ban_tho: "hai bên bàn thờ", phong: "trong góc này" };
+var HUONG_LIST = ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"];
 function bangPhiTinh(grid, yd, mark) {
   const order = ["Trung cung", "Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"];
   return order.map((c) => {
@@ -4024,6 +4033,52 @@ function concludeView(obj, deg, p, date) {
     khongNen.push({ text: `Để ${ten} quay về ${bt[7]} (Tuyệt Mệnh) hoặc ${bt[6]} (Ngũ Quỷ)`, why: "Hai hướng xấu nhất với tuổi." });
     conclusion = { tone: good ? dt.uuTien.slice(0, 2).includes(dn) ? "tot" : "kha" : dn === "Tuyệt Mệnh" || dn === "Ngũ Quỷ" ? "xau" : "trung", headline: `${dt.ten} quay về ${h} ${deg}° (sơn ${s.son}) là ${dn} với ${dt.nguoi} cung ${p.cungPhi}: ${good ? dt.uuTien.slice(0, 2).includes(dn) ? "rất hợp" : "hợp" : "chưa hợp, nên điều chỉnh"}.`, tot, xau, nen, khongNen };
   }
+  if (obj !== "phong") {
+    const goods = HUONG_LIST.map((x, i) => ({ huong: x, c: i * 45, dn: duNienOf(p.cungPhi, x) })).filter((x) => DU_NIEN_TOT.has(x.dn));
+    const near = goods.map((x) => ({ ...x, rot: (x.c - deg + 540) % 360 - 180 })).sort((a, b) => Math.abs(a.rot) - Math.abs(b.rot))[0];
+    const rotTxt = (r) => `${Math.abs(Math.round(r))}° ${r >= 0 ? "sang phải (theo chiều kim đồng hồ)" : "sang trái (ngược chiều kim đồng hồ)"}`;
+    const verdict = good ? dt.uuTien[0] === dn ? "tốt nhất" : "tốt" : dn === "Tuyệt Mệnh" ? "xấu nhất" : dn === "Ngũ Quỷ" ? "xấu" : "xấu nhẹ";
+    const giu = [], tranh = [];
+    if (!good) {
+      const hz = HOA_DN[dn], hT2 = tiet(dn);
+      giu.push({ text: `Giữ nguyên hướng: đặt ${hz.ngan} ${CHO_DAT[obj]}`, why: `Hướng ${dn} do sao ${DU_NIEN_INFO[dn].sao} (hành ${HANH[DU_NIEN_INFO[dn].hanh]}) chủ quản; hành ${HANH[hT2]} rút bớt khí xấu. Gợi ý: ${hz.vat}.` });
+      if (obj === "ban_lam_viec") {
+        giu.push({ text: `Việc quan trọng (ký kết, gọi khách, họp) thì xoay ghế về ${best[0].huong} (${best[0].d})`, why: "Không cần dời bàn: chỉ cần lúc làm việc quan trọng ngồi quay mặt về hướng tốt." });
+        giu.push({ text: "Lưng ghế tựa tường hoặc dùng ghế lưng cao", why: "Có “chỗ dựa” vững giúp giảm ảnh hưởng của hướng xấu." });
+      }
+      if (obj === "giuong") {
+        const opp = duNienOf(p.cungPhi, huong8(deg + 180));
+        if (DU_NIEN_TOT.has(opp))
+          giu.push({ text: `Đảo đầu nằm sang phía ${huong8(deg + 180)} (${opp})`, why: "Không cần kê lại giường: chỉ đổi gối sang đầu kia là đầu quay về hướng tốt." });
+        giu.push({ text: "Đầu giường tựa tường chắc, không có gương chiếu vào giường", why: "Giảm động khí khi ngủ." });
+      }
+      if (obj === "nha" || obj === "van_phong" || obj === "cua_hang") {
+        giu.push({ text: "Đặt bình phong, kệ hoặc chậu cây lớn sau cửa để khí đi vòng, không lao thẳng vào nhà", why: "Làm “lệch” luồng khí từ hướng xấu đi vào." });
+        giu.push({ text: `Ưu tiên ra vào bằng cửa phụ, cổng hoặc lối đi quay về ${best[0].huong}, ${best[1].huong} nếu có`, why: "Khí vào nhà theo lối đi chính mà người dùng hằng ngày." });
+      }
+      if (obj === "bep")
+        giu.push({ text: "Xoay riêng bếp nấu (bếp từ, bếp ga rời) trên mặt bàn bếp cho mặt bếp về hướng tốt", why: "Không cần làm lại tủ bếp." });
+      if (obj === "ban_tho")
+        giu.push({ text: "Giữ bàn thờ sạch, đèn thờ sáng, phía sau tựa tường chắc", why: "Giảm bớt ảnh hưởng khi chưa đổi được hướng." });
+      if (Math.abs(near.rot) <= 45 && obj !== "nha" && obj !== "van_phong" && obj !== "cua_hang")
+        giu.push({ text: `Nếu xoay được một chút: xoay ${rotTxt(near.rot)} là sang ${near.huong} (${near.dn})`, why: "Hướng tốt gần nhất với hướng đang đo, chỉ cần chỉnh lệch bàn, giường." });
+      giu.push({ text: hz.viec, why: hz.viecWhy });
+      tranh.push({ text: `Để ${hz.tranh} ở phía này`, why: `Các thứ này thuộc hành ${HANH[mod(DU_NIEN_INFO[dn].hanh + 4, 5)]}, nuôi sao ${DU_NIEN_INFO[dn].sao} mạnh thêm.` });
+    } else {
+      const hn = DU_NIEN_INFO[dn].hanh;
+      giu.push({ text: `Giữ nguyên hướng ${h} (${dn})`, why: `${DU_NIEN_INFO[dn].y}.` });
+      giu.push({ text: `Tăng cường: đặt ${VAT_HANH[mod(hn + 4, 5)].split(",").slice(0, 2).join(",")} ${CHO_DAT[obj]}`, why: `Hành ${HANH[mod(hn + 4, 5)]} sinh cho sao ${DU_NIEN_INFO[dn].sao} (hành ${HANH[hn]}).` });
+    }
+    conclusion.nen = [...giu, ...conclusion.nen.filter((x) => !giu.some((g) => g.text === x.text) && x.text !== "Hoá giải hướng cửa")];
+    if (!good) {
+      const cap = dn === "Tuyệt Mệnh" || dn === "Ngũ Quỷ" ? "xau" : "trung";
+      const order = ["tot", "kha", "trung", "xau"];
+      if (obj !== "bep" && order.indexOf(conclusion.tone) < order.indexOf(cap))
+        conclusion.tone = cap;
+    }
+    conclusion.khongNen = [...tranh, ...conclusion.khongNen];
+    conclusion.headline = `${VERB[obj]} ${h} ${deg}° (sơn ${s.son}): là ${dn} với tuổi ${p.tuoi} (cung ${p.cungPhi}), ${verdict}.` + (obj === "bep" ? ` Lưng bếp ở ${huong8(deg + 180)} (${duNienOf(p.cungPhi, huong8(deg + 180))}).` : "") + (good ? " Giữ nguyên và tăng cường theo gợi ý." : ` Nếu giữ nguyên hướng này, làm các việc ở mục “Nên làm” để hạn chế${Math.abs(near.rot) <= 45 && !["nha", "van_phong", "cua_hang"].includes(obj) ? `; hoặc xoay ${rotTxt(near.rot)} sang ${near.huong} (${near.dn})` : ""}.`);
+  }
   conclusion.xau.push(...warn);
   if (warn.length && conclusion.tone === "tot")
     conclusion.tone = "kha";
@@ -4049,7 +4104,7 @@ function concludeView(obj, deg, p, date) {
       "Dùng tab này với lựa chọn “Bàn làm việc”, “Giường ngủ”, “Bếp”, “Bàn thờ” để kiểm tra từng thứ."
     ] });
   }
-  if (!good && hT !== null) {
+  if (!good && hT !== null && obj === "phong") {
     pa.push({ label: "Phương án: Hoá giải bằng ngũ hành", value: `Dùng hành ${HANH[hT]} để tiết sao ${DU_NIEN_INFO[dn].sao}`, tone: "kha", body: [
       `Hướng ${dn} do sao ${DU_NIEN_INFO[dn].sao} (hành ${HANH[DU_NIEN_INFO[dn].hanh]}) chủ quản. Dùng hành ${HANH[hT]} (hành mà sao này sinh ra) để rút bớt khí xấu.`,
       `Vật phẩm, màu sắc gợi ý đặt ở ${obj === "phong" ? "góc này" : "khu vực cửa, sảnh hoặc ngay phía trước"}: ${VAT_HANH[hT]}.`,
@@ -4074,6 +4129,15 @@ function concludeView(obj, deg, p, date) {
     "Đo 3 lần ở 3 điểm cách nhau 1–2 m, máy để phẳng, tránh xa cửa sắt, ô tô, tủ điện, loa. Nếu các lần lệch nhau quá 5° thì đo lại.",
     `Mỗi hướng rộng 45°, mỗi sơn rộng 15°. Hướng ${h} từ ${mod(["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"].indexOf(h) * 45 - 22.5, 360)}° đến ${mod(["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"].indexOf(h) * 45 + 22.5, 360)}°.`
   ] });
+  if (!good && obj !== "phong" && HOA_DN[dn]) {
+    const hz = HOA_DN[dn];
+    pa.unshift({ label: `Phương án: Giữ nguyên hướng ${h} ${deg}°, hạn chế cái xấu`, value: `Dùng hành ${HANH[tiet(dn)]}: ${hz.ngan}`, tone: "kha", body: [
+      `Đặt ${CHO_DAT[obj]}: ${hz.ngan} (${hz.vat}).`,
+      `Tránh để ở phía này: ${hz.tranh}.`,
+      `${hz.viec}. ${hz.viecWhy}`,
+      "Cách này giảm bớt ảnh hưởng, không bằng đổi hướng; nên dùng khi chưa thể xoay hoặc dời được."
+    ] });
+  }
   let k = 0;
   for (const it of pa)
     if (it.label.startsWith("Phương án:"))
