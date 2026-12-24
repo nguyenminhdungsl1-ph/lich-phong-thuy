@@ -391,7 +391,7 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 33 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 34 (24/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
@@ -464,7 +464,7 @@ function ppRender(k) {
       <div><label for="${k}-d">Ngày sinh (nếu biết)</label><select id="${k}-d">${DAY_OPTS}</select></div>
       <div><label for="${k}-m">Tháng sinh (nếu biết)</label><select id="${k}-m">${MON_OPTS}</select></div>
       <div><label for="${k}-t">Giờ sinh (nếu biết)</label><input type="time" id="${k}-t" value="${esc(q.time)}"></div>
-      <div><label for="${k}-nm">Tên gọi (nếu muốn lưu)</label><input id="${k}-nm" placeholder="Ví dụ: Ông A" autocomplete="off"></div>
+      <div><label for="${k}-nm">Tên gọi (để lưu)</label><input id="${k}-nm" placeholder="Ví dụ: Ông A" autocomplete="off"></div>
       <label class="ppsv"><input type="checkbox" id="${k}-sv"> Lưu người này vào danh bạ</label>
       <p class="ppsum">Chỉ cần năm sinh là xem được; thêm ngày, giờ sinh để xem chi tiết hơn.</p>
     </div>`;
@@ -1058,7 +1058,7 @@ function renderGieoQue() {
   const list = [{ id: 'ng', title: 'Với người xem', value: ngTxt, tone: v.muc, color: 'gold', full: 'Quẻ với người xem', html: out.ng }];
   if (q.kind !== 'mh') list.push({ id: 'km', title: 'Quẻ Khổng Minh', value: km.steps.map((i) => LD[i].name).join(' → '), tone: km.muc, color: 'jade', full: 'Quẻ Khổng Minh (Tiểu Lục Nhâm)', html: out.km.replace(/<p class="note">Cách bấm quẻ:[\s\S]*?<\/p>/, '') });
   if (q.kind !== 'km') list.push({ id: 'mh', title: 'Quẻ Mai Hoa', value: `${mh.chu.name} → ${mh.bien.name}`, tone, color: 'plum', full: 'Mai Hoa Dịch Số', html: out.mh });
-  list.push({ id: 'doc', title: 'Cách đọc, cách lập quẻ', value: 'Giải thích từng bước', tone: 'none', color: 'blue', cls: 'k-lich', full: 'Cách đọc và cách lập quẻ', html: (q.kind !== 'mh' ? kmDoc : '') + (q.kind !== 'km' ? out.doc : '') + '<p class="note">Phần "Với người xem" là cách app ghép thêm tuổi và mệnh vào quẻ; sách gốc chỉ lập quẻ theo thời điểm hỏi.</p>' });
+  list.push({ id: 'doc', title: 'Cách đọc quẻ', value: 'Cách lập và đọc, từng bước', tone: 'none', color: 'blue', cls: 'k-lich', full: 'Cách đọc và cách lập quẻ', html: (q.kind !== 'mh' ? kmDoc : '') + (q.kind !== 'km' ? out.doc : '') + '<p class="note">Phần "Với người xem" là cách app ghép thêm tuổi và mệnh vào quẻ; sách gốc chỉ lập quẻ theo thời điểm hỏi.</p>' });
   if (list.length % 2) list[list.length - 1].wide = true;
   tiles('gq', list);
 }
@@ -1579,6 +1579,12 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 .dbt{display:flex;align-items:center;gap:10px}.dbt .acts{margin-left:auto;display:flex;gap:6px}
 .dbt .acts button{min-height:34px;padding:4px 12px;font-size:13.5px;width:auto}.dbt .acts .del{color:#a3221a}
 #f-db{border:2px solid #1d7656;margin-top:14px}.dbft{margin:0;font-weight:800;color:#1d7656}
+/* ===== v34: ô giờ trên iPhone không tràn ===== */
+.ppn>div,.dbf>div,.gqtw>div{min-width:0}
+input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left}
+input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
+input[type=time],input[type=date]{min-height:44px;line-height:1.4}
+@media(max-width:360px){#f-nha .csel button{white-space:normal;line-height:1.2;font-size:12.5px}.ppf b,.idk b{font-size:12px}.tile .tl{white-space:normal;font-size:12.5px;overflow-wrap:anywhere}.tile{padding-left:11px!important;padding-right:11px!important}.pp .seg button{padding:4px 7px;font-size:12px}}
 /* ===== Ghi công ===== */
 .credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */
