@@ -220,6 +220,16 @@ details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-hei
   <div class="tiles" id="ov-tiles"></div>
   <div id="ov-panels"><div id="ov-dyn"></div></div>
   <div class="ovnote" id="ov-hol"></div>
+  <div class="ovbox tlbox" id="tl-test">
+    <h4>Thử thêm lịch vào iPhone (nút tạm)</h4>
+    <p class="note" style="margin:0 0 6px">Thêm 1 sự kiện mẫu "Thử từ app" vào ngày đang chọn, 9:00. Bấm lần lượt 4 nút, nút nào hiện "Add To Calendar" thì báo lại.</p>
+    <p class="note" id="tl-env" style="margin:0 0 6px"></p>
+    <button type="button" data-tl="1">1. Thêm thẳng trong app</button>
+    <button type="button" data-tl="2">2. Thêm thẳng (dạng liên kết)</button>
+    <button type="button" data-tl="3">3. Mở Safari để thêm</button>
+    <button type="button" data-tl="4">4. Mở trang thêm lịch</button>
+    <p class="note" id="tl-st" style="margin:6px 0 0"></p>
+  </div>
 </div></section>
 
 <section class="view band" id="v-hom-nay"><div class="wrap">
@@ -391,7 +401,7 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 35 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 36 (24/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
@@ -574,12 +584,37 @@ function verdictHtml(tone, title, score, line, extra = '') {
   return `<div class="verdict ${tone}"><b>${esc(title)}</b><span class="sc">${score}/100 điểm</span><span class="vbar"><i style="width:${score}%;background:${TONEC[tone]}"></i></span><span class="hl2">${esc(line)}</span>${extra}</div>`;
 }
 const shortHl = (h) => { const t = h.replace(/^Ngày [^.]*\(\d+\/100\)\.\s*/, ''); const f = t.split(/(?<=\.)\s/)[0]; return f.length > 90 ? f.slice(0, 88).replace(/\s\S*$/, '') + '…' : f; };
+// ---- Thử thêm lịch vào iPhone (tạm) ----
+const TL_PAGE = 'https://nguyenminhdungsl1-ph.github.io/lich-phong-thuy/them-lich.html';
+function tlEvent() { const d = (S.ui.ov && S.ui.ov.date) || todayStr(); return { title: 'Thử từ app Lịch phong thuỷ', date: d, time: '09:00', mins: 60, alarm: '-PT1H', note: 'Sự kiện thử, xoá sau khi kiểm tra.' }; }
+function tlIcs(x) {
+  const p2 = (n) => String(n).padStart(2, '0'), [y, m, d] = x.date.split('-').map(Number);
+  const now = new Date(), st = `${now.getUTCFullYear()}${p2(now.getUTCMonth() + 1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
+  const t = `${y}${p2(m)}${p2(d)}T${x.time.replace(':', '')}00`, [hh, mm] = x.time.split(':').map(Number);
+  const e = `${y}${p2(m)}${p2(d)}T${p2(hh + Math.floor((mm + x.mins) / 60))}${p2((mm + x.mins) % 60)}00`;
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lich phong thuy//VI', 'METHOD:PUBLISH', 'BEGIN:VTIMEZONE', 'TZID:Asia/Ho_Chi_Minh', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0700', 'TZOFFSETTO:+0700', 'END:STANDARD', 'END:VTIMEZONE',
+    'BEGIN:VEVENT', `UID:app-${Date.now()}@lich-phong-thuy`, `DTSTAMP:${st}`, `DTSTART;TZID=Asia/Ho_Chi_Minh:${t}`, `DTEND;TZID=Asia/Ho_Chi_Minh:${e}`, `SUMMARY:${x.title}`, `DESCRIPTION:${x.note}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${x.title}`, `TRIGGER:${x.alarm}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
+function tlTest(n) {
+  const x = tlEvent(), say = (t) => { $('tl-st').textContent = t; };
+  const enc = btoa(unescape(encodeURIComponent(JSON.stringify([x])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const url = `${TL_PAGE}#e=${enc}`;
+  try {
+    if (n === 1) { say('Đã bấm 1. Không thấy gì sau 2 giây là cách này không chạy.'); location.href = URL.createObjectURL(new Blob([tlIcs(x)], { type: 'text/calendar;charset=utf-8' })); }
+    if (n === 2) { say('Đã bấm 2. Không thấy gì sau 2 giây là cách này không chạy.'); location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(tlIcs(x)); }
+    if (n === 3) { say('Đã bấm 3: đang chuyển sang Safari.'); location.href = 'x-safari-' + url; }
+    if (n === 4) { say('Đã bấm 4: đang mở trang thêm lịch.'); window.open(url, '_blank'); }
+  } catch (err) { say('Lỗi: ' + (err.message || err)); }
+}
+window.__tl = { tlIcs: (x) => tlIcs(x), tlEvent: () => tlEvent() };
 function renderOverview() {
   S.ui.ov ||= {};
   const iso = S.ui.ov.date || todayStr();
   const d = parse(iso);
   const ym = S.ui.ov.ym || { y: d.year, m: d.month };
   const i = P.getDayInfo(d.day, d.month, d.year), L = i.lunar;
+  $('tl-env').textContent = `Đang mở trong: ${navigator.standalone ? 'app trên màn hình chính' : 'Safari / trình duyệt'}. Ngày thử: ${fmtDate(iso)}.`;
   $('ov-sm').textContent = `Tháng ${d.month} · ${d.year}`; $('ov-sd').textContent = d.day; $('ov-lsub').textContent = WD[i.weekday];
   $('ov-sd').parentElement.classList.toggle('we', isOff(d.year, d.month, d.day));
   $('ov-ld').textContent = `${L.day}/${L.month}${L.leap ? ' nhuận' : ''}`; $('ov-lday').textContent = `Ngày ${i.names.day}`; $('ov-lm').textContent = `Tháng ${i.names.month}`; $('ov-ly').textContent = `Năm ${i.names.year}`;
@@ -1209,6 +1244,8 @@ document.addEventListener('click', (e) => {
   if (ovc) { S.ui.ov ||= {}; const cur = S.ui.ov.ym || { y: +todayStr().slice(0, 4), m: +todayStr().slice(5, 7) }; let mm = cur.m + +ovc.dataset.ovcal, yy = cur.y; if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; } S.ui.ov.ym = { y: yy, m: mm }; run('ov'); return; }
   const cs = e.target.closest('[data-cs]');
   if (cs) { const sel = $(cs.dataset.cs); sel.value = cs.dataset.v; S.ui[sel.id] = sel.value; chipSel(sel); if (sel.id === 'h-rel') hopLabels(); sel.dispatchEvent(new Event('change', { bubbles: true })); save(); return; }
+  const tl = e.target.closest('[data-tl]');
+  if (tl) { tlTest(+tl.dataset.tl); return; }
   const ppm = e.target.closest('[data-ppm]');
   if (ppm) { const k = ppm.dataset.ppm; if (ppm.dataset.v === 'db' && !S.people.length) { alert('Danh bạ chưa có ai. Nhập Người mới và tích "Lưu vào danh bạ", hoặc thêm ở tab Danh bạ.'); return; } S.ui[k + '-mode'] = ppm.dataset.v; S.ui[k + '-open'] = false; ppSync(k); save(); if (k === 'hn') previewNha(); return; }
   const ppo = e.target.closest('[data-ppo]');
@@ -1629,6 +1666,7 @@ input[type=time],input[type=date]{min-height:44px;line-height:1.4}
 .hmg .xau{background:#bf3a2b;color:#fff}.hmg .chuY{background:#a8741a;color:#fff}.hmg .tot{background:#1d7656;color:#fff}
 .hml{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11.5px;color:var(--mute)}.hml i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .hml i.xau{background:#bf3a2b}.hml i.chuY{background:#a8741a}.hml i.tot{background:#1d7656}
+.tlbox{margin-top:14px;border:2px dashed #1F5FA8}.tlbox button{display:block;width:100%;margin-top:6px;min-height:44px;border-radius:10px;font-weight:700;background:#1F5FA8;color:#fff;border:0;text-align:left;padding:8px 12px}
 /* ===== Ghi công ===== */
 .credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */

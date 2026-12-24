@@ -29,7 +29,13 @@
   <p>Trang thử riêng của Lịch phong thuỷ. Không lưu, không gửi dữ liệu đi đâu.</p>
 </header>
 <main>
-  <div class="card">
+  <div class="card" id="fromapp" hidden>
+    <h2>Lịch gửi từ app</h2>
+    <div class="ev" id="appev"></div>
+    <button id="appadd">Thêm vào Lịch iPhone<small>Bấm rồi chọn "Add To Calendar"</small></button>
+    <p class="st" id="appst"></p>
+  </div>
+  <div class="card" id="howto">
     <h2>Cách thử</h2>
     <ol>
       <li>Mở trang này bằng <b>Safari</b> trên iPhone.</li>
@@ -73,17 +79,20 @@
   document.getElementById('evtime').textContent = `Ngày ${pad(start.getUTCDate())}/${pad(start.getUTCMonth() + 1)}/${start.getUTCFullYear()}, 9:00–10:00`;
   document.getElementById('env').textContent = `Đang mở trong: ${navigator.standalone ? 'app trên màn hình chính' : /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent) ? 'trình duyệt khác (không phải Safari)' : 'Safari / trình duyệt'}.`;
 
+  // Giờ Việt Nam (+07, không đổi giờ mùa hè): ghi kèm múi giờ để iPhone không hiện dòng giờ GMT
+  const VTZ = ['BEGIN:VTIMEZONE', 'TZID:Asia/Ho_Chi_Minh', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0700', 'TZOFFSETTO:+0700', 'TZNAME:ICT', 'END:STANDARD', 'END:VTIMEZONE'];
+  const loc = (d) => { const v = new Date(d.getTime() + 7 * 3600e3); return `${v.getUTCFullYear()}${pad(v.getUTCMonth() + 1)}${pad(v.getUTCDate())}T${pad(v.getUTCHours())}${pad(v.getUTCMinutes())}00`; };
   function vevent({ uid, title, desc, s, e, allDay, alarm }) {
     const L = ['BEGIN:VEVENT', `UID:${uid}@lich-phong-thuy`, `DTSTAMP:${utc(new Date())}`];
     if (allDay) L.push(`DTSTART;VALUE=DATE:${s}`, `DTEND;VALUE=DATE:${e}`);
-    else L.push(`DTSTART:${utc(s)}`, `DTEND:${utc(e)}`);
+    else L.push(`DTSTART;TZID=Asia/Ho_Chi_Minh:${loc(s)}`, `DTEND;TZID=Asia/Ho_Chi_Minh:${loc(e)}`);
     L.push(`SUMMARY:${esc(title)}`);
     if (desc) L.push(`DESCRIPTION:${esc(desc)}`);
     if (alarm) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, `TRIGGER:${alarm}`, 'END:VALARM');
     L.push('END:VEVENT');
     return L;
   }
-  const cal = (events) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lich phong thuy//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', ...events.flat(), 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  const cal = (events) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lich phong thuy//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', ...VTZ, ...events.flat(), 'END:VCALENDAR'].join('\r\n') + '\r\n';
   const one = () => cal([vevent({ uid: 'thu-' + Date.now(), title: 'Thử Lịch phong thuỷ', desc: 'Ngày tốt, giờ Tỵ. Tạo từ trang thử của app.', s: start, e: end, alarm: '-PT1H' })]);
   // Giỗ 16/11 âm lịch: ngày dương tính sẵn theo âm lịch Việt Nam (2026: 24/12; 2027: 13/12; 2028: 31/12)
   const GIO = [[2026, 12, 24], [2027, 12, 13], [2028, 12, 31]];
@@ -119,6 +128,30 @@
       }
     } catch (e) { say(`Lỗi: ${e.message || e}`); }
   });
+
+  // Nhận lịch từ app: #e=<dữ liệu mã hoá>. Dữ liệu sau dấu # không gửi lên máy chủ.
+  function fromHash() {
+    const m = location.hash.match(/[#&]e=([^&]+)/); if (!m) return;
+    let list;
+    try { const b = m[1].replace(/-/g, '+').replace(/_/g, '/'); list = JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return; }
+    if (!Array.isArray(list) || !list.length) return;
+    const evs = list.map((x, i) => {
+      if (x.allDay) { const [y, mo, d] = x.date.split('-').map(Number); const n = new Date(Date.UTC(y, mo - 1, d + 1)); return vevent({ uid: `app-${i}-${Date.now()}`, title: x.title, desc: x.note, s: ymd(y, mo, d), e: ymd(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()), allDay: true, alarm: x.alarm }); }
+      const [y, mo, d] = x.date.split('-').map(Number), [hh, mm] = (x.time || '09:00').split(':').map(Number);
+      const s = new Date(Date.UTC(y, mo - 1, d, hh - 7, mm)); const e = new Date(s.getTime() + (x.mins || 60) * 60e3);
+      return vevent({ uid: `app-${i}-${Date.now()}`, title: x.title, desc: x.note, s, e, alarm: x.alarm });
+    });
+    const ics = cal(evs);
+    document.getElementById('fromapp').hidden = false;
+    document.getElementById('howto').hidden = true;
+    document.getElementById('appev').innerHTML = list.map((x) => `<b></b>${x.allDay ? 'Cả ngày' : x.time} · ${x.date.split('-').reverse().join('/')}`).join('<br>');
+    [...document.querySelectorAll('#appev b')].forEach((b, i) => { b.textContent = list[i].title; });
+    const go = () => { location.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); };
+    document.getElementById('appadd').onclick = go;
+    document.getElementById('appst').textContent = 'Đang mở lịch… nếu không thấy gì, bấm nút xanh ở trên.';
+    setTimeout(go, 400);
+  }
+  fromHash();
 </script>
 </body>
 </html>
