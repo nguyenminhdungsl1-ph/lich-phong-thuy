@@ -207,9 +207,9 @@ details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-hei
       <div class="hero ovh">
         <div class="sheet"><div class="top" id="ov-sm"></div><div class="sd" id="ov-sd"></div><div class="wd" id="ov-lsub"></div>
           <div class="lsheet"><div class="k">Âm lịch</div><b id="ov-ld"></b><div id="ov-lday"></div><div id="ov-lm"></div><div id="ov-ly"></div></div></div>
-        <div class="info">
-          <div><span id="ov-hd" class="seal"></span> <span id="ov-hdn" style="font-weight:700;margin-left:6px"></span></div>
-          <div class="facts" id="ov-facts"></div>
+        <div class="info dcard" id="ov-card"><div class="dch">Đánh giá ngày</div><div class="dcb">
+          <div class="dcs"><span id="ov-hd" class="seal"></span><span class="dcn">Thần trực: <b id="ov-hdn"></b></span></div>
+          <div class="facts" id="ov-facts"></div></div>
         </div>
       </div>
     </div>
@@ -219,6 +219,7 @@ details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-hei
   <p class="note tip" id="ov-tip">Bấm vào từng ô để xem chi tiết.</p>
   <div class="tiles" id="ov-tiles"></div>
   <div id="ov-panels"><div id="ov-dyn"></div></div>
+  <div class="ovnote" id="ov-hol"></div>
 </div></section>
 
 <section class="view band" id="v-hom-nay"><div class="wrap">
@@ -226,16 +227,15 @@ details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-hei
   <form class="qform" id="f-day">
     <div class="pp" id="dn"></div>
     <input type="hidden" id="d"><input type="hidden" id="dt">
-    <p class="ppsum full">Lịch tháng sẽ tô màu ngày tốt xấu theo tuổi này. Bấm vào một ngày để xem ngày đó, bấm vào một giờ để xem chi tiết giờ.</p>
     <div class="go"><button type="submit" id="d-go">Xem lịch</button></div>
   </form>
   <div id="day-res" hidden>
     <div class="hero">
       <div class="sheet"><div class="top" id="sm"></div><div class="sd" id="sd"></div><div class="wd" id="lsub"></div>
         <div class="lsheet"><div class="k">Âm lịch</div><b id="ld"></b><div id="lday"></div><div id="lm"></div><div id="ly"></div></div></div>
-      <div class="info">
-        <div><span id="hd" class="seal"></span> <span id="hdn" style="font-weight:700;margin-left:6px"></span></div>
-        <div class="facts" id="facts"></div>
+      <div class="info dcard" id="day-card"><div class="dch" id="day-ch">Với tuổi</div><div class="dcb">
+        <div class="dcs"><span id="hd" class="seal"></span><span class="dcn">Thần trực: <b id="hdn"></b></span></div>
+        <div class="facts" id="facts"></div></div>
       </div>
       <div class="mcal" id="mcal"></div>
     </div>
@@ -273,8 +273,8 @@ details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-hei
   <h2>Xem tuổi</h2>
   <form class="qform" id="f-prof">
     <div class="pp" id="pr"></div>
-    <div><label for="p-y">Xem hạn năm (âm lịch)</label><input type="number" id="p-y" min="1900" max="2100" inputmode="numeric"></div>
-    <div class="go"><button type="submit">Xem tuổi</button></div>
+    <div class="full rowgo"><div><label for="p-y">Xem hạn năm</label><input type="number" id="p-y" min="1900" max="2100" inputmode="numeric"></div>
+    <div class="go"><button type="submit">Xem tuổi</button></div></div>
   </form>
   <div id="prof-res" hidden>
     <div class="idc" id="prof-card"></div>
@@ -303,35 +303,31 @@ svg text{font-family:inherit}
 .ps b{display:block;font-size:22px}.ps .w{background:var(--badbg)}.ps .g{background:var(--okbg)}.ps .m{outline:3px solid var(--ink);outline-offset:-3px}.ps small{display:block;font-size:11px;color:var(--mute)}</style>
 <section class="view band" id="v-nha"><div class="wrap">
   <h2>Xem hướng</h2>
-  <form class="qform" id="f-nha">
-    <div class="pp" id="hn"></div>
-    <div class="full"><label for="n-obj">Bạn muốn xem</label><select id="n-obj">
-      <option value="nha">Nhà ở (hướng cửa chính)</option><option value="van_phong">Văn phòng, trụ sở, chi nhánh</option><option value="cua_hang">Cửa hàng, quầy kinh doanh</option>
-      <option value="ban_lam_viec">Bàn làm việc (hướng ngồi)</option><option value="giuong">Giường ngủ (hướng đầu giường)</option><option value="bep">Bếp nấu</option>
-      <option value="ban_tho">Bàn thờ</option><option value="phong">Vị trí một phòng trong nhà</option></select></div>
-    <div class="full compass">
-      <div class="cpw">
-        <div class="read"><b id="cp-deg">135°</b><span id="cp-dir">Đông Nam</span></div>
-        <p class="note" style="text-align:center;margin:0" id="cp-son"></p>
-        <div class="tilt" id="cp-tilt" hidden><svg width="40" height="40" viewBox="-20 -20 40 40"><circle r="18" fill="none" stroke="var(--line)"/><circle r="6" fill="none" stroke="var(--line)"/><circle id="cp-bub" r="5" fill="var(--gold)"/></svg><div><b id="cp-tv">Nghiêng 0°</b><br><span class="note">giữ máy nằm phẳng</span></div></div>
-        <svg id="cp" viewBox="-175 -185 350 360" role="img" aria-label="La bàn 24 sơn"></svg>
-        <div class="btns"><button type="button" id="cp-live">Bật la bàn</button><button type="button" class="ghost" id="cp-cap">Chốt lần đo</button><button type="button" class="ghost" id="cp-clr">Xoá lần đo</button></div>
-        <p class="note" id="cp-msg" style="text-align:center;margin:0"></p>
-      </div>
-      <div class="cpr">
-        <div class="degrow">
-          <div><label for="n-degv">Số độ</label><input type="number" id="n-degv" min="0" max="360" step="0.5" value="135" inputmode="decimal"></div>
-          <button type="submit">Xem hướng</button>
+  <form class="qform nform" id="f-nha">
+    <div class="ncard"><div class="pp" id="hn"></div></div>
+    <div class="ncard"><label for="n-obj">Bạn muốn xem</label><select id="n-obj" class="chipsel">
+      <option value="nha" data-short="🏠 Nhà ở">Nhà ở (hướng cửa chính)</option><option value="van_phong" data-short="🏢 Văn phòng">Văn phòng, trụ sở, chi nhánh</option><option value="ban_lam_viec" data-short="💼 Bàn làm việc">Bàn làm việc (hướng ngồi)</option>
+      <option value="giuong" data-short="🛏️ Phòng ngủ">Giường ngủ (hướng đầu giường)</option><option value="bep" data-short="🍳 Bếp">Bếp nấu</option><option value="ban_tho" data-short="🕯️ Bàn thờ">Bàn thờ</option></select></div>
+    <div class="ncard">
+      <div class="nh"><span class="nt">Đo hướng</span><button type="button" id="cp-live" class="livebtn">Bật la bàn</button></div>
+      <div class="cpg">
+        <svg id="cp" viewBox="-112 -118 224 230" role="img" aria-label="La bàn 8 hướng tô màu theo tuổi"></svg>
+        <div class="cpi">
+          <div class="read"><b id="cp-deg">135°</b></div>
+          <div class="cpd" id="cp-dir">Đông Nam</div>
+          <div class="cptag" id="cp-tag"></div>
+          <p class="note" id="cp-son" style="margin:0"></p>
+          <div class="cplg"><span><i style="background:#1d7656"></i>★ Tốt nhất</span><span><i style="background:#3f8a6a"></i>Tốt</span><span><i style="background:#c0473a"></i>Xấu</span></div>
+          <div class="tilt" id="cp-tilt" hidden><svg width="30" height="30" viewBox="-20 -20 40 40"><circle r="18" fill="none" stroke="var(--line)"/><circle r="6" fill="none" stroke="var(--line)"/><circle id="cp-bub" r="5" fill="var(--gold)"/></svg><b id="cp-tv">Nghiêng 0°</b></div>
         </div>
-        <p class="ppsum" id="n-for"></p>
       </div>
+      <ol class="steps" id="n-steps"></ol>
+      <p class="note" id="cp-msg" style="margin:0"></p>
+      <div class="degrow2"><div><label for="n-degv">Số độ <span class="note">(tự điền, sửa tay được)</span></label><input type="number" id="n-degv" min="0" max="360" step="0.5" value="135" inputmode="decimal"></div><button type="button" class="ghost" id="cp-lock">🔒 Giữ số</button></div>
+      <input type="hidden" id="n-3"><input type="hidden" id="n-date"><input type="hidden" id="n-deg">
+      <div hidden><div id="cp-best"></div><p id="n-how"></p><p id="n-for"></p></div>
     </div>
-    <div class="full"><div id="cp-best" class="cpbest" style="margin:0"></div></div>
-    <div><label for="n-3">Các lần đo đã chốt</label><input id="n-3" placeholder="134, 136, 135.5"></div>
-    <div><label for="n-date">Xem phi tinh cho ngày</label><input type="date" id="n-date"></div>
-    <div class="full"><label for="n-deg">Kéo chỉnh số độ</label><input type="range" id="n-deg" min="0" max="359.5" step="0.5" value="135" style="padding:0">
-      <p class="note" id="n-how" style="margin:10px 0 0"></p>
-      <div class="go" style="margin-top:12px"><button type="submit">Xem hướng</button></div></div>
+    <div class="nsub"><button type="submit" id="n-go">Xem hướng</button><p class="note">Phi tinh tự tính cho năm <span id="n-yr"></span> và tháng này.</p></div>
   </form>
   <div id="nha-res" hidden>
     <p class="note tip" id="n-who"></p>
@@ -343,12 +339,13 @@ svg text{font-family:inherit}
 <section class="view band" id="v-hop-tuoi"><div class="wrap">
   <h2>Xem tuổi hợp</h2>
   <form class="qform" id="f-hop">
-    <div><label for="h-rel">Mối quan hệ</label><select id="h-rel"><option value="vo_chong">Vợ chồng, người yêu</option><option value="doi_tac">Đối tác làm ăn</option><option value="cap_tren">Cấp trên – cấp dưới</option><option value="dong_nghiep">Đồng nghiệp, bạn bè</option><option value="gia_dinh">Cha mẹ – con cái</option></select></div>
+    <div class="full"><label for="h-rel">Mối quan hệ</label><select id="h-rel" class="chipsel"><option value="vo_chong">Vợ chồng, người yêu</option><option value="doi_tac">Đối tác làm ăn</option><option value="cap_tren">Cấp trên – cấp dưới</option><option value="dong_nghiep">Đồng nghiệp, bạn bè</option><option value="gia_dinh">Cha mẹ – con cái</option></select></div>
     <div class="pp" id="h1"></div>
     <div class="pp" id="h2"></div>
     <div class="go"><button type="submit">Xem tuổi hợp</button></div>
   </form>
   <div id="hop-res" hidden>
+    <div class="hopc" id="hop-card"></div>
     <p class="note tip">Bấm vào từng ô để xem chi tiết.</p>
     <div class="tiles" id="hop-tiles"></div>
     <div id="hop-panels"><div id="hop-dyn"></div></div>
@@ -356,44 +353,45 @@ svg text{font-family:inherit}
 </div></section>
 
 <section class="view band" id="v-danh-ba"><div class="wrap">
-  <h2>Danh bạ</h2>
-  <p class="note" style="margin:6px 0 0">Lưu sẵn những người hay xem (gia chủ, vợ, chồng, con, bố mẹ, đối tác…). Ở các tab xem, chọn tên là dùng được ngay, không phải nhập lại.</p>
-  <form class="qform dbf" id="f-db">
+  <div class="dbhd"><h2>Danh bạ</h2><button type="button" id="db-add">+ Thêm người</button></div>
+  <p class="note" style="margin:4px 0 10px">Lưu sẵn người hay xem; ở các tab khác chọn tên là dùng được ngay.</p>
+  <div id="db-list" class="dbl"></div>
+  <form class="qform dbf" id="f-db" hidden>
+    <p class="dbft full" id="db-ft">Thêm người mới</p>
     <div><label for="db-name">Tên gọi / vai trò</label><input id="db-name" list="db-roles" autocomplete="off" placeholder="Ví dụ: Gia chủ, Vợ, Con trai"><datalist id="db-roles"><option value="Gia chủ"><option value="Vợ"><option value="Chồng"><option value="Con trai"><option value="Con gái"><option value="Bố"><option value="Mẹ"><option value="Đối tác"><option value="Sếp"><option value="Đồng nghiệp"></datalist></div>
     <div><label for="db-g">Giới tính</label><select id="db-g"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
     <div><label for="db-y">Năm sinh</label><input type="number" id="db-y" min="1900" max="2100" inputmode="numeric" placeholder="Ví dụ 1985"></div>
     <div><label for="db-d">Ngày sinh (nếu biết)</label><select id="db-d"></select></div>
     <div><label for="db-m">Tháng sinh (nếu biết)</label><select id="db-m"></select></div>
     <div><label for="db-t">Giờ sinh (nếu biết)</label><input type="time" id="db-t"></div>
-    <div class="go"><button type="submit" id="db-save">Lưu</button><button type="button" class="ghost" id="db-clear">Nhập mới</button></div>
+    <div class="go"><button type="submit" id="db-save">Lưu</button><button type="button" class="ghost" id="db-clear">Huỷ</button></div>
   </form>
   <p class="note" id="db-msg" role="status"></p>
-  <div id="db-list" class="dbl"></div>
 </div></section>
 
 <section class="view band" id="v-gieo-que"><div class="wrap">
   <h2>Gieo quẻ</h2>
-  <p class="note">Chọn cách gieo, việc muốn hỏi và người cần xem rồi bấm Gieo quẻ. Quẻ lập theo đúng lúc bấm (giờ âm lịch), giống cách các cụ "bấm độn"; tuổi và mệnh của người xem dùng để giải quẻ cho hợp người đó. Kết quả mang tính tham khảo văn hoá.</p>
   <form class="qform" id="f-gq">
     <div class="pp" id="gq"></div>
-    <div><label for="gq-k">Cách gieo</label><select id="gq-k"><option value="ca">Cả hai cách</option><option value="km">Quẻ Khổng Minh (Tiểu Lục Nhâm)</option><option value="mh">Mai Hoa Dịch Số</option></select></div>
-    <div><label for="gq-v">Việc muốn hỏi</label><select id="gq-v"></select></div>
-    <details class="full gqt" id="gq-when"><summary>Đổi thời điểm gieo (mặc định: lúc bấm nút)</summary>
+    <div class="full"><label for="gq-v">Việc muốn hỏi</label><select id="gq-v" class="chipsel"></select></div>
+    <div class="full"><label for="gq-k">Cách gieo</label><select id="gq-k" class="chipsel"><option value="ca" data-short="Cả hai">Cả hai cách</option><option value="km" data-short="Khổng Minh">Quẻ Khổng Minh (Tiểu Lục Nhâm)</option><option value="mh" data-short="Mai Hoa">Mai Hoa Dịch Số</option></select></div>
+    <div class="go full"><button type="submit">Gieo quẻ</button></div>
+    <details class="full gqt" id="gq-when"><summary>Lập quẻ theo lúc bấm · <u>Đổi thời điểm</u></summary>
       <div class="gqtw"><div><label for="gq-wd">Ngày</label><input type="date" id="gq-wd"></div><div><label for="gq-wt">Giờ</label><input type="time" id="gq-wt"></div></div>
       <p class="note">Dùng khi muốn lập quẻ theo lúc người kia hỏi, ví dụ lúc họ gọi điện. Cùng một việc không nên gieo đi gieo lại trong ngày.</p>
     </details>
-    <div class="go"><button type="submit">Gieo quẻ</button></div>
   </form>
   <div id="gq-res" hidden>
-    <div id="gq-ng"></div>
-    <div id="gq-km"></div>
-    <div id="gq-mh"></div>
+    <div class="gqsum" id="gq-sum"></div>
+    <p class="note tip">Bấm vào từng ô để xem giải thích chi tiết.</p>
+    <div class="tiles" id="gq-tiles"></div>
+    <div id="gq-panels"><div id="gq-dyn"></div></div>
   </div>
 </div></section>
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 32 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 33 (24/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
@@ -443,6 +441,7 @@ const desc = (x) => `${x.gender === 'nam' ? 'Nam' : 'Nữ'}, ${x.birth ? 'sinh '
 
 // ---- ô chọn người dùng chung: nhập trực tiếp hoặc chọn người đã lưu ----
 const PP_LABEL = { dn: 'Người xem', pr: 'Người cần xem', hn: 'Tính theo tuổi', h1: 'Người thứ nhất', h2: 'Người thứ hai', gq: 'Người cần xem' };
+let dbEdit = '';
 const PP_KEYS = ['dn', 'pr', 'hn', 'h1', 'h2', 'gq'];
 const DAY_OPTS = '<option value="">—</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
 const MON_OPTS = '<option value="">—</option>' + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Tháng ${i + 1}</option>`).join('');
@@ -456,27 +455,41 @@ function makeBirth(year, d, m, label) {
 }
 function ppRender(k) {
   const q = S.ui[k + '-q'] || { gender: k === 'h2' ? 'nu' : 'nam', year: k === 'h2' ? 1990 : 1985, birth: '', time: '' };
-  $(k).innerHTML = `<label for="${k}-y">${PP_LABEL[k]}</label>
-    <div class="ppc" id="${k}-c"></div>
+  const lab = PP_LABEL[k];
+  $(k).innerHTML = `<div class="pph"><span class="ppl" id="${k}-l">${lab}</span><div class="seg" role="group" aria-labelledby="${k}-l"><button type="button" data-ppm="${k}" data-v="db">Người trong danh bạ</button><button type="button" data-ppm="${k}" data-v="new">Người mới</button></div></div>
+    <div class="ppdb" id="${k}-db"></div>
     <div class="ppn" id="${k}-n">
       <div><label for="${k}-g">Giới tính</label><select id="${k}-g"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
       <div><label for="${k}-y">Năm sinh</label><input type="number" id="${k}-y" min="1900" max="2100" inputmode="numeric" value="${esc(q.year)}"></div>
       <div><label for="${k}-d">Ngày sinh (nếu biết)</label><select id="${k}-d">${DAY_OPTS}</select></div>
       <div><label for="${k}-m">Tháng sinh (nếu biết)</label><select id="${k}-m">${MON_OPTS}</select></div>
       <div><label for="${k}-t">Giờ sinh (nếu biết)</label><input type="time" id="${k}-t" value="${esc(q.time)}"></div>
-    </div><p class="ppsum" id="${k}-s"></p>`;
+      <div><label for="${k}-nm">Tên gọi (nếu muốn lưu)</label><input id="${k}-nm" placeholder="Ví dụ: Ông A" autocomplete="off"></div>
+      <label class="ppsv"><input type="checkbox" id="${k}-sv"> Lưu người này vào danh bạ</label>
+      <p class="ppsum">Chỉ cần năm sinh là xem được; thêm ngày, giờ sinh để xem chi tiết hơn.</p>
+    </div>`;
   $(k + '-g').value = q.gender;
   const bd = q.birth ? parse(q.birth) : null;
   $(k + '-d').value = bd ? String(bd.day) : ''; $(k + '-m').value = bd ? String(bd.month) : '';
   ppSync(k);
 }
-/** Hàng nút chọn nhanh người trong Danh bạ (bấm để điền sẵn các ô, bấm lại để bỏ chọn). */
+/** Kiểu chọn: 'db' (người trong danh bạ) hoặc 'new' (nhập người mới). */
+const ppMode = (k) => (S.people.length && S.ui[k + '-mode'] !== 'new' ? 'db' : 'new');
+const ppBrief = (x) => { const p = toProfile(x); return { tuoi: p.tuoi, menh: p.hanhNapAm, cung: p.cungPhi, nhom: p.nhom.replace(' tứ mệnh', ' tứ') }; };
+const initials = (n) => (n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 function ppSync(k) {
-  const who = S.ui[k + '-who'];
-  const x = S.people.find((p) => p.id === who);
-  if (!x) S.ui[k + '-who'] = '';
-  $(k + '-c').innerHTML = S.people.length ? `<span>Chọn từ danh bạ:</span>${S.people.map((p) => `<button type="button" data-pp="${k}" data-pid="${esc(p.id)}" aria-pressed="${p.id === who}">${esc(p.name)} · ${esc(p.year)}</button>`).join('')}` : '';
-  $(k + '-s').textContent = x ? `Đang xem: ${x.name} (${desc(x)}). Sửa các ô trên nếu cần.` : S.people.length ? 'Nhập thông tin, hoặc bấm một người trong danh bạ để điền sẵn. Chỉ cần năm sinh.' : 'Chỉ cần năm sinh; thêm ngày giờ sinh nếu muốn xem Tứ trụ chính xác. Lưu người hay xem ở tab Danh bạ để chọn nhanh.';
+  const mode = ppMode(k);
+  let x = S.people.find((p) => p.id === S.ui[k + '-who']);
+  if (mode === 'db' && !x) { x = S.people[k === 'h2' && S.people.length > 1 ? 1 : 0]; S.ui[k + '-who'] = x.id; }
+  if (mode === 'db') ppFill(k, x); else S.ui[k + '-who'] = '';
+  for (const b of $(k).querySelectorAll('[data-ppm]')) b.setAttribute('aria-pressed', String(b.dataset.v === mode));
+  $(k + '-n').hidden = mode !== 'new'; $(k + '-db').hidden = mode !== 'db';
+  if (mode !== 'db') return;
+  const open = !!S.ui[k + '-open'], f = ppBrief(x);
+  const third = k === 'hn' ? ['Cung', f.cung] : ['Cung', f.cung];
+  $(k + '-db').innerHTML = `<div class="ppcard"><span class="ppav">${esc(initials(x.name))}</span><span class="ppnm"><b>${esc(x.name)}</b><small>${esc(desc(x))}</small></span><button type="button" class="ppch" data-ppo="${k}" aria-expanded="${open}">${open ? 'Đóng' : 'Đổi người'} ▾</button></div>
+    <div class="ppf"><span>Tuổi<b>${esc(f.tuoi)}</b></span><span>Mệnh<b>${esc(f.menh)}</b></span><span>${third[0]}<b>${esc(third[1])}</b></span><span>Nhóm<b>${esc(f.nhom)}</b></span></div>
+    ${open ? `<div class="pplist">${S.people.map((p) => { const b = ppBrief(p); return `<button type="button" data-pp="${k}" data-pid="${esc(p.id)}" aria-pressed="${p.id === x.id}"><span class="ppav sm">${esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(desc(p))} · ${esc(b.tuoi)}, mệnh ${esc(b.menh)}</small></span>${p.id === x.id ? '<i aria-hidden="true">✓</i>' : ''}</button>`; }).join('')}<p class="ppsum">Muốn thêm hoặc sửa người, vào tab Danh bạ.</p></div>` : ''}`;
 }
 function ppFill(k, x) {
   $(k + '-g').value = x.gender; $(k + '-y').value = x.year;
@@ -484,13 +497,21 @@ function ppFill(k, x) {
   $(k + '-d').value = bd ? String(bd.day) : ''; $(k + '-m').value = bd ? String(bd.month) : ''; $(k + '-t').value = x.time || '';
 }
 function ppRead(k) {
+  const mode = ppMode(k);
+  if (mode === 'db') { const x = S.people.find((p) => p.id === S.ui[k + '-who']); if (x) { S.ui[k + '-q'] = { gender: x.gender, year: x.year, birth: x.birth || '', time: x.time || '' }; return { name: x.name, gender: x.gender, year: +x.year, birth: x.birth || '', time: x.birth ? x.time || '' : '' }; } }
   const year = +$(k + '-y').value;
   if (!year || year < 1900 || year > 2100) throw new Error(`Nhập năm sinh cho ô “${PP_LABEL[k]}”.`);
   const birth = makeBirth(year, +$(k + '-d').value, +$(k + '-m').value, PP_LABEL[k]);
   const q = { gender: $(k + '-g').value, year, birth, time: birth ? $(k + '-t').value : '' };
   S.ui[k + '-q'] = q;
-  const x = S.people.find((p) => p.id === S.ui[k + '-who']);
-  return { name: x ? x.name : '', ...q };
+  const name = $(k + '-nm').value.trim();
+  if ($(k + '-sv').checked) {
+    if (!name) throw new Error('Nhập tên gọi để lưu người này vào danh bạ.');
+    const x = { id: uid(), name, ...q }; S.people.push(x);
+    S.ui[k + '-who'] = x.id; S.ui[k + '-mode'] = 'db';
+    setTimeout(() => { ppAll(); renderDB(); save(); }, 0);
+  }
+  return { name, ...q };
 }
 const ppAll = () => PP_KEYS.forEach(ppRender);
 
@@ -512,13 +533,13 @@ function exItems(x) {
 // t: { id, title, value, tone, color, html? } — html rỗng nghĩa là khung tĩnh có sẵn (id tp-<tab>-<id>)
 function tiles(tab, list) {
   const sel = S.ui.tile[tab] || '';
-  $(tab + '-tiles').innerHTML = list.map((t) => `<button type="button" class="tile ${t.tone || 'none'} c-${t.color || 'ink'}" data-tile="${t.id}" data-tab="${tab}" aria-expanded="${sel === t.id}" aria-controls="tp-${tab}-${t.id}"><span class="tl">${esc(t.title)}<span aria-hidden="true">${sel === t.id ? '▴' : '▾'}</span></span><span class="tv">${esc(t.value)}</span></button>`).join('');
+  $(tab + '-tiles').innerHTML = list.map((t) => `<button type="button" class="tile ${t.tone || 'none'} c-${t.color || 'ink'}${t.wide ? ' wide' : ''}${t.cls ? ' ' + t.cls : ''}" data-tile="${t.id}" data-tab="${tab}" aria-expanded="${sel === t.id}" aria-controls="tp-${tab}-${t.id}"><span class="tl">${esc(t.title)}<span aria-hidden="true">${sel === t.id ? '▴' : '▾'}</span></span><span class="tv">${esc(t.value)}</span></button>`).join('');
   $(tab + '-dyn').innerHTML = list.filter((t) => t.html != null).map((t) => `<section class="panel xs c-${t.color || 'ink'} tp" id="tp-${tab}-${t.id}"${sel === t.id ? '' : ' hidden'}><h3 tabindex="-1">${esc(t.full || t.title)}<button type="button" class="tp-x" data-tab="${tab}">Đóng</button></h3><div class="pb">${t.html}</div></section>`).join('');
   for (const el of document.querySelectorAll(`#${tab}-panels [data-static]`)) el.hidden = el.id !== `tp-${tab}-${sel}`;
   syncSheet();
 }
 /** Khung chi tiết hiện dạng tấm trượt (điện thoại) / ngăn bên phải (máy tính). */
-function curTab() { return { 'tong-quan': 'ov', 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop' }[location.hash.slice(1) || 'tong-quan']; }
+function curTab() { return { 'tong-quan': 'ov', 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop', 'gieo-que': 'gq' }[location.hash.slice(1) || 'tong-quan']; }
 function syncSheet() { const t = curTab(); document.body.classList.toggle('sheet-open', !!(t && S.ui.tile[t])); }
 function closeSheet() {
   const tab = curTab(); if (!tab || !S.ui.tile[tab]) return;
@@ -540,6 +561,12 @@ function ovMonth(y, m) {
   }
   return cells;
 }
+/** Phần đánh giá trong thẻ bên phải: chữ kết luận, điểm, thanh điểm, một dòng tóm tắt. */
+const TONEC = { tot: '#1d7656', kha: '#4a7d3a', trung: '#a8741a', xau: '#bf3a2b' };
+function verdictHtml(tone, title, score, line, extra = '') {
+  return `<div class="verdict ${tone}"><b>${esc(title)}</b><span class="sc">${score}/100 điểm</span><span class="vbar"><i style="width:${score}%;background:${TONEC[tone]}"></i></span><span class="hl2">${esc(line)}</span>${extra}</div>`;
+}
+const shortHl = (h) => { const t = h.replace(/^Ngày [^.]*\(\d+\/100\)\.\s*/, ''); const f = t.split(/(?<=\.)\s/)[0]; return f.length > 90 ? f.slice(0, 88).replace(/\s\S*$/, '') + '…' : f; };
 function renderOverview() {
   S.ui.ov ||= {};
   const iso = S.ui.ov.date || todayStr();
@@ -552,7 +579,8 @@ function renderOverview() {
   $('ov-hd').textContent = i.than12.hoangDao ? 'Hoàng đạo' : 'Hắc đạo'; $('ov-hd').className = 'seal' + (i.than12.hoangDao ? ' ok' : ''); $('ov-hdn').textContent = i.than12.name;
   const c = P.concludeDay(i);
   const nghi = P.ngayNghi(d.day, d.month, d.year);
-  $('ov-facts').innerHTML = `<div class="verdict ${c.tone}"><b>Ngày ${TONE[c.tone].toLowerCase()}</b><span class="sc">${c.general}/100 điểm</span><span class="hl2">${esc(c.headline.replace(/^Ngày [^.]*\(\d+\/100\)\.\s*/, ''))}</span>${nghi.length ? `<span class="hol">${esc(nghi.map((x) => x.name + (x.duKien ? ' (dự kiến)' : '')).join(' · '))}</span>` : ''}${iso !== todayStr() ? '<button type="button" class="ghost vbtn" data-ovd="' + todayStr() + '">Về hôm nay</button>' : ''}</div>`;
+  $('ov-card').style.setProperty('--dc', TONEC[c.tone]);
+  $('ov-facts').innerHTML = verdictHtml(c.tone, `Ngày ${TONE[c.tone].toLowerCase()}`, c.general, shortHl(c.headline), `${nghi.length ? `<span class="hol">${esc(nghi.map((x) => x.name + (x.duKien ? ' (dự kiến)' : '')).join(' · '))}</span>` : ''}${iso !== todayStr() ? '<button type="button" class="ghost vbtn" data-ovd="' + todayStr() + '">Về hôm nay</button>' : ''}`);
   // lịch tháng
   const { y, m } = ym;
   const cells = ovMonth(y, m), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, today = todayStr();
@@ -566,8 +594,8 @@ function renderOverview() {
     <div class="lg"><span><i style="background:#1d7656"></i>Ngày đẹp</span><span><i style="background:#7cc39a"></i>Ngày khá</span><span><i class="hdl"></i>Hoàng đạo</span><span><i style="background:#c0392b"></i>Nghỉ lễ</span><span style="color:#c0392b;font-weight:700">Số đỏ: T7, CN, ngày lễ</span><span>Số nhỏ: ngày âm</span></div>`;
   const hol = [];
   for (const x of cells) for (const n of x.nghi) hol.push(`<li><b>${x.k}/${m}</b> ${esc(n.name)}${n.duKien ? ' <span class="note">(dự kiến, chờ thông báo)</span>' : ''}</li>`);
-  $('ov-month').innerHTML = `<div class="ovbox"><h4>Ngày đẹp tháng ${m}/${y}</h4><p>${good.length ? good.map((x) => `<button type="button" class="dchip ${x.tone}" data-ovd="${isoOf(x.k)}">${x.k}/${m}<small>âm ${x.L.day}/${x.L.month}</small></button>`).join('') : '<span class="note">Tháng này không có ngày đẹp nổi bật.</span>'}</p></div>
-    <div class="ovbox"><h4>Ngày nghỉ lễ chính thức</h4>${hol.length ? `<ul>${hol.join('')}</ul>` : '<p class="note">Tháng này không có ngày nghỉ lễ.</p>'}<p class="note" style="margin:6px 0 0">Theo Bộ luật Lao động: 1/1, Tết âm lịch 5 ngày, Giỗ Tổ 10/3 âm, 30/4, 1/5, Quốc khánh 2 ngày, 24/11 (từ 2026), 27/7 (từ 2027). Lịch nghỉ Tết, nghỉ bù theo thông báo của Chính phủ từng năm.</p></div>`;
+  $('ov-month').innerHTML = `<div class="ovbox"><h4>Ngày đẹp tháng ${m}/${y}</h4><p>${good.length ? good.map((x) => `<button type="button" class="dchip ${x.tone}" data-ovd="${isoOf(x.k)}">${x.k}/${m}<small>âm ${x.L.day}/${x.L.month}</small></button>`).join('') : '<span class="note">Tháng này không có ngày đẹp nổi bật.</span>'}</p></div>`;
+  $('ov-hol').innerHTML = `<div class="ovbox"><h4>Ngày nghỉ lễ chính thức</h4>${hol.length ? `<ul>${hol.join('')}</ul>` : '<p class="note">Tháng này không có ngày nghỉ lễ.</p>'}<p class="note" style="margin:6px 0 0">Theo Bộ luật Lao động: 1/1, Tết âm lịch 5 ngày, Giỗ Tổ 10/3 âm, 30/4, 1/5, Quốc khánh 2 ngày, 24/11 (từ 2026), 27/7 (từ 2027). Lịch nghỉ Tết, nghỉ bù theo thông báo của Chính phủ từng năm.</p></div>`;
   // ô chi tiết của ngày đang chọn
   const dx = P.explainDay(i);
   const best = i.gio.filter((g) => g.hoangDao && g.lyThuanPhong[0].tot);
@@ -575,10 +603,10 @@ function renderOverview() {
   const top = [...c.byActivity].filter((a) => !a.blocked).sort((a, b) => b.score - a.score);
   const T = { 'than-sao': 'Thần, trực, sao', 'kieng-ky': 'Kiêng kỵ', 'xuat-hanh': 'Hướng xuất hành', lich: 'Lịch, tiết khí, lễ' };
   tiles('ov', [
-    { id: 'tong', title: 'Tốt xấu, nên – không nên', full: `Ngày ${fmtDate(iso)}`, value: `${TONE[c.tone]} · ${c.general}/100 điểm`, tone: c.tone, color: 'gold', html: concl(c, 'Kết luận ngày') },
+    { id: 'tong', wide: true, title: 'Tốt xấu, nên – không nên', full: `Ngày ${fmtDate(iso)}`, value: `${TONE[c.tone]} · ${c.general}/100 điểm`, tone: c.tone, color: 'gold', html: concl(c, 'Kết luận ngày') },
     { id: 'gio', title: 'Giờ tốt trong ngày', full: 'Giờ hoàng đạo, hắc đạo', value: best.length ? best.map((g) => g.name).join(', ') : 'Không có giờ thật tốt', tone: best.length ? 'tot' : 'trung', color: 'jade', html: gioHtml },
     { id: 'viec', title: 'Việc nên làm', full: 'Điểm từng việc trong ngày', value: top[0] && top[0].score >= 60 ? `${top[0].name}: ${top[0].score}/100` : 'Chưa có việc lớn nào thuận', tone: top[0] ? lv(top[0].score) : 'xau', color: 'plum', html: '<p class="intro">Điểm chung cho mọi người. Muốn xét theo tuổi, vào tab Xem ngày đẹp.</p>' + scoreBars(c.byActivity) },
-    ...dx.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, html: exItems(x) })),
+    ...dx.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, cls: x.id === 'lich' ? 'k-lich' : '', html: exItems(x) })),
   ]);
 }
 
@@ -615,8 +643,10 @@ function renderDay() {
   const hc = P.concludeHour(i, selHour.h, [me]);
   const hf = [['Khung giờ', hc.gio.range], ['Can chi giờ', hc.canChi], ['Nạp âm giờ', hc.napAm], ['Thần giờ', `${hc.gio.than} (${hc.gio.hoangDao ? 'hoàng đạo' : 'hắc đạo'})`], ['Lý Thuần Phong', hc.ltp.name], ['Tuổi xung giờ', `Tuổi ${hc.xungTuoi}${hc.xungPeople.length ? ' (gồm ' + hc.xungPeople.join(', ') + ')' : ''}`]];
   const gioMode = q.mode === 'gio';
-  if (gioMode) $('facts').innerHTML = `<div class="verdict ${hc.conclusion.tone}"><b>Giờ ${esc(hc.gio.name)} ${TONE[hc.conclusion.tone].toLowerCase()}</b><span class="sc">${hc.general}/100 điểm</span><span class="hl2">${esc(hc.gio.range)} · ${esc(hc.canChi)} · ${hc.gio.hoangDao ? 'hoàng đạo' : 'hắc đạo'} · ${esc(hc.ltp.name)}. Cả ngày: ${TONE[c.tone].toLowerCase()} (${c.general}/100).</span><span class="note">Chấm cho ${esc(me.input.name || 'người xem')} (${esc(me.tuoi)})</span><button type="button" class="ghost vbtn" data-mode="ngay">Xem cả ngày ${esc(fmtDate(q.date).slice(0, 5))}</button></div>`;
-  else $('facts').innerHTML = `<div class="verdict ${c.tone}"><b>Ngày ${TONE[c.tone].toLowerCase()}</b><span class="sc">${c.general}/100 điểm</span><span class="hl2">${esc(c.headline.replace(/^Ngày [^.]*\(\d+\/100\)\.\s*/, ''))}</span><span class="note">Chấm cho ${esc(me.input.name || 'người xem')} (${esc(me.tuoi)})</span></div>`;
+  if (gioMode) $('facts').innerHTML = verdictHtml(hc.conclusion.tone, `Giờ ${hc.gio.name} ${TONE[hc.conclusion.tone].toLowerCase()}`, hc.general, `${hc.gio.range} · ${hc.gio.hoangDao ? 'hoàng đạo' : 'hắc đạo'}. Cả ngày: ${TONE[c.tone].toLowerCase()} (${c.general}).`, `<button type="button" class="ghost vbtn" data-mode="ngay">Xem cả ngày ${esc(fmtDate(q.date).slice(0, 5))}</button>`);
+  else $('facts').innerHTML = verdictHtml(c.tone, `Ngày ${TONE[c.tone].toLowerCase()}`, c.general, shortHl(c.headline));
+  $('day-ch').textContent = `Với tuổi ${me.tuoi}`;
+  $('day-card').style.setProperty('--dc', TONEC[gioMode ? hc.conclusion.tone : c.tone]);
   $('gio-d').innerHTML = `<div class="hd-card"><h4>Chi tiết giờ ${esc(hc.gio.name)}${selHour.h === hChi ? ' (giờ bạn chọn xem)' : ''}</h4><div class="hf">${hf.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>
     <p style="margin:10px 0 0">${esc(hc.ltp.y)}</p>${concl(hc.conclusion, 'Kết luận giờ')}<h4 style="font-size:16px;margin-top:4px">Điểm từng việc trong giờ này</h4>${scoreBars(hc.byActivity)}</div>`;
   // việc
@@ -629,7 +659,7 @@ function renderDay() {
   const hNow = i.gio[hChi];
   const top = [...c.byActivity].filter((a) => !a.blocked).sort((a, b) => b.score - a.score)[0];
   const T = { 'than-sao': 'Thần, trực, sao', 'kieng-ky': 'Kiêng kỵ', 'voi-tuoi': 'Hợp tuổi', 'xuat-hanh': 'Hướng xuất hành', lich: 'Lịch, tiết khí, lễ' };
-  const dayTiles = dx.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, html: exItems(x) }));
+  const dayTiles = dx.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, cls: x.id === 'lich' ? 'k-lich' : '', html: exItems(x) }));
   const hTop = [...hc.byActivity].filter((a) => !a.blocked).sort((a, b) => b.score - a.score)[0];
   if (gioMode) {
     const hfHtml = `<div class="hf">${hf.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('')}</div><p>${esc(hc.ltp.y)}</p><p class="note">Giờ ${esc(hc.gio.name)} do thần ${esc(hc.gio.than)} cai quản (${hc.gio.hoangDao ? 'hoàng đạo: thuận khởi sự' : 'hắc đạo: việc lớn nên tránh'}). Lý Thuần Phong tính theo ngày, tháng âm lịch và khắc giờ, dùng nhiều nhất cho xuất hành, cầu tài.</p>`;
@@ -687,9 +717,8 @@ function renderMonth(me, iso) {
   $('mcal').innerHTML = `<div class="mh"><button type="button" class="ghost" data-cal="-1" aria-label="Tháng trước">‹</button><label class="mj"><b>Tháng ${m}/${y} ▾</b><input type="month" id="cal-m" value="${y}-${pad(m)}" aria-label="Chọn tháng khác"></label><button type="button" class="ghost" data-cal="1" aria-label="Tháng sau">›</button></div>
     <div class="ca"><label for="cal-act">Tô màu theo</label><select id="cal-act"><option value="">Đánh giá chung cả ngày</option>${Object.entries(P.ACTIVITIES).map(([k, a]) => `<option value="${k}"${k === act ? ' selected' : ''}>Việc: ${esc(a.name)}</option>`).join('')}</select></div>
     <div class="mg">${WDH}${'<div></div>'.repeat(lead)}${view.map((x) => `<button type="button" class="c ov sc-${x.tone}${x.tone === 'tot' ? ' g1' : x.tone === 'kha' ? ' g2' : ''}${isOff(y, m, x.k) ? ' we' : ''}${isoOf(x.k) === today ? ' td' : ''}" data-goto="${isoOf(x.k)}"${isoOf(x.k) === iso ? ' aria-current="date"' : ''} aria-label="Ngày ${x.k}/${m}, âm lịch ${x.L.day}/${x.L.month}, ${x.blocked ? 'bị loại' : x.score + ' điểm'}"><span class="s">${x.k}</span><span class="l">${x.L.day === 1 || x.k === 1 ? x.L.day + '/' + x.L.month : x.L.day}</span><span class="p">${x.blocked ? '✕' : x.score}</span></button>`).join('')}</div>
-    <div class="lg"><span><i style="background:#1d7656"></i>Tốt</span><span><i style="background:#8fcca9"></i>Khá</span><span><i style="background:#a8741a"></i>Trung bình</span><span><i style="background:#bf3a2b"></i>Xấu</span><span style="color:#c0392b;font-weight:700">Số đỏ: T7, CN, ngày lễ</span><span>Ô nhãn dưới: điểm theo tuổi</span></div>
-    <div class="lg"><span><i style="background:#1d7656"></i>Tốt</span><span><i style="background:#4a7d3a"></i>Khá</span><span><i style="background:#a8741a"></i>Trung bình</span><span><i style="background:#bf3a2b"></i>Xấu${act ? ', ✕ là ngày bị loại' : ''}</span></div>
-    <p class="best">${act ? `Ngày tốt nhất tháng cho việc ${esc(actName)}` : 'Ngày tốt nhất tháng'} với tuổi ${esc(me.tuoi)}: <b>${best.map((x) => `${x.k}/${m} (${x.score})`).join(', ') || 'không có'}</b>. Bấm một ngày để xem${act ? ' kết luận cho việc này' : ''}.</p>`;
+    <div class="lg"><span><i style="background:#1d7656"></i>Tốt</span><span><i style="background:#4a7d3a"></i>Khá</span><span><i style="background:#a8741a"></i>Trung bình</span><span><i style="background:#bf3a2b"></i>Xấu${act ? ' (✕: bị loại)' : ''}</span><span style="color:#c0392b;font-weight:700">Số đỏ: T7, CN, lễ</span></div>
+    <div class="ovbox bestbox"><h4>${act ? `Ngày tốt nhất tháng ${m} cho việc ${esc(actName)}` : `Ngày tốt nhất tháng ${m}`} với tuổi ${esc(me.tuoi)}</h4><p>${best.length ? best.map((x) => `<button type="button" class="dchip ${x.tone === 'tot' ? 'tot' : 'kha'}" data-goto="${isoOf(x.k)}">${x.k}/${m}<small>${x.score} điểm</small></button>`).join('') : '<span class="note">Tháng này không có ngày thuận.</span>'}</p></div>`;
 }
 function renderPlan(me, q) {
   const people = [me];
@@ -732,32 +761,26 @@ function renderPlan(me, q) {
 const CON_GIAP = ['Chuột', 'Trâu', 'Hổ', 'Mèo', 'Rồng', 'Rắn', 'Ngựa', 'Dê', 'Khỉ', 'Gà', 'Chó', 'Lợn'];
 const HANH5 = ['Mộc', 'Hoả', 'Thổ', 'Kim', 'Thuỷ'], SO5 = ['3, 8', '2, 7', '5, 0', '4, 9', '1, 6'];
 /** Thẻ thông tin cá nhân: các thông số chính của một người, nhìn một lần là đủ. */
+const SW = { 'trắng': '#f5f5f2', 'xám': '#9aa0a6', 'bạc': '#c9ced6', 'đen': '#23262b', 'xanh dương': '#1F5FA8', 'xanh lam': '#1F5FA8', 'xanh lá': '#3a9a4a', 'xanh lục': '#3a9a4a', 'vàng': '#e0b020', 'nâu đất': '#8a5a2b', 'nâu': '#8a5a2b', 'đỏ': '#c0392b', 'hồng': '#e48aa0', 'tím': '#7b4fa0', 'cam': '#e07a2a' };
+const swatches = (txt) => txt.split(/,\s*|;\s*/).map((w) => w.trim()).filter(Boolean).map((w) => `<span class="swc"><i style="background:${SW[w.toLowerCase()] || '#ccc'}"></i>${esc(cap(w))}</span>`).join('');
 function idCard(me, q) {
   const x = q.person, h = HANH5.indexOf(me.hanhNapAm), hs = (h + 4) % 5;
   const han = P.hanNam(me.lunarBirth.year, me.input.gender, q.year);
   const hop = P.CHI.filter((_, c) => c !== me.chi && (P.isTamHop(c, me.chi) || P.isLucHop(c, me.chi)));
-  const xung = P.CHI[(me.chi + 6) % 12];
+  const xung = [P.CHI[(me.chi + 6) % 12], ...P.CHI.filter((_, c) => c !== me.chi && c !== (me.chi + 6) % 12 && c % 3 === me.chi % 3)];
   const hanList = [han.kimLau, han.hoangOc.xau ? han.hoangOc.name : null, han.tamTai ? 'Tam Tai' : null, ...han.thaiTue].filter(Boolean);
   const lb = me.lunarBirth;
-  const rows = [
-    ['Tuổi', `${me.tuoi} (con ${CON_GIAP[me.chi]})`],
-    ['Năm sinh âm lịch', `${lb.year}${me.input.yearOnly ? '' : ` · ngày ${lb.day}/${lb.month}${lb.leap ? ' nhuận' : ''} âm`}`],
-    [`Tuổi mụ năm ${q.year}`, `${han.tuoiMu} tuổi`],
-    ['Mệnh', `${me.napAm} (hành ${me.hanhNapAm})`],
-    ['Cung phi', `${me.cungPhi} · ${me.nhom}`],
-    ['Hướng tốt', me.huongTot.map((d) => `${d.huong} (${d.duNien})`).join(', ')],
-    ['Hướng xấu', me.huongXau.map((d) => d.huong).join(', ')],
-    ['Màu hợp', me.mauHop.join('; ')],
-    ['Màu kỵ', me.mauKy],
-    ['Số may mắn', `${SO5[h]}, ${SO5[hs]}`],
-    ['Tuổi hợp', hop.join(', ')],
-    ['Tuổi xung', `${xung} (tứ hành xung: ${P.CHI.filter((_, c) => c !== me.chi && c % 3 === me.chi % 3).join(', ')})`],
-    [`Hạn năm ${q.year}`, hanList.length ? hanList.join(', ') : 'Không phạm hạn lớn'],
-    ['Sao chiếu mệnh', `${han.saoHan.name} (${han.saoHan.muc === 'tot' ? 'tốt' : han.saoHan.muc === 'xau' ? 'xấu' : 'trung bình'})`],
-    ...(me.tuTru ? [['Nhật chủ', me.tuTru.nhatChu], ['Tứ trụ', [me.tuTru.year, me.tuTru.month, me.tuTru.day, me.tuTru.hour].filter(Boolean).join(' · ')]] : []),
-  ];
-  return `<div class="idh"><div class="ava" aria-hidden="true">${esc(P.CHI[me.chi])}</div><div><b>${esc(x.name || 'Người xem')}</b><span>${esc(desc(x))}</span></div></div>
-    <dl class="idg">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const sao = `${han.saoHan.name} (${han.saoHan.muc === 'tot' ? 'tốt' : han.saoHan.muc === 'xau' ? 'xấu' : 'trung bình'})`;
+  const chips = (arr, cls) => arr.map((t) => `<span class="idchip ${cls}">${t}</span>`).join('');
+  return `<div class="idh2"><div class="ava2" aria-hidden="true">${esc(P.CHI[me.chi])}<small>${esc(CON_GIAP[me.chi])}</small></div><div class="idn"><b>${esc(x.name || 'Người xem')} · ${esc(me.tuoi)}</b><span>${x.gender === 'nam' ? 'Nam' : 'Nữ'}${x.birth ? ' · sinh ' + esc(fmtDate(x.birth)) + (x.time ? ' lúc ' + esc(x.time) : '') : ' · năm sinh ' + esc(x.year)}</span>${me.input.yearOnly ? '' : `<span>Âm lịch: ${lb.day}/${lb.month}${lb.leap ? ' nhuận' : ''}/${lb.year}</span>`}</div></div>
+    <div class="idk"><div><span>Tuổi mụ</span><b>${han.tuoiMu}</b></div><div><span>Mệnh</span><b>${esc(me.hanhNapAm)}</b></div><div><span>Cung phi</span><b>${esc(me.cungPhi)}</b></div><div><span>Nhóm</span><b>${esc(me.nhom.replace(' mệnh', ''))}</b></div></div>
+    <div class="ids"><h5>Mệnh nạp âm</h5><p><b>${esc(me.napAm)}</b> · sao chiếu năm ${q.year}: ${esc(sao)}</p></div>
+    <div class="ids"><h5>Hướng tốt</h5><div class="idcs">${chips(me.huongTot.map((d) => `${esc(d.huong)}<small>${esc(d.duNien)}</small>`), 'g')}</div>
+      <h5>Hướng xấu</h5><div class="idcs">${chips(me.huongXau.map((d) => `${esc(d.huong)}<small>${esc(d.duNien)}</small>`), 'r')}</div></div>
+    <div class="ids two"><div><h5>Màu hợp</h5><div class="idcs">${swatches(me.mauHop.join(', '))}</div></div><div><h5>Màu kỵ</h5><div class="idcs">${swatches(me.mauKy)}</div></div></div>
+    <div class="ids two"><div><h5>Tuổi hợp</h5><div class="idcs">${chips(hop.map(esc), 'g')}</div></div><div><h5>Tuổi xung</h5><div class="idcs">${chips(xung.map(esc), 'r')}</div></div></div>
+    <div class="ids two"><div><h5>Số may mắn</h5><p><b>${SO5[h]}, ${SO5[hs]}</b></p></div><div><h5>Hạn năm ${q.year}</h5><p><b class="${hanList.length ? 'wn' : ''}">${esc(hanList.length ? hanList.join(', ') : 'Không phạm hạn lớn')}</b></p></div></div>
+    ${me.tuTru ? `<div class="ids"><h5>Tứ trụ</h5><p>${esc([me.tuTru.year, me.tuTru.month, me.tuTru.day, me.tuTru.hour].filter(Boolean).join(' · '))} · nhật chủ ${esc(me.tuTru.nhatChu)}</p></div>` : ''}`;
 }
 function renderProfile() {
   const q = S.ui.q.prof; if (!q) return;
@@ -769,8 +792,8 @@ function renderProfile() {
   $('prof-card').innerHTML = idCard(me, q);
   const T = { 'ban-menh': 'Bản mệnh', huong: 'Hướng hợp, kỵ', 'mau-so': 'Màu, số, nghề', 'hop-tuoi': 'Tuổi hợp, kỵ', 'han-nam': `Hạn năm ${q.year}`, 'han-10': 'Hạn 10 năm tới', 'tu-tru': 'Tứ trụ' };
   tiles('prof', [
-    { id: 'tong', title: 'Tổng kết', value: c.headline.split('. ').slice(1).join('. ').replace(/\.$/, '') || TONE[c.tone], tone: c.tone, color: 'gold', html: concl(c, 'Tổng kết') },
-    ...secs.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, html: exItems(x) })),
+    { id: 'tong', wide: true, cls: 'k-w', title: `Tổng kết năm ${q.year}`, value: c.headline.split('. ').slice(1).join('. ').replace(/\.$/, '') || TONE[c.tone], tone: c.tone, color: 'gold', html: concl(c, 'Tổng kết') },
+    ...secs.map((x, n) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, cls: x.id === 'han-nam' ? 'k-w' : 'k-g', wide: secs.length % 2 === 1 && n === secs.length - 1, html: exItems(x) })),
   ]);
 }
 
@@ -783,8 +806,8 @@ function arc(r1, r2, a1, a2) {
 }
 const txt = (r, a, t, o = '') => { const [x, y] = pt(r, a); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})" ${o}>${t}</text>`; };
 let dialKey = '';
-const DN_BAD_COL = { 'Hoạ Hại': '#c98a3a', 'Lục Sát': '#c0663a', 'Ngũ Quỷ': '#b23a2a', 'Tuyệt Mệnh': '#7e1a12' };
-const GOOD_COL = ['#16603e', '#2e7d55', '#4f9a6b', '#78b28d'];
+const DN_BAD_COL = { 'Hoạ Hại': '#c0473a', 'Lục Sát': '#c0473a', 'Ngũ Quỷ': '#c0473a', 'Tuyệt Mệnh': '#c0473a' };
+const GOOD_COL = ['#1d7656', '#3f8a6a', '#3f8a6a', '#3f8a6a'];
 /** Thứ hạng hướng cho từng loại đối tượng: trả về [{huong, deg, dn, rank, col}] theo 8 hướng. */
 function dirRanks(cung, obj) {
   const bt = P.BAT_TRACH[cung];
@@ -796,36 +819,41 @@ function dirRanks(cung, obj) {
 }
 function buildDial(cung, obj) {
   const R = dirRanks(cung, obj);
+  const AB = { Bắc: 'Bắc', 'Đông Bắc': 'ĐB', Đông: 'Đông', 'Đông Nam': 'ĐN', Nam: 'Nam', 'Tây Nam': 'TN', Tây: 'Tây', 'Tây Bắc': 'TB' };
   let s = '<g id="cp-rot">';
-  s += `<circle r="170" fill="var(--goldbg)" stroke="var(--gold)" stroke-width="1.5"/>`;
-  for (const x of R) s += `<path d="${arc(141, 147, x.deg - 22.5, x.deg + 22.5)}" fill="${x.col}"/>`;
-  for (let k = 0; k < 8; k++) s += `<path d="${arc(141, 147, k * 45 + 22.5 - 2, k * 45 + 22.5 + 2)}" fill="#e8c35a"/>`; // vùng sát ranh giới
-  s += `<circle r="141" fill="none" stroke="var(--gold)"/>`;
-  for (let d = 0; d < 360; d++) {
-    const len = d % 10 === 0 ? 10 : d % 5 === 0 ? 7 : 4; const [x1, y1] = pt(168, d), [x2, y2] = pt(168 - len, d);
-    s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--ink)" stroke-opacity=".7" stroke-width="${d % 10 ? .5 : 1}"/>`;
-    if (d % 10 === 0) s += txt(152, d, d, 'font-size="8.5" fill="var(--ink)"');
-  }
-  P.SON24.forEach((n, i) => {
-    const c = i * 15 - 15, isQuai = ['Tý', 'Ngọ', 'Mão', 'Dậu', 'Cấn', 'Tốn', 'Khôn', 'Càn'].includes(n);
-    s += `<path d="${arc(112, 140, c - 7.5, c + 7.5)}" fill="${isQuai ? '#b23a2a' : 'var(--goldsoft)'}" stroke="var(--gold)"/>`;
-    s += txt(126, c, n, `font-size="10" font-weight="800" fill="${isQuai ? '#fff' : 'var(--ink)'}"`);
-  });
+  s += `<circle r="110" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>`;
+  for (let d = 0; d < 360; d += 5) { const len = d % 45 === 0 ? 8 : d % 15 === 0 ? 5 : 3; const [x1, y1] = pt(108, d), [x2, y2] = pt(108 - len, d); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--ink)" stroke-opacity=".55" stroke-width="${d % 45 ? .6 : 1.2}"/>`; }
   for (const x of R) {
-    s += `<path d="${arc(64, 110, x.deg - 22.5, x.deg + 22.5)}" fill="${x.col}" stroke="var(--goldbg)" stroke-width="2"/>`;
-    s += txt(99, x.deg, (x.rank === 0 ? '★ ' : '') + x.huong, 'font-size="9.5" font-weight="800" fill="#fff"') + txt(86, x.deg, x.dn, 'font-size="8" fill="#fff"') + txt(73, x.deg, x.good ? `Hạng ${x.rank + 1}` : 'Xấu', 'font-size="7.5" fill="#fff" fill-opacity=".9"');
+    s += `<path d="${arc(40, 97, x.deg - 22.5, x.deg + 22.5)}" fill="${x.col}" stroke="var(--card)" stroke-width="2"/>`;
+    const [lx, ly] = pt(70, x.deg);
+    s += `<text class="cpl" data-x="${lx.toFixed(1)}" data-y="${ly.toFixed(1)}" x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">${x.rank === 0 ? '★' : ''}${AB[x.huong]}</text>`;
   }
-  s += `<circle r="60" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/><circle r="56" fill="none" stroke="var(--line)"/></g>`;
-  s += `<path d="M0 -172 L-9 -184 L9 -184Z" fill="var(--red)"/><line x1="0" y1="-170" x2="0" y2="-60" stroke="var(--red)" stroke-width="1"/>`;
-  s += `<text id="cp-mid" y="0" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Cung ${esc(cung)}</text><text y="16" text-anchor="middle" font-size="8.5" fill="var(--mute)">★ tốt nhất · xanh tốt</text><text y="27" text-anchor="middle" font-size="8.5" fill="var(--mute)">đỏ xấu · vàng: ranh giới</text>`;
+  s += `<circle r="38" fill="var(--card)" stroke="var(--line)"/></g>`;
+  s += `<path d="M0 -104 L-8 -117 L8 -117Z" fill="#c0392b"/><line x1="0" y1="-100" x2="0" y2="-40" stroke="#c0392b" stroke-width="1.5"/>`;
+  s += `<text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">Cung ${esc(cung)}</text>`;
   $('cp').innerHTML = s; dialKey = cung + obj;
 }
+const STEPS = {
+  nha: ['Đứng ở cửa chính, lưng quay vào nhà', 'Máy nằm phẳng, đầu máy hướng ra ngoài'],
+  van_phong: ['Đứng ở cửa chính trụ sở, lưng quay vào trong', 'Máy nằm phẳng, đầu máy hướng ra ngoài'],
+  cua_hang: ['Đứng ở cửa hàng, lưng quay vào trong', 'Máy nằm phẳng, đầu máy hướng ra đường'],
+  ban_lam_viec: ['Ngồi vào ghế, đặt máy phẳng trên bàn', 'Đầu máy chỉ về phía trước mặt'],
+  giuong: ['Đặt máy phẳng trên gối', 'Đầu máy chỉ về phía đầu giường (bức tường sau gối)'],
+  bep: ['Đặt máy phẳng trên mặt bếp', 'Đầu máy chỉ về phía người đứng nấu'],
+  ban_tho: ['Đứng sát bàn thờ, lưng quay vào bàn thờ', 'Máy nằm phẳng, đầu máy hướng ra phía trước'],
+  phong: ['Đứng ở giữa nhà', 'Đầu máy chỉ về phía căn phòng cần xem'],
+};
+let curRanks = null;
 function showHeading(deg) {
   if (!$('cp-rot')) return;
   $('cp-rot').setAttribute('transform', `rotate(${(-deg).toFixed(1)})`);
+  for (const t of document.querySelectorAll('#cp .cpl')) t.setAttribute('transform', `rotate(${deg.toFixed(1)} ${t.dataset.x} ${t.dataset.y})`);
   const s = P.son24(deg);
   $('cp-deg').textContent = `${Math.round(deg)}°`;
-  $('cp-dir').textContent = P.huong8(deg);
+  const h8 = P.huong8(deg), q8 = QUAI.find((x) => x[0] === h8);
+  $('cp-dir').textContent = `${h8} (${q8 ? q8[3] : ''})`;
+  $('n-go').textContent = `Xem hướng ${Math.round(deg)}° · ${h8}`;
+  if (curRanks) { const x = curRanks.R.find((r) => r.huong === h8); $('cp-tag').textContent = `${x.dn} · ${x.rank === 0 ? 'tốt nhất' : x.good ? 'tốt' : 'xấu'} với ${curRanks.tuoi}`; $('cp-tag').style.background = x.col; }
   $('cp-son').textContent = `Sơn ${s.son} · toạ ${P.son24((deg + 180) % 360).son}${s.khongVong ? ' · sát ranh giới hai quái, đo lại' : s.kiemHuong ? ' · gần ranh giới sơn' : ''}`;
 }
 /** Cập nhật la bàn và hướng dẫn đo theo ô nhập (chưa bấm Xem). */
@@ -833,6 +861,9 @@ function previewNha() {
   let me; try { me = toProfile(ppRead('hn')); } catch { return; }
   const obj = $('n-obj').value;
   if (dialKey !== me.cungPhi + obj) buildDial(me.cungPhi, obj);
+  curRanks = { R: dirRanks(me.cungPhi, obj), tuoi: me.tuoi };
+  $('n-steps').innerHTML = [...(STEPS[obj] || STEPS.nha), 'Đo 2–3 chỗ, tránh xa cửa sắt, ô tô, đồ kim loại'].map((t) => `<li>${esc(t)}</li>`).join('');
+  $('n-yr').textContent = new Date().getFullYear();
   const deg = live.on && live.heading !== null ? live.heading : (+$('n-degv').value || 0);
   if (!live.on) showHeading(deg);
   const dt = P.DOI_TUONG[obj];
@@ -898,7 +929,7 @@ function onOrient(e) {
   if (!live.t || Date.now() - live.t > 500) { live.t = Date.now(); const v = (Math.round(live.heading * 2) / 2).toFixed(1); $('n-degv').value = v; $('n-deg').value = v; S.ui['n-degv'] = v; previewNha(); }
   $('cp-tilt').hidden = false;
   $('cp-tilt').classList.toggle('bad', live.tilt > 10);
-  $('cp-tv').textContent = `Nghiêng ${Math.round(live.tilt)}°`;
+  $('cp-tv').textContent = live.tilt > 10 ? `Nghiêng ${Math.round(live.tilt)}°, đặt phẳng lại` : `Máy phẳng (${Math.round(live.tilt)}°)`;
   $('cp-bub').setAttribute('cx', Math.max(-12, Math.min(12, (e.gamma || 0) / 3)).toFixed(1));
   $('cp-bub').setAttribute('cy', Math.max(-12, Math.min(12, (e.beta || 0) / 3)).toFixed(1));
 }
@@ -912,25 +943,16 @@ async function startLive() {
   const ev = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
   addEventListener(ev, onOrient, true);
   live.on = true; live.got = false; live.sx = live.sy = 0;
-  $('cp-live').textContent = 'Tắt la bàn trực tiếp';
+  $('cp-live').textContent = '● Đang đo trực tiếp'; $('cp-live').classList.add('on');
   $('cp-msg').textContent = 'Đang đọc la bàn… xoay số 8 vài lần nếu số nhảy lung tung.';
   setTimeout(() => { if (live.on && !live.got) { stopLive(); $('cp-msg').textContent = 'Không nhận được tín hiệu la bàn: khung xem của claude.ai chặn cảm biến. Mở bản cài riêng (PWA) để dùng la bàn trực tiếp, hoặc nhập số độ bằng tay.'; } }, 2500);
 }
 function stopLive() {
   removeEventListener('deviceorientationabsolute', onOrient, true); removeEventListener('deviceorientation', onOrient, true);
-  live.on = false; $('cp-live').textContent = 'Bật la bàn trực tiếp'; $('cp-tilt').hidden = true; previewNha();
+  live.on = false; $('cp-live').textContent = 'Bật la bàn'; $('cp-live').classList.remove('on'); $('cp-tilt').hidden = true; previewNha();
 }
 $('cp-live').addEventListener('click', () => (live.on ? stopLive() : startLive()));
-$('cp-cap').addEventListener('click', () => {
-  const v = live.on && live.heading !== null ? live.heading : +$('n-degv').value;
-  if (live.on && live.tilt > 10) { $('cp-msg').textContent = `Máy đang nghiêng ${Math.round(live.tilt)}°: đặt phẳng (dưới 10°) rồi chốt lại.`; return; }
-  const arr = $('n-3').value.trim() ? $('n-3').value.split(',').map((x) => x.trim()).filter(Boolean) : [];
-  arr.push(v.toFixed(1)); if (arr.length > 5) arr.shift();
-  $('n-3').value = arr.join(', '); $('n-degv').value = v.toFixed(1); $('n-deg').value = v.toFixed(1);
-  $('cp-msg').textContent = `Đã chốt lần ${arr.length}: ${v.toFixed(1)}°.${arr.length < 3 ? ' Di chuyển 1–2 m rồi chốt tiếp.' : ' Bấm “Xem hướng” để xem kết quả.'}`;
-  previewNha();
-});
-$('cp-clr').addEventListener('click', () => { $('n-3').value = ''; $('cp-msg').textContent = 'Đã xoá các lần đo.'; });
+$('cp-lock').addEventListener('click', () => { if (live.on) stopLive(); $('cp-msg').textContent = `Đã giữ số ${$('n-degv').value}°. Bấm “Bật la bàn” để đo lại.`; });
 
 // =================== XEM TUỔI HỢP ===================
 function renderHop() {
@@ -950,10 +972,15 @@ function renderHop() {
     'hai-nguoi': `${a.tuoi} – ${b.tuoi}`,
   };
   const TN = { 'cac-mat': good > bad ? 'tot' : good < bad ? 'xau' : 'trung', 'nen-lam': 'tot', 'nam-thuan': 'kha', 'hoa-giai': bad ? 'trung' : 'tot' };
-  tiles('hop', [
-    { id: 'kl', title: 'Kết luận', value: `${cap(r.conclusion.headline.match(/: ([^(]+) \(/)?.[1] || TONE[r.conclusion.tone])} · ${r.score}/100 điểm`, tone: r.conclusion.tone, color: 'gold', full: 'Kết luận tuổi hợp', html: concl(r.conclusion, 'Kết luận tuổi hợp') },
-    ...r.sections.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: V[x.id] || '', tone: TN[x.id], color: x.color, html: exItems(x) })),
-  ]);
+  const muc = cap(r.conclusion.headline.match(/: ([^(]+) \(/)?.[1] || TONE[r.conclusion.tone]);
+  const who = (p, x) => `<div class="hp"><div class="ava2 sm" aria-hidden="true">${esc(P.CHI[p.chi])}<small>${esc(CON_GIAP[p.chi])}</small></div><b>${esc(x.name || (x === q.a ? 'Người thứ nhất' : 'Người thứ hai'))}</b><span>${esc(p.tuoi)} · ${esc(p.hanhNapAm)} · ${esc(p.cungPhi)}</span></div>`;
+  const AS = [['Mệnh', /^Mệnh/], ['Thiên can', /^Thiên can/], ['Địa chi', /^Địa chi/], ['Cung phi', /^Cung phi/]];
+  const mk = (t) => (t === 'tot' || t === 'kha' ? ['✓', 'g'] : t === 'xau' ? ['✗', 'r'] : ['–', 'm']);
+  $('hop-card').innerHTML = `<div class="hpp">${who(a, q.a)}<span class="hpx" aria-hidden="true">&amp;</span>${who(b, q.b)}</div>
+    <div class="hpv" style="--dc:${TONEC[r.conclusion.tone]}"><b>${esc(muc)}</b><span>${r.score}/100 điểm</span><span class="vbar"><i style="width:${r.score}%;background:${TONEC[r.conclusion.tone]}"></i></span></div>
+    <div class="hpa">${AS.map(([n, re]) => { const it = mat.find((x) => re.test(x.label)); if (!it) return ''; const [ic, cl] = mk(it.tone); return `<div class="${cl}"><i aria-hidden="true">${ic}</i><span><b>${n}</b>${esc(it.value)}</span></div>`; }).join('')}</div>`;
+  const pick = ['nen-lam', 'nam-thuan', 'hoa-giai', 'cac-mat'];
+  tiles('hop', pick.map((id) => { const x = sec(id); if (!x) return null; return { id, title: id === 'cac-mat' ? 'Phân tích chi tiết' : T[id], full: x.title, value: id === 'cac-mat' ? `${good} mặt hợp, ${bad} mặt xung` : V[id] || '', tone: TN[id], color: x.color, cls: id === 'hoa-giai' ? 'k-w' : 'k-g', html: (id === 'cac-mat' ? concl(r.conclusion, 'Kết luận tuổi hợp') : '') + exItems(x) }; }).filter(Boolean));
 }
 
 // =================== GIEO QUẺ ===================
@@ -966,19 +993,20 @@ function renderGieoQue() {
   const me = toProfile(q.person), v = P.queVoiNguoi(r, me, q.kind), ten = q.person.name || "người xem";
   const when = `giờ ${P.CHI[r.chiGio]}, ngày ${L.day}/${L.month}${L.leap ? ' nhuận' : ''} âm lịch`;
   $('gq-res').hidden = false;
+  const out = {};
   const VL = { tot: 'Tốt', kha: 'Khá', trung: 'Trung bình', xau: 'Xấu' };
   const ng = [];
   if (v.menh) ng.push({ t: v.menh.ten, w: v.menh.y, ok: v.menh.muc === 'tot' || v.menh.muc === 'kha' });
   if (v.xungGio) ng.push({ t: v.xungGio, w: 'Quẻ dễ lệch với người này; nếu việc không gấp, gieo lại vào giờ khác.', ok: false });
   if (v.xungNgay) ng.push({ t: v.xungNgay, w: 'Ngày gieo không thuận cho người này, nên thận trọng hơn.', ok: false });
   if (!v.xungGio && !v.xungNgay) ng.push({ t: `Giờ và ngày gieo không xung tuổi ${me.tuoi}`, w: 'Thời điểm gieo không phạm tuổi người xem.', ok: true });
-  $('gq-ng').innerHTML = concl({
+  out.ng = concl({
     tone: v.muc, headline: `Với ${ten} (tuổi ${me.tuoi}, mệnh ${me.napAm}): quẻ ${VL[v.muc].toLowerCase()} cho việc "${cd}". Lập quẻ lúc ${when}.`,
     tot: ng.filter((x) => x.ok).map((x) => ({ text: x.t, why: x.w })), xau: ng.filter((x) => !x.ok).map((x) => ({ text: x.t, why: x.w })),
     nen: [], khongNen: [],
-  }, 'Với người xem') + '<p class="note">Phần "Với người xem" là cách app ghép thêm tuổi và mệnh vào quẻ; sách gốc chỉ lập quẻ theo thời điểm hỏi.</p>';
+  }, 'Với người xem');
   const km = r.khongMinh, LD = P.LUC_DIEU;
-  $('gq-km').innerHTML = q.kind === 'mh' ? '' : concl({
+  out.km = q.kind === 'mh' ? '' : concl({
     tone: km.muc, headline: `Ra cung ${km.name}. ${km.y}`,
     tot: km.muc === 'tot' ? [{ text: `${km.name} là cung tốt`, why: km.nen }] : [],
     xau: km.muc !== 'tot' ? [{ text: `${km.name} là cung ${km.muc === 'xau' ? 'xấu' : 'chưa thuận'}`, why: km.y.split('. ').slice(1).join('. ') }] : [],
@@ -992,7 +1020,7 @@ function renderGieoQue() {
   const TV = { tot: 'tốt', kha: 'khá', trung: 'trung bình', xau: 'xấu' };
   const ben = (x) => `${x.name} (${x.tuong}, hành ${x.hanh})`;
   const que = (t, x, dong, note) => `<div class="tile flat gqq"><span class="tl">${t}</span><div class="gqr">${hexHtml(x.lines, dong)}<div><b>${esc(x.name)}</b><span>${esc(x.y)}</span></div></div>${note ? `<p class="gqn">${note}</p>` : ''}</div>`;
-  $('gq-mh').innerHTML = q.kind === 'km' ? '' : concl({
+  out.mh = q.kind === 'km' ? '' : concl({
     tone, headline: `Nhìn chung quẻ ${TV[tone]}. Bây giờ: ${mh.chu.tom} Diễn biến: ${mh.ho.tom} Kết cục: ${mh.bien.tom}`,
     tot: [{ t: 'Lúc này', x: td }, { t: 'Về sau', x: kc }].filter((o) => o.x.muc === 'tot' || o.x.muc === 'kha').map((o) => ({ text: `${o.t}: ${o.x.ten}`, why: o.x.y })),
     xau: [{ t: 'Lúc này', x: td }, { t: 'Về sau', x: kc }].filter((o) => o.x.muc === 'trung' || o.x.muc === 'xau').map((o) => ({ text: `${o.t}: ${o.x.ten}`, why: o.x.y })),
@@ -1002,12 +1030,37 @@ function renderGieoQue() {
     ${que('1. Bây giờ (quẻ chủ)', mh.chu, mh.haoDong, `Nửa trên: ${ben(mh.chu.tren)}. Nửa dưới: ${ben(mh.chu.duoi)}. Vạch viền vàng là vạch đổi.`)}
     ${que('2. Diễn biến (quẻ hỗ)', mh.ho, 0, 'Lấy 4 vạch ở giữa của quẻ chủ ghép lại, cho biết việc sẽ diễn ra thế nào.')}
     ${que('3. Kết cục (quẻ biến)', mh.bien, 0, `Đổi vạch thứ ${mh.haoDong} (đếm từ dưới lên) của quẻ chủ thì ra quẻ này.`)}</div>
-    <details class="gqx"><summary>Cách đọc quẻ Mai Hoa (bấm để xem)</summary>
+`;
+  out.doc = `<h4 class="subh">Cách đọc quẻ Mai Hoa</h4><div>
       <p>Mỗi quẻ gồm 6 vạch, chia làm 2 nửa: nửa trên 3 vạch, nửa dưới 3 vạch. Một nửa tượng trưng cho <b>bạn (người hỏi)</b>, nửa kia tượng trưng cho <b>việc bạn hỏi</b>. Nửa nào có vạch đổi thì nửa đó là phía việc.</p>
       <p>Lần này vạch đổi nằm ở nửa ${mh.haoDong <= 3 ? 'dưới' : 'trên'}, nên <b>phía bạn là ${ben(mh.the)}</b>, <b>phía việc là ${ben(mh.dung)}</b>.</p>
       <p>So ngũ hành hai phía: việc sinh ra bạn là tốt nhất; cùng hành là hoà; bạn khắc được việc là làm chủ nhưng tốn công; bạn sinh ra việc là hao sức; việc khắc bạn là xấu. Sau đó xem quẻ kết cục: phía việc đổi thành ${ben(mh.bienDung)}, so với bạn thì "${kc.ten.toLowerCase()}".</p>
-    </details>
-    <p class="note">Cách lập: năm ${P.CHI[r.chiNam]} (${r.chiNam + 1}) + tháng ${L.month} + ngày ${L.day} = ${mh.tong.s3}, chia 8 dư ra nửa trên ${mh.chu.tren.name}; cộng giờ ${P.CHI[r.chiGio]} (${r.chiGio + 1}) = ${mh.tong.s4}, chia 8 dư ra nửa dưới ${mh.chu.duoi.name}; chia 6 dư ra vạch đổi thứ ${mh.haoDong}. Lập quẻ lúc ${when}.</p>`;
+    </div>
+    <h4 class="subh">Cách lập quẻ Mai Hoa</h4><p>Cách lập: năm ${P.CHI[r.chiNam]} (${r.chiNam + 1}) + tháng ${L.month} + ngày ${L.day} = ${mh.tong.s3}, chia 8 dư ra nửa trên ${mh.chu.tren.name}; cộng giờ ${P.CHI[r.chiGio]} (${r.chiGio + 1}) = ${mh.tong.s4}, chia 8 dư ra nửa dưới ${mh.chu.duoi.name}; chia 6 dư ra vạch đổi thứ ${mh.haoDong}. Lập quẻ lúc ${when}.</p>`;
+  // khung kết quả tổng + 4 ô
+  const N = { tot: 3, kha: 2, trung: 1, xau: 0 }, parts = [v.muc];
+  if (q.kind !== 'mh') parts.push(km.muc); if (q.kind !== 'km') parts.push(tone);
+  const avg = parts.reduce((a, t) => a + N[t], 0) / parts.length;
+  const all = avg >= 2.5 ? 'tot' : avg >= 1.5 ? 'kha' : avg >= 0.5 ? 'trung' : 'xau';
+  const HEAD = { tot: 'Tốt: thuận để tiến hành', kha: 'Khá: làm được, chuẩn bị kỹ', trung: 'Trung bình: nên cân nhắc thêm', xau: 'Xấu: nên hoãn hoặc đổi cách' };
+  const PL = (t) => `<span class="pill p-${t}">${VL[t]}</span>`;
+  const ngTxt = v.xungGio || v.xungNgay || (v.menh ? v.menh.ten : `Không xung tuổi ${me.tuoi}`);
+  const rows = [['Với người xem', ngTxt, v.muc]];
+  if (q.kind !== 'mh') rows.push(['Khổng Minh', `${km.name}: ${km.y.split('. ')[0].replace(/\.$/, '')}`, km.muc]);
+  if (q.kind !== 'km') rows.push(['Mai Hoa', `${mh.chu.name} → ${mh.bien.name}`, tone]);
+  const nen = q.kind === 'km' ? km.viec[q.viec] : P.LOI_KHUYEN[q.viec][tone];
+  const tranh = q.kind === 'mh' ? mh.chu.tranh : km.tranh;
+  $('gq-sum').style.setProperty('--dc', TONEC[all]);
+  $('gq-sum').innerHTML = `<div class="gqh"><small>Kết quả cho ${esc(ten)} · “${esc(cd)}” · ${esc(when)}</small><b>${HEAD[all]}</b></div>
+    ${rows.map(([a, b, t]) => `<div class="gqrow"><span>${a}</span><b>${esc(b)}</b>${PL(t)}</div>`).join('')}
+    <div class="gqadv"><p><b>Nên:</b> ${esc(nen)}</p><p><b>Tránh:</b> ${esc(tranh)}</p></div>`;
+  const kmDoc = `<h4 class="subh">Cách bấm quẻ Khổng Minh</h4><p>6 cung xếp thành vòng tròn (Đại An, Lưu Niên, Tốc Hỷ, Xích Khẩu, Tiểu Cát, Không Vong). Lấy Đại An làm tháng Giêng đếm tới tháng ${L.month}; từ cung đó làm mùng 1 đếm tới ngày ${L.day}; từ cung đó làm giờ Tý đếm tới giờ ${P.CHI[r.chiGio]}. Cung cuối cùng là kết quả.</p>`;
+  const list = [{ id: 'ng', title: 'Với người xem', value: ngTxt, tone: v.muc, color: 'gold', full: 'Quẻ với người xem', html: out.ng }];
+  if (q.kind !== 'mh') list.push({ id: 'km', title: 'Quẻ Khổng Minh', value: km.steps.map((i) => LD[i].name).join(' → '), tone: km.muc, color: 'jade', full: 'Quẻ Khổng Minh (Tiểu Lục Nhâm)', html: out.km.replace(/<p class="note">Cách bấm quẻ:[\s\S]*?<\/p>/, '') });
+  if (q.kind !== 'km') list.push({ id: 'mh', title: 'Quẻ Mai Hoa', value: `${mh.chu.name} → ${mh.bien.name}`, tone, color: 'plum', full: 'Mai Hoa Dịch Số', html: out.mh });
+  list.push({ id: 'doc', title: 'Cách đọc, cách lập quẻ', value: 'Giải thích từng bước', tone: 'none', color: 'blue', cls: 'k-lich', full: 'Cách đọc và cách lập quẻ', html: (q.kind !== 'mh' ? kmDoc : '') + (q.kind !== 'km' ? out.doc : '') + '<p class="note">Phần "Với người xem" là cách app ghép thêm tuổi và mệnh vào quẻ; sách gốc chỉ lập quẻ theo thời điểm hỏi.</p>' });
+  if (list.length % 2) list[list.length - 1].wide = true;
+  tiles('gq', list);
 }
 
 // =================== điều hướng ===================
@@ -1069,7 +1122,7 @@ onSubmit('f-prof', () => {
 onSubmit('f-nha', () => {
   const raw = $('n-3').value.trim();
   if (live.on && live.heading !== null) { const v = (Math.round(live.heading * 2) / 2).toFixed(1); $('n-degv').value = v; $('n-deg').value = v; }
-  S.ui.q.nha = { person: ppRead('hn'), obj: $('n-obj').value, date: $('n-date').value || todayStr(), deg: +$('n-degv').value || 0, three: raw ? raw.split(',').map(Number).filter((x) => !isNaN(x)) : [] };
+  S.ui.q.nha = { person: ppRead('hn'), obj: $('n-obj').value, date: todayStr(), deg: +$('n-degv').value || 0, three: raw ? raw.split(',').map(Number).filter((x) => !isNaN(x)) : [] };
   S.ui['n-obj'] = $('n-obj').value; S.ui['n-degv'] = $('n-degv').value;
   run('nha'); show('nha-res');
 });
@@ -1097,6 +1150,14 @@ $('c-act').innerHTML = Object.entries(P.ACTIVITIES).map(([k, a]) => `<option val
 $('gq-v').innerHTML = Object.entries(P.CHU_DE).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
 $('gq-wd').value = todayStr(); $('gq-wt').value = nowTime();
 for (const id of ['c-act', 'c-n', 'c-time', 'n-degv', 'n-obj', 'h-rel', 'gq-k', 'gq-v']) if (S.ui[id] != null) $(id).value = S.ui[id];
+/** Ô chọn dạng nút bấm: thay select có class chipsel bằng hàng nút (select vẫn giữ giá trị). */
+function chipSel(sel) {
+  let box = sel.nextElementSibling;
+  if (!box || !box.classList.contains('csel')) { box = document.createElement('div'); box.className = 'csel'; box.setAttribute('role', 'group'); sel.after(box); sel.hidden = true; const lb = document.querySelector(`label[for="${sel.id}"]`); if (lb) { box.setAttribute('aria-label', lb.textContent); lb.removeAttribute('for'); lb.id = sel.id + '-lb'; } }
+  box.innerHTML = [...sel.options].map((o) => `<button type="button" data-cs="${sel.id}" data-v="${esc(o.value)}" aria-pressed="${o.value === sel.value}">${esc(o.dataset.short || o.textContent)}</button>`).join('');
+}
+if (!$('n-obj').value) $('n-obj').value = 'nha';
+for (const el of document.querySelectorAll('select.chipsel')) chipSel(el);
 $('n-deg').value = $('n-degv').value;
 $('db-d').innerHTML = DAY_OPTS; $('db-m').innerHTML = MON_OPTS;
 S.ui.ov = {};
@@ -1122,11 +1183,16 @@ document.addEventListener('click', (e) => {
   if (ovd) { S.ui.ov ||= {}; S.ui.ov.date = ovd.dataset.ovd; const pd = parse(ovd.dataset.ovd); S.ui.ov.ym = { y: pd.year, m: pd.month }; run('ov'); if (!ovd.closest('#ov-cal')) $('v-tong-quan').scrollIntoView({ block: 'start', behavior: smooth() }); return; }
   const ovc = e.target.closest('[data-ovcal]');
   if (ovc) { S.ui.ov ||= {}; const cur = S.ui.ov.ym || { y: +todayStr().slice(0, 4), m: +todayStr().slice(5, 7) }; let mm = cur.m + +ovc.dataset.ovcal, yy = cur.y; if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; } S.ui.ov.ym = { y: yy, m: mm }; run('ov'); return; }
+  const cs = e.target.closest('[data-cs]');
+  if (cs) { const sel = $(cs.dataset.cs); sel.value = cs.dataset.v; S.ui[sel.id] = sel.value; chipSel(sel); sel.dispatchEvent(new Event('change', { bubbles: true })); save(); return; }
+  const ppm = e.target.closest('[data-ppm]');
+  if (ppm) { const k = ppm.dataset.ppm; if (ppm.dataset.v === 'db' && !S.people.length) { alert('Danh bạ chưa có ai. Nhập Người mới và tích "Lưu vào danh bạ", hoặc thêm ở tab Danh bạ.'); return; } S.ui[k + '-mode'] = ppm.dataset.v; S.ui[k + '-open'] = false; ppSync(k); save(); if (k === 'hn') previewNha(); return; }
+  const ppo = e.target.closest('[data-ppo]');
+  if (ppo) { const k = ppo.dataset.ppo; S.ui[k + '-open'] = !S.ui[k + '-open']; ppSync(k); return; }
   const chip = e.target.closest('[data-pp]');
   if (chip) {
     const k = chip.dataset.pp;
-    if (S.ui[k + '-who'] === chip.dataset.pid) S.ui[k + '-who'] = '';
-    else { S.ui[k + '-who'] = chip.dataset.pid; ppFill(k, S.people.find((p) => p.id === chip.dataset.pid)); }
+    S.ui[k + '-who'] = chip.dataset.pid; S.ui[k + '-open'] = false;
     ppSync(k); save(); if (k === 'hn') previewNha(); return;
   }
   const ed = e.target.closest('[data-edit]');
@@ -1147,10 +1213,14 @@ document.addEventListener('click', (e) => {
   }
 });
 // ---- tab Người đã lưu ----
-let dbEdit = '';
+
 function renderDB() {
-  $('db-list').innerHTML = S.people.length ? S.people.map((x) => `<div class="dbi"><b>${esc(x.name)}</b><span class="note">${esc(desc(x))} · ${esc(toProfile(x).tuoi)}</span><div class="acts"><button type="button" class="ghost" data-dbe="${esc(x.id)}">Sửa</button><button type="button" class="ghost" data-dbd="${esc(x.id)}">Xoá</button></div></div>`).join('') : '<p class="note">Chưa lưu ai. Nhập thông tin ở trên rồi bấm Lưu.</p>';
+  $('db-list').innerHTML = S.people.map((x) => { const f = ppBrief(x); return `<div class="dbc"><div class="dbt"><span class="ppav">${esc(initials(x.name))}</span><span class="ppnm"><b>${esc(x.name)}</b><small>${esc(desc(x))}</small></span><span class="acts"><button type="button" class="ghost" data-dbe="${esc(x.id)}">Sửa</button><button type="button" class="ghost del" data-dbd="${esc(x.id)}">Xoá</button></span></div>
+    <div class="ppf"><span>Tuổi<b>${esc(f.tuoi)}</b></span><span>Mệnh<b>${esc(f.menh)}</b></span><span>Cung<b>${esc(f.cung)}</b></span><span>Nhóm<b>${esc(f.nhom)}</b></span></div></div>`; }).join('');
+  if (!S.people.length) dbOpen(null); else if (!dbEdit && !$('db-name').value) $('f-db').hidden = true;
 }
+function dbOpen(x) { dbFill(x); $('f-db').hidden = false; $('db-ft').textContent = x ? `Sửa: ${x.name}` : 'Thêm người mới'; $('db-clear').hidden = !S.people.length; }
+function dbClose() { dbFill(null); if (S.people.length) $('f-db').hidden = true; }
 function dbFill(x) { dbEdit = x ? x.id : ''; $('db-name').value = x?.name || ''; $('db-g').value = x?.gender || 'nam'; $('db-y').value = x?.year || ''; const bd = x?.birth ? parse(x.birth) : null; $('db-d').value = bd ? String(bd.day) : ''; $('db-m').value = bd ? String(bd.month) : ''; $('db-t').value = x?.time || ''; $('db-save').textContent = x ? 'Lưu thay đổi' : 'Lưu'; }
 $('f-db').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -1163,25 +1233,22 @@ $('f-db').addEventListener('submit', (e) => {
   const i = S.people.findIndex((p) => p.id === x.id);
   if (i >= 0) S.people[i] = x; else S.people.push(x);
   $('db-msg').textContent = `Đã lưu ${name}. Ở các tab xem, chọn “${name}” trong ô chọn người.`;
-  dbFill(null); renderDB(); ppAll(); save();
+  dbClose(); renderDB(); ppAll(); save();
 });
-$('db-clear').addEventListener('click', () => { dbFill(null); $('db-msg').textContent = ''; $('db-name').focus(); });
+$('db-clear').addEventListener('click', () => { dbClose(); $('db-msg').textContent = ''; });
+$('db-add').addEventListener('click', () => { dbOpen(null); $('db-msg').textContent = ''; $('f-db').scrollIntoView({ block: 'start', behavior: smooth() }); $('db-name').focus(); });
 $('db-list').addEventListener('click', (e) => {
   const ed = e.target.closest('[data-dbe]'), del = e.target.closest('[data-dbd]');
-  if (ed) { dbFill(S.people.find((x) => x.id === ed.dataset.dbe)); $('db-msg').textContent = 'Đang sửa. Bấm “Lưu thay đổi” khi xong.'; $('f-db').scrollIntoView({ block: 'start', behavior: smooth() }); $('db-name').focus(); }
+  if (ed) { dbOpen(S.people.find((x) => x.id === ed.dataset.dbe)); $('db-msg').textContent = 'Đang sửa. Bấm “Lưu thay đổi” khi xong.'; $('f-db').scrollIntoView({ block: 'start', behavior: smooth() }); $('db-name').focus(); }
   if (del) {
     const x = S.people.find((p) => p.id === del.dataset.dbd);
     if (!x || !confirm(`Xoá ${x.name} khỏi danh sách?`)) return;
-    S.people = S.people.filter((p) => p.id !== x.id); if (dbEdit === x.id) dbFill(null);
+    S.people = S.people.filter((p) => p.id !== x.id); if (dbEdit === x.id) dbClose();
     $('db-msg').textContent = `Đã xoá ${x.name}.`; renderDB(); ppAll(); save();
   }
 });
 document.addEventListener('change', (e) => {
   const id = e.target.id || '';
-  if (/^(dn|pr|hn|h1|h2)-[gydmt]$/.test(id)) {
-    const k = id.slice(0, 2), x = S.people.find((p) => p.id === S.ui[k + '-who']);
-    if (x) { const bd = x.birth ? parse(x.birth) : null; const same = $(k + '-g').value === x.gender && +$(k + '-y').value === +x.year && (+$(k + '-d').value || 0) === (bd ? bd.day : 0) && (+$(k + '-m').value || 0) === (bd ? bd.month : 0); if (!same) { S.ui[k + '-who'] = ''; ppSync(k); save(); } }
-  }
   if (id.startsWith('hn-') || id === 'n-obj') previewNha();
   if (id === 'ov-cal-m' && e.target.value) { const [yy, mm] = e.target.value.split('-').map(Number); S.ui.ov ||= {}; S.ui.ov.ym = { y: yy, m: mm }; run('ov'); return; }
   if (id === 'cal-act') { S.ui.calAct = e.target.value; if (e.target.value) { $('c-act').value = e.target.value; S.ui['c-act'] = e.target.value; } run('day'); $('cal-act').focus(); return; }
@@ -1190,7 +1257,7 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'n-deg') { $('n-degv').value = e.target.value; previewNha(); }
-  if (e.target.id === 'n-degv') { $('n-deg').value = e.target.value; previewNha(); }
+  if (e.target.id === 'n-degv') { if (live.on) stopLive(); $('n-deg').value = e.target.value; previewNha(); }
 });
 addEventListener('hashchange', route);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
@@ -1328,11 +1395,6 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
   #f-nha .cpr{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px;box-shadow:0 -6px 18px -10px rgba(16,24,40,.35)}
   #f-nha .cpr #n-for{font-size:12.5px}
 }
-.ppc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ppc span{font-size:14px;color:var(--mute);font-weight:600;margin-right:2px}
-.ppc button{min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.ppc button[aria-pressed=true]{background:var(--okbg);color:var(--jade);border:2px solid var(--jade);font-weight:800}
-.ppc:empty{display:none}
 #day-res,#prof-res,#nha-res,#hop-res,#gq-res{scroll-margin-top:72px}
 .idc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:16px;margin:4px 0 14px}
 .idh{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
@@ -1400,6 +1462,123 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 .mcal .c.ov .p{display:inline-block;margin-top:2px;padding:0 5px;border-radius:6px;font-size:10px;font-weight:700;color:#fff;opacity:1;line-height:1.5}
 .mcal .c.ov.sc-tot .p{background:#1d7656}.mcal .c.ov.sc-kha .p{background:#4a7d3a}.mcal .c.ov.sc-trung .p{background:#a8741a}.mcal .c.ov.sc-xau .p{background:#bf3a2b}
 .mcal .c.ov.g1 .p{background:#fff;color:#1d7656}
+/* ===== Ô chọn người ===== */
+.pp{display:flex!important;flex-direction:column;gap:8px;grid-column:1/-1}
+.pph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ppl{font-size:14px;font-weight:700;color:var(--mute)}
+.pp .seg{display:inline-flex;background:var(--goldsoft);border:1px solid var(--line);border-radius:10px;padding:2px;gap:2px}
+.pp .seg button{min-height:32px;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:600;background:transparent;color:var(--mute);border:0;box-shadow:none}
+.pp .seg button[aria-pressed=true]{background:#1c2940;color:#fff}
+.ppcard{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--jade);border-radius:12px;padding:8px 10px}
+.ppch{margin-left:auto;min-height:34px;padding:4px 12px;border-radius:9px;font-size:13.5px;font-weight:700;background:var(--okbg)!important;color:var(--jade)!important;border:1px solid var(--jade)!important;box-shadow:none!important;white-space:nowrap;width:auto}
+.ppav{width:36px;height:36px;border-radius:50%;background:#1c2940;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}.ppav.sm{width:30px;height:30px;font-size:11.5px}
+.ppnm{min-width:0}.ppnm b{display:block;font-size:16px}.ppnm small{font-size:12.5px;color:var(--mute)}
+.ppf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.ppf span{background:var(--goldsoft);border-radius:9px;padding:5px 2px;text-align:center;font-size:11.5px;color:var(--mute)}.ppf b{display:block;font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pplist{display:flex;flex-direction:column;gap:6px}
+.pplist button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:7px 10px;box-shadow:none;font-weight:400;min-height:0}
+.pplist button[aria-pressed=true]{border:2px solid var(--jade);background:var(--okbg)}
+.pplist b{display:block;font-size:14.5px}.pplist small{font-size:12px;color:var(--mute)}.pplist i{margin-left:auto;font-style:normal;color:var(--jade);font-weight:800}
+.ppsv{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;grid-column:1/-1}.ppsv input{width:20px;height:20px}
+.ppn .ppsum{grid-column:1/-1}
+/* ===== v33: khung ngày + thẻ đánh giá ===== */
+.hero .lsheet b{color:#1F5FA8!important}
+.hero{align-items:stretch!important}
+.hero .sheet{display:flex;flex-direction:column}
+.dcard{--dc:#1d7656;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex!important;flex-direction:column;gap:0!important;box-shadow:var(--shadow)}
+.dch{background:var(--dc);color:#fff;font-weight:700;font-size:14px;padding:8px 12px;text-align:center}
+.dcb{padding:10px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.dcs{display:flex!important;flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.dcn{font-size:13.5px;color:var(--mute)}.dcn b{color:var(--ink)}
+.dcard .verdict{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;display:flex;flex-direction:column;gap:3px}
+.dcard .verdict b{font-size:22px;color:var(--dc)}
+.dcard .verdict .sc{font-weight:700;font-size:15px}
+.vbar{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin:2px 0 4px}.vbar i{display:block;height:100%;border-radius:4px}
+.dcard .verdict .hl2{display:block!important;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.dcard .vbtn{margin-top:6px;width:100%}
+.tile.wide{grid-column:1/-1;min-height:76px}
+.tile.k-lich{--tc:#1F4F86!important}
+@media(min-width:761px){#day-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bestbox{margin-top:12px;box-shadow:none}.bestbox h4{font-size:15px}
+.bestbox p{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.bestbox .dchip{min-width:0;width:100%}
+#ov-hol{margin-top:16px}
+/* ===== v33: thẻ Xem tuổi ===== */
+.tile.k-g{--tc:#1d7656!important}.tile.k-w{--tc:#a8741a!important}
+#prof-card.idc{padding:0;overflow:hidden}
+.idh2{background:#1c2940;color:#fff;display:flex;gap:12px;align-items:center;padding:14px 16px}
+.ava2{width:58px;height:58px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex:none;line-height:1.1}.ava2 small{font-size:11px;font-weight:600;color:#fff!important;opacity:.85}
+.idn{display:flex;flex-direction:column;gap:2px;min-width:0}.idn b{font-size:18px}.idn span{font-size:13px;opacity:.85}
+.idk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 14px 4px}
+.idk div{background:var(--goldsoft);border-radius:10px;padding:6px 4px;text-align:center}.idk span{display:block;font-size:11.5px;color:var(--mute)}.idk b{font-size:16px;white-space:nowrap}
+.ids{padding:10px 16px;border-top:1px dashed var(--line);margin-top:6px}
+.ids h5{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:700}.ids h5:not(:first-child){margin-top:10px}
+.ids p{margin:0;font-size:14.5px;line-height:1.45}
+.ids.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.idcs{display:flex;flex-wrap:wrap;gap:6px}
+.idchip{display:inline-flex;flex-direction:column;align-items:center;padding:4px 10px;border-radius:10px;font-weight:700;font-size:14px;line-height:1.2}.idchip small{font-size:10.5px;font-weight:600;opacity:.85}
+.idchip.g{background:#e3f1e9;color:#155c43}.idchip.r{background:#f8e3e0;color:#9a2a1c}
+.swc{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;background:var(--goldsoft);border-radius:999px;padding:3px 10px 3px 4px}.swc i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.ids b.wn{color:#a8741a}
+.rowgo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;align-items:end}.rowgo .go button[type=submit]{min-height:48px}
+/* ===== v33: nút chọn + tuổi hợp ===== */
+.csel{display:flex;flex-wrap:wrap;gap:6px}
+.csel button{min-height:38px;padding:6px 12px;border-radius:10px;font-size:14px;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;width:auto}
+.csel button[aria-pressed=true]{background:#1c2940;color:#fff;border-color:#1c2940}
+.hopc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:14px;margin:4px 0 14px;display:flex;flex-direction:column;gap:12px}
+.hpp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:6px}
+.hp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}.hp b{font-size:15px}.hp span{font-size:12.5px;color:var(--mute)}
+.ava2.sm{width:50px;height:50px;font-size:17px;background:#1c2940;color:#fff}
+.hpx{font-size:22px;font-weight:800;color:var(--mute);margin-top:12px}
+.hpv{text-align:center}.hpv b{display:block;font-size:22px;color:var(--dc)}.hpv span{font-weight:700}.hpv .vbar{margin:6px auto 0;max-width:280px}
+.hpa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.hpa div{display:flex;gap:8px;align-items:flex-start;background:var(--goldsoft);border-radius:10px;padding:7px 9px;font-size:12.5px;line-height:1.35}
+.hpa i{font-style:normal;font-weight:800;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;flex:none;font-size:12px}
+.hpa .g i{background:#1d7656}.hpa .r i{background:#bf3a2b}.hpa .m i{background:#a8741a}
+.hpa b{display:block;font-size:13.5px}
+/* ===== v33: Xem hướng ===== */
+#f-nha.nform{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:8px;background:none;border:0;box-shadow:none;padding:0}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+#f-nha .pp{gap:6px}#f-nha .ppcard{padding:5px 8px}#f-nha .ppav{width:30px;height:30px;font-size:11.5px}#f-nha .ppnm b{font-size:15px}#f-nha .ppf span{padding:3px 2px}
+#v-nha h2{margin-bottom:0}
+.ncard>label{font-size:14px;font-weight:700;color:var(--mute)}
+#f-nha .csel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#f-nha .csel button{padding:4px 2px;font-size:13px;min-height:36px;white-space:nowrap}
+.nh{display:flex;justify-content:space-between;align-items:center}.nt{font-size:14px;font-weight:700;color:var(--mute)}
+.livebtn{min-height:32px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;width:auto;background:#1c2940;color:#fff;border:0;box-shadow:none}
+.livebtn.on{background:#e3f1e9;color:#155c43;border:1px solid #1d7656}
+.cpg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px;align-items:center}
+#f-nha svg#cp{width:100%;max-width:210px;display:block;margin:0 auto}
+.cpi{display:flex;flex-direction:column;gap:5px;min-width:0}
+#f-nha .cpi .read{justify-content:flex-start}#f-nha .cpi .read b{font-size:44px}
+.cpd{font-size:17px;font-weight:800}
+.cptag{color:#fff;font-weight:700;font-size:12.5px;border-radius:8px;padding:4px 8px;line-height:1.3}
+.cplg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--mute)}.cplg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#f-nha .tilt{margin:0;padding:3px 10px 3px 3px;gap:6px;font-size:12px;width:auto}#f-nha .tilt.bad b{color:var(--bad)}
+.steps{margin:2px 0 0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:5px}
+.steps li{counter-increment:st;display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.35}
+.steps li::before{content:counter(st);flex:none;width:20px;height:20px;border-radius:50%;background:#1c2940;color:#fff;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.degrow2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.degrow2 input{font-size:20px;font-weight:800;text-align:center;min-height:46px}
+.degrow2 button{min-height:46px;width:auto;padding:6px 14px;font-weight:700}
+.nsub{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--bg,#eef1f6);padding:6px 0 4px;display:flex;flex-direction:column;gap:4px}
+.nsub button{min-height:50px;font-size:17px;border-radius:var(--r-md);background:linear-gradient(180deg,#2f9a6e,#1d7656 60%,#16634a);color:#fff;border:0;font-weight:800}
+.nsub .note{margin:0;text-align:center;font-size:12.5px}
+/* ===== v33: Gieo quẻ ===== */
+.gqsum{--dc:#a8741a;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;margin:4px 0 12px}
+.gqh{background:var(--dc);color:#fff;padding:10px 14px}.gqh small{display:block;font-size:12.5px;color:#fff!important;opacity:.92}.gqh b{font-size:19px}
+.gqrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px dashed var(--line);font-size:14px}
+.gqrow span:first-child{color:var(--mute);font-size:13px}.gqrow b{font-weight:600}
+.pill{font-size:12px;font-weight:700;border-radius:9px;padding:2px 9px;color:#fff;white-space:nowrap}.p-tot{background:#1d7656}.p-kha{background:#4a7d3a}.p-trung{background:#a8741a}.p-xau{background:#bf3a2b}
+.gqadv{background:var(--goldsoft);padding:9px 14px;font-size:14px;line-height:1.5}.gqadv p{margin:0}.gqadv p+p{margin-top:4px}
+#gq-when{border:0;padding:0;text-align:center}#gq-when>summary{font-size:13px;color:var(--mute);list-style:none;cursor:pointer}#gq-when>summary::-webkit-details-marker{display:none}
+#gq-when[open]{text-align:left;background:var(--goldsoft);border-radius:12px;padding:10px}
+/* ===== v33: Danh bạ ===== */
+.dbhd{display:flex;justify-content:space-between;align-items:center;gap:10px}.dbhd h2{margin:0}
+#db-add{width:auto;min-height:40px;padding:6px 14px;border-radius:12px;font-weight:700;background:#1d7656;color:#fff;border:0}
+.dbl{display:flex;flex-direction:column;gap:10px}
+.dbc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.dbt{display:flex;align-items:center;gap:10px}.dbt .acts{margin-left:auto;display:flex;gap:6px}
+.dbt .acts button{min-height:34px;padding:4px 12px;font-size:13.5px;width:auto}.dbt .acts .del{color:#a3221a}
+#f-db{border:2px solid #1d7656;margin-top:14px}.dbft{margin:0;font-weight:800;color:#1d7656}
 /* ===== Ghi công ===== */
 .credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */
