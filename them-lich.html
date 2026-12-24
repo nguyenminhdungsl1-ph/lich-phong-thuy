@@ -30,7 +30,7 @@
 </header>
 <main>
   <div class="card" id="fromapp" hidden>
-    <h2>Lịch gửi từ app</h2>
+    <h2>Lịch gửi từ app Lịch phong thuỷ</h2>
     <div class="ev" id="appev"></div>
     <button id="appadd">Thêm vào Lịch iPhone<small>Bấm rồi chọn "Add To Calendar"</small></button>
     <p class="st" id="appst"></p>
@@ -136,15 +136,15 @@
     try { const b = m[1].replace(/-/g, '+').replace(/_/g, '/'); list = JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return; }
     if (!Array.isArray(list) || !list.length) return;
     const evs = list.map((x, i) => {
-      if (x.allDay) { const [y, mo, d] = x.date.split('-').map(Number); const n = new Date(Date.UTC(y, mo - 1, d + 1)); return vevent({ uid: `app-${i}-${Date.now()}`, title: x.title, desc: x.note, s: ymd(y, mo, d), e: ymd(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()), allDay: true, alarm: x.alarm }); }
+      if (x.allDay || !x.time) { const [y, mo, d] = x.date.split('-').map(Number); const n = new Date(Date.UTC(y, mo - 1, d + 1)); return vevent({ uid: x.uid || `app-${i}-${Date.now()}`, title: x.title, desc: x.note, s: ymd(y, mo, d), e: ymd(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()), allDay: true, alarm: x.alarm }); }
       const [y, mo, d] = x.date.split('-').map(Number), [hh, mm] = (x.time || '09:00').split(':').map(Number);
       const s = new Date(Date.UTC(y, mo - 1, d, hh - 7, mm)); const e = new Date(s.getTime() + (x.mins || 60) * 60e3);
-      return vevent({ uid: `app-${i}-${Date.now()}`, title: x.title, desc: x.note, s, e, alarm: x.alarm });
+      return vevent({ uid: x.uid || `app-${i}-${Date.now()}`, title: x.title, desc: x.note, s, e, alarm: x.alarm });
     });
     const ics = cal(evs);
     document.getElementById('fromapp').hidden = false;
     document.getElementById('howto').hidden = true;
-    document.getElementById('appev').innerHTML = list.map((x) => `<b></b>${x.allDay ? 'Cả ngày' : x.time} · ${x.date.split('-').reverse().join('/')}`).join('<br>');
+    document.getElementById('appev').innerHTML = list.map((x) => `<b></b>${x.allDay || !x.time ? 'Cả ngày' : x.time} · ${x.date.split('-').reverse().join('/')}`).join('<br>');
     [...document.querySelectorAll('#appev b')].forEach((b, i) => { b.textContent = list[i].title; });
     const go = () => { location.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); };
     document.getElementById('appadd').onclick = go;
