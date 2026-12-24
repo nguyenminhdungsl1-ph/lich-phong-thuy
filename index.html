@@ -393,7 +393,7 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 31 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 32 (24/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
@@ -428,6 +428,9 @@ for (const x of S.people) if (!x.year) x.year = +String(x.birth || '').slice(0, 
 const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const save = () => store.set('ptp2', S);
 const fmtDate = (s) => s.split('-').reverse().join('/');
+/** Thứ 7, chủ nhật hoặc ngày nghỉ lễ: hiện số ngày màu đỏ. */
+const isOff = (y, m, d) => { const w = new Date(y, m - 1, d).getDay(); return w === 0 || w === 6 || P.ngayNghi(d, m, y).length > 0; };
+const WDH = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((w, j) => `<div class="wdh${j >= 5 ? ' sun' : ''}">${w}</div>`).join('');
 /** người: { name, gender, year, birth (yyyy-mm-dd hoặc ''), time } */
 function toProfile(x) {
   if (x.birth) {
@@ -544,6 +547,7 @@ function renderOverview() {
   const ym = S.ui.ov.ym || { y: d.year, m: d.month };
   const i = P.getDayInfo(d.day, d.month, d.year), L = i.lunar;
   $('ov-sm').textContent = `Tháng ${d.month} · ${d.year}`; $('ov-sd').textContent = d.day; $('ov-lsub').textContent = WD[i.weekday];
+  $('ov-sd').parentElement.classList.toggle('we', isOff(d.year, d.month, d.day));
   $('ov-ld').textContent = `${L.day}/${L.month}${L.leap ? ' nhuận' : ''}`; $('ov-lday').textContent = `Ngày ${i.names.day}`; $('ov-lm').textContent = `Tháng ${i.names.month}`; $('ov-ly').textContent = `Năm ${i.names.year}`;
   $('ov-hd').textContent = i.than12.hoangDao ? 'Hoàng đạo' : 'Hắc đạo'; $('ov-hd').className = 'seal' + (i.than12.hoangDao ? ' ok' : ''); $('ov-hdn').textContent = i.than12.name;
   const c = P.concludeDay(i);
@@ -555,11 +559,11 @@ function renderOverview() {
   const isoOf = (k) => `${y}-${pad(m)}-${pad(k)}`;
   const good = cells.filter((x) => x.tone === 'tot' || x.tone === 'kha');
   $('ov-cal').innerHTML = `<div class="mh"><button type="button" class="ghost" data-ovcal="-1" aria-label="Tháng trước">‹</button><label class="mj"><b>Tháng ${m}/${y} ▾</b><input type="month" id="ov-cal-m" value="${y}-${pad(m)}" aria-label="Chọn tháng khác"></label><button type="button" class="ghost" data-ovcal="1" aria-label="Tháng sau">›</button></div>
-    <div class="mg">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((w, j) => `<div class="wdh${j === 6 ? ' sun' : ''}">${w}</div>`).join('')}${'<div></div>'.repeat(lead)}${cells.map((x) => {
+    <div class="mg">${WDH}${'<div></div>'.repeat(lead)}${cells.map((x) => {
       const g = x.tone === 'tot' ? ' g1' : x.tone === 'kha' ? ' g2' : '';
-      return `<button type="button" class="c ov${g}${x.nghi.length ? ' hol' : ''}${isoOf(x.k) === today ? ' td' : ''}" data-ovd="${isoOf(x.k)}"${isoOf(x.k) === iso ? ' aria-current="date"' : ''} aria-label="Ngày ${x.k}/${m}, âm ${x.L.day}/${x.L.month}${g ? ', ngày đẹp' : ''}${x.nghi.length ? ', ' + x.nghi[0].name : ''}"><span class="s">${x.k}</span><span class="l">${x.L.day === 1 || x.k === 1 ? x.L.day + '/' + x.L.month : x.L.day}</span>${x.nghi.length ? '<span class="nb">Nghỉ</span>' : x.hd ? '<span class="hdot" aria-hidden="true"></span>' : ''}</button>`;
+      return `<button type="button" class="c ov${g}${x.nghi.length ? ' hol' : ''}${isOff(y, m, x.k) ? ' we' : ''}${isoOf(x.k) === today ? ' td' : ''}" data-ovd="${isoOf(x.k)}"${isoOf(x.k) === iso ? ' aria-current="date"' : ''} aria-label="Ngày ${x.k}/${m}, âm ${x.L.day}/${x.L.month}${g ? ', ngày đẹp' : ''}${x.nghi.length ? ', ' + x.nghi[0].name : ''}"><span class="s">${x.k}</span><span class="l">${x.L.day === 1 || x.k === 1 ? x.L.day + '/' + x.L.month : x.L.day}</span>${x.nghi.length ? '<span class="nb">Nghỉ</span>' : x.hd ? '<span class="hdot" aria-hidden="true"></span>' : ''}</button>`;
     }).join('')}</div>
-    <div class="lg"><span><i style="background:#1d7656"></i>Ngày đẹp</span><span><i style="background:#7cc39a"></i>Ngày khá</span><span><i class="hdl"></i>Hoàng đạo</span><span><i style="background:#c0392b"></i>Nghỉ lễ</span><span>Số nhỏ: ngày âm</span></div>`;
+    <div class="lg"><span><i style="background:#1d7656"></i>Ngày đẹp</span><span><i style="background:#7cc39a"></i>Ngày khá</span><span><i class="hdl"></i>Hoàng đạo</span><span><i style="background:#c0392b"></i>Nghỉ lễ</span><span style="color:#c0392b;font-weight:700">Số đỏ: T7, CN, ngày lễ</span><span>Số nhỏ: ngày âm</span></div>`;
   const hol = [];
   for (const x of cells) for (const n of x.nghi) hol.push(`<li><b>${x.k}/${m}</b> ${esc(n.name)}${n.duKien ? ' <span class="note">(dự kiến, chờ thông báo)</span>' : ''}</li>`);
   $('ov-month').innerHTML = `<div class="ovbox"><h4>Ngày đẹp tháng ${m}/${y}</h4><p>${good.length ? good.map((x) => `<button type="button" class="dchip ${x.tone}" data-ovd="${isoOf(x.k)}">${x.k}/${m}<small>âm ${x.L.day}/${x.L.month}</small></button>`).join('') : '<span class="note">Tháng này không có ngày đẹp nổi bật.</span>'}</p></div>
@@ -591,6 +595,7 @@ function renderDay() {
   $('day-res').hidden = false;
   $('sm').textContent = `Tháng ${d.month} · ${d.year}`;
   $('sd').textContent = d.day;
+  $('sd').parentElement.classList.toggle('we', isOff(d.year, d.month, d.day));
   $('lsub').textContent = WD[i.weekday];
   $('ld').textContent = `${L.day}/${L.month}${L.leap ? ' nhuận' : ''}`;
   $('lday').textContent = `Ngày ${i.names.day}`;
@@ -681,8 +686,8 @@ function renderMonth(me, iso) {
   const actName = act ? P.ACTIVITIES[act].name.toLowerCase() : '';
   $('mcal').innerHTML = `<div class="mh"><button type="button" class="ghost" data-cal="-1" aria-label="Tháng trước">‹</button><label class="mj"><b>Tháng ${m}/${y} ▾</b><input type="month" id="cal-m" value="${y}-${pad(m)}" aria-label="Chọn tháng khác"></label><button type="button" class="ghost" data-cal="1" aria-label="Tháng sau">›</button></div>
     <div class="ca"><label for="cal-act">Tô màu theo</label><select id="cal-act"><option value="">Đánh giá chung cả ngày</option>${Object.entries(P.ACTIVITIES).map(([k, a]) => `<option value="${k}"${k === act ? ' selected' : ''}>Việc: ${esc(a.name)}</option>`).join('')}</select></div>
-    <div class="mg">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((w) => `<div class="wdh">${w}</div>`).join('')}${'<div></div>'.repeat(lead)}${view.map((x) => `<button type="button" class="c ${x.tone}${isoOf(x.k) === today ? ' td' : ''}" data-goto="${isoOf(x.k)}"${isoOf(x.k) === iso ? ' aria-current="date"' : ''} aria-label="Ngày ${x.k}/${m}, âm lịch ${x.L.day}/${x.L.month}, ${x.blocked ? 'bị loại' : x.score + ' điểm'}"><span class="s">${x.k}</span><span class="l">${x.L.day === 1 || x.k === 1 ? x.L.day + '/' + x.L.month : x.L.day}</span><span class="p">${x.blocked ? '✕' : x.score}</span></button>`).join('')}</div>
-    <div class="lg"><span class="lk"><b class="ks">25</b>ngày dương</span><span class="lk"><b class="kl">13</b>ngày âm</span><span class="lk"><b class="kp">72</b>điểm${act ? ' việc này' : ''}</span></div>
+    <div class="mg">${WDH}${'<div></div>'.repeat(lead)}${view.map((x) => `<button type="button" class="c ov sc-${x.tone}${x.tone === 'tot' ? ' g1' : x.tone === 'kha' ? ' g2' : ''}${isOff(y, m, x.k) ? ' we' : ''}${isoOf(x.k) === today ? ' td' : ''}" data-goto="${isoOf(x.k)}"${isoOf(x.k) === iso ? ' aria-current="date"' : ''} aria-label="Ngày ${x.k}/${m}, âm lịch ${x.L.day}/${x.L.month}, ${x.blocked ? 'bị loại' : x.score + ' điểm'}"><span class="s">${x.k}</span><span class="l">${x.L.day === 1 || x.k === 1 ? x.L.day + '/' + x.L.month : x.L.day}</span><span class="p">${x.blocked ? '✕' : x.score}</span></button>`).join('')}</div>
+    <div class="lg"><span><i style="background:#1d7656"></i>Tốt</span><span><i style="background:#8fcca9"></i>Khá</span><span><i style="background:#a8741a"></i>Trung bình</span><span><i style="background:#bf3a2b"></i>Xấu</span><span style="color:#c0392b;font-weight:700">Số đỏ: T7, CN, ngày lễ</span><span>Ô nhãn dưới: điểm theo tuổi</span></div>
     <div class="lg"><span><i style="background:#1d7656"></i>Tốt</span><span><i style="background:#4a7d3a"></i>Khá</span><span><i style="background:#a8741a"></i>Trung bình</span><span><i style="background:#bf3a2b"></i>Xấu${act ? ', ✕ là ngày bị loại' : ''}</span></div>
     <p class="best">${act ? `Ngày tốt nhất tháng cho việc ${esc(actName)}` : 'Ngày tốt nhất tháng'} với tuổi ${esc(me.tuoi)}: <b>${best.map((x) => `${x.k}/${m} (${x.score})`).join(', ') || 'không có'}</b>. Bấm một ngày để xem${act ? ' kết luận cho việc này' : ''}.</p>`;
 }
@@ -1386,6 +1391,15 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:active{transform:none}}
 /* ===== Dải tháng trên tờ lịch: xanh đậm, khác màu đỏ của thứ 7, chủ nhật ===== */
 .sheet .top{background:light-dark(#1c2940,#2a3d5e)!important;color:#fff}
+/* ===== Ngày nghỉ: số đỏ ===== */
+.sheet.we .sd,.sheet.we .wd{color:#c0392b!important}
+.mcal .c.ov.we .s{color:#c0392b}
+.mcal .c.ov.g2.we .s{color:#a3221a}
+.mcal .c.ov.g1.we .s{color:#c0392b;background:#fff;border-radius:6px;padding:0 5px}
+.mcal .c.ov.g1.hol .s,.mcal .c.ov.g2.hol .s{color:#c0392b}
+.mcal .c.ov .p{display:inline-block;margin-top:2px;padding:0 5px;border-radius:6px;font-size:10px;font-weight:700;color:#fff;opacity:1;line-height:1.5}
+.mcal .c.ov.sc-tot .p{background:#1d7656}.mcal .c.ov.sc-kha .p{background:#4a7d3a}.mcal .c.ov.sc-trung .p{background:#a8741a}.mcal .c.ov.sc-xau .p{background:#bf3a2b}
+.mcal .c.ov.g1 .p{background:#fff;color:#1d7656}
 /* ===== Ghi công ===== */
 .credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */
