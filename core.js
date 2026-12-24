@@ -4362,6 +4362,83 @@ function explainCompat(a, b, rel, viewYear) {
   const conclusion = { ...c, tone: score >= 75 ? "tot" : score >= 60 ? "kha" : score >= 45 ? "trung" : "xau", headline: `${A} và ${B}: ${lv} (${score}/100 điểm) cho quan hệ ${q.ten.toLowerCase()}.`, nen: [...c.nen, ...nen.slice(0, 2).map((x) => ({ text: x.label + ": " + x.value, why: x.body[0] }))].slice(0, 5) };
   return { score, conclusion, sections };
 }
+// src/queData.ts
+var q = (muc, y, nen, tranh) => ({ muc, y, nen, tranh });
+var QUE_CHI_TIET = [
+  q("tot", "Hình ảnh trời cao, sức mạnh đang lên. Bạn có năng lực và có cơ hội thể hiện. Việc có khí thế tốt, nhưng mạnh quá dễ kiêu, cần biết dừng đúng lúc.", "Chủ động làm việc lớn, giữ chữ tín.", "Kiêu căng, ôm đồm, coi thường người khác."),
+  q("tot", "Hình ảnh đất mẹ: mềm mỏng, bao dung, bền bỉ. Việc thành nhờ kiên nhẫn và biết phối hợp, đi theo người dẫn đầu, chứ không nhờ tranh giành.", "Hỗ trợ, phối hợp, làm chắc từng việc.", "Tự đứng ra làm chủ khi chưa đủ sức."),
+  q("trung", "Như cây non vừa nhú khỏi đất: khởi đầu vất vả, nhiều rối ren. Không hẳn xấu, nhưng cần thời gian và người giúp mới lớn được.", "Tìm người hỗ trợ, sắp xếp lại việc từ đầu.", "Nóng vội, bỏ cuộc giữa chừng."),
+  q("trung", "Như người còn non kinh nghiệm, việc còn mù mờ chưa rõ đường đi. Hỏi người hiểu biết thì sẽ sáng ra.", "Học hỏi, hỏi ý người có kinh nghiệm.", "Tự cho mình biết hết; hỏi đi hỏi lại một việc."),
+  q("kha", "Mây đã kéo đến nhưng chưa mưa: thời cơ sắp tới, cần chờ thêm. Chờ trong lúc chuẩn bị kỹ thì sẽ được việc.", "Chuẩn bị chu đáo, giữ sức chờ thời.", "Liều lĩnh làm khi chưa đến lúc."),
+  q("xau", "Hai bên không cùng ý, dễ sinh cãi vã, tranh chấp, kiện tụng. Theo đến cùng thì cả hai đều thiệt.", "Hoà giải, nhờ người trung gian, giấy tờ rõ ràng.", "Cố cãi cho thắng, đưa nhau ra cơ quan chức năng."),
+  q("trung", "Như một đội quân: muốn thắng phải có tổ chức, kỷ luật và người chỉ huy đúng. Việc nặng, cần nhiều người cùng làm.", "Phân công rõ ràng, chọn người đáng tin dẫn dắt.", "Làm theo cảm tính, thiếu kế hoạch."),
+  q("tot", "Nước thấm vào đất, gắn bó thân thiết. Thời điểm tốt để kết giao, hợp tác, nhận người giúp đỡ.", "Kết nối, hợp tác với người cùng chí hướng.", "Chần chừ; đến muộn thì lỡ cơ hội."),
+  q("trung", "Mây dày mà chưa mưa: đã có tích luỹ nhưng còn nhỏ, việc bị cản nhẹ. Làm từng bước nhỏ thì vẫn tiến.", "Tích góp dần, giữ thái độ mềm mỏng.", "Làm việc lớn, đầu tư mạnh lúc này."),
+  q("kha", "Như đi sau đuôi hổ: đường có rủi ro, nhưng giữ lễ độ, cẩn thận từng bước thì qua an toàn.", "Cư xử đúng mực, làm đúng quy trình.", "Liều lĩnh, va chạm với người có quyền thế."),
+  q("tot", "Trời đất giao hoà, trên dưới thông suốt. Một trong những quẻ tốt nhất: việc hanh thông, người giúp người.", "Mạnh dạn làm, mở rộng, hợp tác.", "Chủ quan, phung phí khi đang thuận."),
+  q("xau", "Trời đất không gặp nhau: mọi việc tắc nghẽn, người với người khó hiểu nhau, nói không ai nghe.", "Giữ mình, làm việc nhỏ, chờ qua thời khó.", "Khởi sự việc lớn, tin người dễ dãi."),
+  q("tot", "Mọi người cùng chung một lòng. Việc chung, việc tập thể, làm ăn chung đều thuận.", "Hợp tác, làm việc nhóm, công khai minh bạch.", "Kéo bè kéo cánh, tư lợi."),
+  q("tot", "Mặt trời trên cao, của cải dồi dào. Thời kỳ thịnh vượng, có nhiều trong tay.", "Mở rộng, chia sẻ, làm việc thiện.", "Khoe khoang, tiêu xài hoang phí."),
+  q("tot", "Núi cao mà nằm dưới đất: hình ảnh của sự khiêm tốn. Người khiêm nhường được giúp, mọi việc êm đẹp.", "Nhún nhường, lắng nghe, chia công cho người khác.", "Phô trương, giành phần hơn."),
+  q("kha", "Sấm ra khỏi mặt đất, muôn vật hứng khởi. Có hứng làm việc, không khí vui; chuẩn bị trước thì thành.", "Lên kế hoạch, tạo không khí vui vẻ.", "Ham vui quên việc, buông thả."),
+  q("kha", "Thuận theo thời thế mà thay đổi: theo đúng người, đúng lúc thì tốt.", "Linh hoạt, nghe người có kinh nghiệm.", "A dua theo cái xấu, hoặc quá cố chấp."),
+  q("trung", "Đồ để lâu sinh sâu mọt: có việc hỏng, nếp cũ cần sửa. Chịu khó sửa thì sẽ tốt lên.", "Sửa sai, chỉnh đốn, giải quyết việc tồn đọng.", "Làm ngơ, để cái hỏng lan rộng."),
+  q("tot", "Việc tốt đang đến gần, thế đang lên. Hãy tận dụng thời thuận.", "Tiến hành ngay, quan tâm người dưới.", "Chủ quan nghĩ sẽ thuận mãi."),
+  q("trung", "Gió thổi khắp mặt đất: lúc để quan sát, xem xét, chưa phải lúc ra tay.", "Tìm hiểu, đánh giá kỹ trước khi quyết.", "Quyết vội khi chưa nắm rõ."),
+  q("trung", "Như có vật cứng trong miệng phải cắn vỡ: có vướng mắc cần xử lý dứt khoát, đúng lẽ phải.", "Giải quyết thẳng vấn đề, theo đúng quy định.", "Né tránh, để dây dưa."),
+  q("kha", "Lửa chiếu dưới núi, cảnh đẹp: hình thức đẹp. Việc nhỏ thì được, việc lớn cần thực chất.", "Chăm chút hình ảnh nhưng giữ thực chất.", "Chỉ lo bề ngoài."),
+  q("xau", "Núi bị bào mòn dần: suy giảm, dễ bị người xấu lấn át. Không nên tiến.", "Giữ gìn cái đang có, ở yên.", "Đầu tư, mở rộng, tin người lạ."),
+  q("kha", "Sấm trong lòng đất, dương khí trở lại: hồi phục sau khó khăn. Bắt đầu lại từ từ.", "Làm lại từ việc nhỏ, quay về nề nếp tốt.", "Nóng vội muốn lấy lại ngay."),
+  q("kha", "Sống thật thà, không mưu mô thì yên ổn; tính toán gian dối sẽ gặp chuyện bất ngờ.", "Làm đúng, thật thà.", "Mưu lợi bất chính, đầu cơ."),
+  q("tot", "Núi chứa cả trời: tích luỹ lớn về sức, tiền, kiến thức. Đủ sức làm việc lớn.", "Đầu tư dài hạn, học thêm, tích luỹ.", "Hưởng thụ sớm."),
+  q("trung", "Hình cái miệng: chuyện ăn uống, nuôi dưỡng, lời nói. Cẩn thận điều mình nói ra và thứ mình nhận vào.", "Giữ lời, sống điều độ, chăm lo người thân.", "Nói nhiều, nhận của người khác."),
+  q("xau", "Cây cột cong vì quá tải: gánh nặng vượt sức. Cần giảm bớt, tìm chỗ dựa.", "Bớt việc, chia sẻ trách nhiệm.", "Ôm thêm việc, liều."),
+  q("xau", "Nước chồng nước, hiểm trở liên tiếp. Giữ lòng thành, bình tĩnh thì vượt qua được.", "Kiên trì, giữ chữ tín, đi từng bước.", "Hoảng loạn, liều mình."),
+  q("kha", "Lửa nối lửa, sáng sủa. Việc rõ ràng; cần nương tựa đúng chỗ, đúng người.", "Minh bạch, dựa vào người có uy tín.", "Nóng nảy, thay đổi thất thường."),
+  q("tot", "Hai bên cảm thông, có duyên với nhau. Rất tốt cho tình cảm, cưới hỏi, các mối quan hệ.", "Chân thành, mở lòng.", "Vụ lợi trong tình cảm."),
+  q("kha", "Sấm và gió luôn đi cùng nhau: bền lâu. Giữ nếp đều đặn thì thành.", "Kiên trì với việc đang làm.", "Đứng núi này trông núi nọ."),
+  q("trung", "Núi dưới trời, người khôn biết lui: lúc này nên lùi một bước để giữ mình.", "Rút lui khéo, tránh xung đột.", "Cố bám, đối đầu."),
+  q("kha", "Sấm vang trên trời, sức mạnh lớn. Có thế mạnh nhưng dễ quá đà.", "Dùng sức đúng chỗ, giữ lẽ phải.", "Cậy mạnh, hấp tấp."),
+  q("tot", "Mặt trời mọc trên mặt đất: tiến lên, thăng tiến, được trọng dụng.", "Thể hiện năng lực, đề xuất, xin thăng tiến.", "Giành công người khác."),
+  q("xau", "Mặt trời lặn xuống đất: cái sáng bị che, gặp người không hiểu mình. Nên kín đáo giữ mình.", "Nhẫn nhịn, giữ kín ý định.", "Phô bày tài năng, phản kháng gay gắt."),
+  q("kha", "Chuyện trong nhà: gia đình hoà thuận, nề nếp thì mọi việc ổn.", "Lo việc nhà, giữ nề nếp.", "Để việc nhà rối ren."),
+  q("trung", "Lửa bốc lên, nước chảy xuống: hai bên trái ý nhau. Việc nhỏ được, việc lớn khó.", "Tìm điểm chung, làm việc nhỏ trước.", "Ép người khác theo mình."),
+  q("xau", "Trước là núi, sau là nước: gặp trở ngại. Nên dừng lại, tìm người giúp, tự xét lại mình.", "Tạm dừng, nhờ người có kinh nghiệm.", "Cố vượt khi chưa đủ sức."),
+  q("kha", "Sấm mưa làm tan khí bế tắc: khó khăn được giải toả dần.", "Giải quyết dứt điểm, bỏ qua lỗi nhỏ.", "Để chậm trễ."),
+  q("trung", "Bớt chỗ này bù chỗ kia: chịu thiệt trước, được lợi sau.", "Cắt chi tiêu thừa, chấp nhận thiệt nhỏ.", "Tham, tiếc của."),
+  q("tot", "Được thêm, có lợi. Thời điểm nên làm việc lớn, giúp người cũng là giúp mình.", "Bắt tay vào làm, giúp đỡ người khác.", "Chần chừ bỏ lỡ."),
+  q("trung", "Nước dâng lên tận trời, phải quyết: dứt khoát loại bỏ cái xấu, nhưng làm công khai, đúng lẽ.", "Quyết đoán, nói rõ ràng.", "Dùng thủ đoạn, nóng giận."),
+  q("trung", "Gió thổi dưới trời: gặp gỡ bất ngờ. Người mới đến có thể không như mình nghĩ.", "Tiếp xúc nhưng giữ khoảng cách.", "Vội tin, vội hứa."),
+  q("kha", "Nước tụ trên đất: nhiều người tụ họp. Hợp với việc tập thể, lễ lạt, họp mặt.", "Tổ chức, họp mặt, gắn kết.", "Lơ là đề phòng khi đông người."),
+  q("tot", "Cây mọc lên từ đất: đi lên từ từ mà chắc chắn.", "Tiến từng bước, gặp người có thẩm quyền.", "Đốt cháy giai đoạn."),
+  q("xau", "Đầm cạn nước: khốn khó, nói không ai nghe. Giữ vững ý chí thì sẽ qua.", "Kiên nhẫn, làm nhiều hơn nói.", "Than vãn, bỏ cuộc."),
+  q("kha", "Cái giếng nuôi cả làng: nguồn lực bền. Lo giữ gìn, khơi thông cái sẵn có.", "Củng cố nền tảng, giúp người.", "Bỏ bê cái cốt lõi."),
+  q("kha", "Lửa trong đầm: thay đổi, đổi mới. Đổi đúng lúc thì được lòng người.", "Cải tiến, thay đổi khi đã chín muồi.", "Đổi vội vàng, nửa vời."),
+  q("tot", "Cái vạc nấu ăn: ổn định, có thành tựu, dựng nên cái mới.", "Xây dựng, trọng dụng người tài.", "Dùng sai người."),
+  q("trung", "Sấm dồn dập: biến động bất ngờ, giật mình. Giữ bình tĩnh thì sau đó lại vui.", "Bình tĩnh, rút kinh nghiệm.", "Hoảng hốt, quyết vội."),
+  q("trung", "Núi chồng lên núi: dừng lại. Biết dừng đúng lúc là khôn.", "Nghỉ ngơi, suy nghĩ thêm.", "Cố tiến."),
+  q("kha", "Cây trên núi lớn dần: tiến chậm mà chắc, đặc biệt tốt cho cưới hỏi.", "Làm đúng trình tự.", "Đốt cháy giai đoạn."),
+  q("xau", "Việc không đúng thứ tự, không đúng vị trí nên dễ hỏng.", "Xem lại thứ tự, vị trí của mình.", "Vội vàng, làm trái lẽ."),
+  q("kha", "Sấm chớp cùng đến: thịnh vượng đỉnh cao, như mặt trời giữa trưa, sau đó sẽ xế.", "Tận dụng thời thịnh, lo trước cho lúc khó.", "Mải hưởng, không lo xa."),
+  q("trung", "Lửa cháy trên núi: hình ảnh người đi đường xa, tạm bợ. Việc nhỏ thì được.", "Khiêm nhường, cẩn thận ở nơi lạ.", "Kiêu ngạo nơi đất khách."),
+  q("kha", "Gió nối gió, len lỏi khắp nơi: mềm mỏng, thuyết phục thì được việc.", "Khéo léo, kiên trì thuyết phục.", "Do dự quá lâu."),
+  q("tot", "Hai đầm nước liền nhau: vui vẻ, nói năng thuận lợi, giao tiếp tốt.", "Đàm phán, gặp gỡ, trò chuyện.", "Nói ngọt mà không thật."),
+  q("trung", "Gió thổi trên mặt nước: tan tác, phân tán. Cần gắn kết lại.", "Đoàn kết, tìm mục tiêu chung.", "Mỗi người một ngả."),
+  q("kha", "Nước trong đầm có bờ giữ: tiết chế, giữ chừng mực.", "Chi tiêu vừa phải, đặt giới hạn.", "Quá khắt khe hoặc buông thả."),
+  q("tot", "Lòng thành thật: được tin cậy, cảm hoá được cả người khó tính.", "Giữ chữ tín, chân thành.", "Giả dối."),
+  q("trung", "Chim bay nên bay thấp: việc nhỏ được, việc lớn chưa nên.", "Làm việc nhỏ, khiêm tốn.", "Tham vọng lớn lúc này."),
+  q("kha", "Nước ở trên lửa, nồi đã chín: việc đã thành. Nhưng xong rồi dễ sinh lơ là.", "Giữ thành quả, kiểm tra lại.", "Chủ quan."),
+  q("trung", "Lửa ở trên nước, chưa chín: sắp thành nhưng chưa thành. Cẩn thận đoạn cuối.", "Kiên trì, làm cẩn thận đến cùng.", "Bỏ dở, mừng sớm.")
+];
+var LOI_KHUYEN = {
+  chung: { tot: "Việc bạn hỏi có triển vọng tốt, có thể tiến hành.", kha: "Việc làm được nhưng cần cố gắng và chuẩn bị kỹ.", trung: "Việc còn trắc trở, kết quả chưa chắc; nên cân nhắc thêm.", xau: "Việc khó thành lúc này; nên hoãn hoặc đổi cách làm." },
+  cau_tai: { tot: "Có lộc, buôn bán thuận, có thể chốt.", kha: "Có lời nhưng phải bỏ công, không nên đầu tư quá tay.", trung: "Tiền vào chậm, lời ít; giữ vốn là chính.", xau: "Dễ hao tài, không nên xuống tiền lúc này." },
+  xuat_hanh: { tot: "Đi thuận lợi, có tin vui.", kha: "Đi được, nên chuẩn bị kỹ.", trung: "Đi có thể trễ, vướng; không gấp thì để lúc khác.", xau: "Không nên đi xa nếu không cần thiết." },
+  cong_viec: { tot: "Việc trôi chảy, giấy tờ nhanh, được ủng hộ.", kha: "Việc tiến triển nhưng phải theo sát.", trung: "Việc chậm, dễ phát sinh; nên hỏi kỹ, chuẩn bị thêm.", xau: "Dễ vướng mắc, nên tạm hoãn, rà soát lại." },
+  tinh_duyen: { tot: "Tình cảm thuận, hai bên dễ hiểu nhau.", kha: "Tình cảm ổn nếu chịu khó vun vén.", trung: "Còn hiểu lầm, cần nói chuyện thẳng thắn.", xau: "Dễ bất hoà; nên nhường nhịn, chưa nên quyết chuyện lớn." },
+  tim_do: { tot: "Dễ tìm lại, tìm quanh những chỗ quen.", kha: "Tìm được nhưng mất công.", trung: "Khó tìm, nên hỏi người xung quanh.", xau: "Khả năng tìm lại thấp." }
+};
+
 // src/divination.ts
 var mod2 = (a, n) => (a % n + n) % n;
 var CHU_DE = {
@@ -4376,37 +4453,49 @@ var LUC_DIEU = [
   {
     name: "Đại An",
     muc: "tot",
-    y: "Yên ổn, vững vàng. Việc tiến triển chậm mà chắc.",
+    y: 'Đại An nghĩa là "rất yên". Mọi việc đang ở thế ổn định, không có biến lớn. Việc tiến chậm mà chắc, hợp với những việc cần bền vững như nhà cửa, gia đình.',
+    nen: "Giữ kế hoạch, làm chắc chắn từng bước.",
+    tranh: "Thay đổi đột ngột, vội vàng.",
     viec: { chung: "Mọi việc bình ổn, cứ làm theo kế hoạch.", cau_tai: "Có lộc nhưng đến từ từ, không nên nóng vội.", xuat_hanh: "Đi lại bình an.", cong_viec: "Ổn định, giữ nhịp hiện tại là được.", tinh_duyen: "Êm ấm, trong nhà yên.", tim_do: "Đồ chưa đi xa, tìm quanh chỗ cũ." }
   },
   {
     name: "Lưu Niên",
     muc: "trung",
-    y: "Chậm trễ, dây dưa. Việc khó dứt điểm ngay.",
+    y: 'Lưu Niên (còn gọi Lưu Liên) nghĩa là "dây dưa". Việc bị kéo dài, người hứa chưa làm, giấy tờ chưa xong. Không hẳn xấu nhưng phải chờ.',
+    nen: "Nhắc lại, theo dõi sát, kiên nhẫn chờ.",
+    tranh: "Thúc ép, nổi nóng.",
     viec: { chung: "Việc kéo dài, nên kiên nhẫn chờ thêm.", cau_tai: "Tiền về chậm, dễ bị treo.", xuat_hanh: "Dễ trễ hẹn, phải chờ đợi.", cong_viec: "Giấy tờ lâu, nên hỏi lại cho rõ.", tinh_duyen: "Còn mập mờ, chưa rõ ràng.", tim_do: "Khó thấy ngay, phải tìm lâu." }
   },
   {
     name: "Tốc Hỷ",
     muc: "tot",
-    y: "Tin vui đến nhanh. Thời cơ đã tới.",
+    y: 'Tốc Hỷ nghĩa là "vui đến nhanh". Thời cơ đã tới, sắp có tin tốt. Việc nên làm ngay, để lâu lại lỡ.',
+    nen: "Hành động sớm, chốt nhanh.",
+    tranh: "Chần chừ, để sang hôm khác.",
     viec: { chung: "Có chuyện vui sắp đến, nên làm ngay.", cau_tai: "Có lợi, nên chốt nhanh.", xuat_hanh: "Đi thuận, có tin tốt.", cong_viec: "Việc trôi chảy, xong sớm.", tinh_duyen: "Có tin vui về tình cảm.", tim_do: "Dễ tìm lại, hỏi người gặp trên đường." }
   },
   {
     name: "Xích Khẩu",
     muc: "xau",
-    y: "Dễ có cãi vã, thị phi, lời qua tiếng lại.",
+    y: 'Xích Khẩu nghĩa là "miệng đỏ", chủ về cãi vã, thị phi, hiểu lầm. Việc dễ sinh chuyện vì lời nói.',
+    nen: "Nói ít, giấy tờ rõ ràng, nhường nhịn.",
+    tranh: "Tranh cãi, ký kết vội.",
     viec: { chung: "Cẩn thận lời ăn tiếng nói, tránh tranh cãi.", cau_tai: "Dễ tranh chấp tiền bạc, giấy tờ phải rõ ràng.", xuat_hanh: "Đi đường cẩn thận, tránh va chạm.", cong_viec: "Đề phòng hiểu lầm, bị nói ra nói vào.", tinh_duyen: "Dễ to tiếng, nên nhường nhịn.", tim_do: "Tìm gấp, để lâu khó thấy." }
   },
   {
     name: "Tiểu Cát",
     muc: "tot",
-    y: "May mắn nhỏ, có người giúp đỡ.",
+    y: 'Tiểu Cát nghĩa là "may mắn nhỏ". Có người tốt giúp đỡ, việc thuận dần, nhất là những việc cần nhờ người khác.',
+    nen: "Nhờ người, kết giao, xin giúp đỡ.",
+    tranh: "Tham làm việc quá lớn.",
     viec: { chung: "Việc thuận, có quý nhân hỗ trợ.", cau_tai: "Có lộc nhỏ, tích dần.", xuat_hanh: "Đi thuận lợi, gặp người tốt.", cong_viec: "Được cấp trên, đồng nghiệp giúp.", tinh_duyen: "Hoà hợp, vui vẻ.", tim_do: "Hỏi người quen sẽ có manh mối." }
   },
   {
     name: "Không Vong",
     muc: "xau",
-    y: "Trống rỗng, việc khó thành, dễ hụt hẫng.",
+    y: 'Không Vong nghĩa là "trống rỗng". Việc dễ hụt, hứa không thành, tìm không thấy. Nên nghỉ ngơi, chuẩn bị thêm.',
+    nen: "Hoãn lại, chuẩn bị thêm, nghỉ ngơi.",
+    tranh: "Bỏ tiền, ký kết, đi xa.",
     viec: { chung: "Chưa nên bắt đầu việc lớn, để lúc khác.", cau_tai: "Khó có lợi, dễ mất tiền oan.", xuat_hanh: "Không nên đi lúc này nếu không gấp.", cong_viec: "Nên hoãn, chuẩn bị thêm.", tinh_duyen: "Lạnh nhạt, hứa hẹn khó thành.", tim_do: "Khó tìm lại được." }
   }
 ];
@@ -4506,16 +4595,17 @@ var QUE_64 = [
 function queOf(lines) {
   const duoi = quaiByLines(lines.slice(0, 3)), tren = quaiByLines(lines.slice(3, 6));
   const so = KW[duoi.so][tren.so];
-  return { so, name: QUE_64[so - 1][0], y: QUE_64[so - 1][1], tren, duoi, lines };
+  const ct = QUE_CHI_TIET[so - 1];
+  return { so, name: QUE_64[so - 1][0], tom: QUE_64[so - 1][1], y: ct.y, muc: ct.muc, nen: ct.nen, tranh: ct.tranh, tren, duoi, lines };
 }
 var SINH = { Mộc: "Hoả", Hoả: "Thổ", Thổ: "Kim", Kim: "Thuỷ", Thuỷ: "Mộc" };
 var KHAC = { Mộc: "Thổ", Thổ: "Thuỷ", Thuỷ: "Hoả", Hoả: "Kim", Kim: "Mộc" };
 var THE_DUNG = {
-  dung_sinh_the: { ten: "Dụng sinh Thể", muc: "tot", y: "Được hỗ trợ từ bên ngoài, việc dễ thành." },
-  ty_hoa: { ten: "Thể Dụng tỷ hoà", muc: "tot", y: "Cân bằng, thuận hoà, việc suôn sẻ." },
-  the_khac_dung: { ten: "Thể khắc Dụng", muc: "kha", y: "Mình làm chủ được tình thế, nhưng phải bỏ công sức." },
-  the_sinh_dung: { ten: "Thể sinh Dụng", muc: "trung", y: "Mình phải bỏ ra nhiều, dễ hao tốn, kết quả không như ý." },
-  dung_khac_the: { ten: "Dụng khắc Thể", muc: "xau", y: "Bị bên ngoài chèn ép, dễ gặp trở ngại." }
+  dung_sinh_the: { ten: "Việc nâng đỡ bạn", muc: "tot", y: "Hoàn cảnh và người xung quanh đang có lợi cho bạn; việc dễ thành mà không tốn nhiều sức." },
+  ty_hoa: { ten: "Bạn và việc hoà hợp", muc: "tot", y: "Hai bên cân bằng, thuận theo nhau, việc suôn sẻ." },
+  the_khac_dung: { ten: "Bạn làm chủ được việc", muc: "kha", y: "Bạn nắm thế chủ động, việc sẽ thành nhưng phải tự bỏ công sức, không tự nhiên mà có." },
+  the_sinh_dung: { ten: "Bạn phải bỏ ra nhiều", muc: "trung", y: 'Việc này "hút" sức, tiền, thời gian của bạn; dễ hao tốn mà kết quả không như mong.' },
+  dung_khac_the: { ten: "Việc gây áp lực cho bạn", muc: "xau", y: "Hoàn cảnh hoặc người khác đang chèn ép; dễ gặp cản trở, thua thiệt." }
 };
 function quanHe(the, dung) {
   if (the === dung)
@@ -4562,14 +4652,14 @@ var CHI_TEN = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"
 var DIEM = { tot: 3, kha: 2, trung: 1, xau: 0 };
 function menhVoiThe(menh, the) {
   if (menh === the)
-    return { ten: `Quẻ Thể cùng hành ${the} với mệnh`, muc: "tot", y: "Quẻ hợp người, thuận cho người hỏi." };
+    return { ten: `Quẻ hợp mệnh: phần quẻ của bạn cùng hành ${the} với mệnh`, muc: "tot", y: "Quẻ đứng về phía người hỏi, thuận cho người này." };
   if (SINH[the] === menh)
-    return { ten: `Quẻ Thể (${the}) sinh mệnh ${menh}`, muc: "tot", y: "Quẻ nâng đỡ người hỏi, có lợi." };
+    return { ten: `Quẻ nâng đỡ mệnh: ${the} sinh ra ${menh}`, muc: "tot", y: "Quẻ hỗ trợ người hỏi, có lợi." };
   if (KHAC[menh] === the)
-    return { ten: `Mệnh ${menh} khắc quẻ Thể (${the})`, muc: "kha", y: "Người hỏi chế ngự được việc, nhưng phải chủ động." };
+    return { ten: `Mệnh mạnh hơn quẻ: ${menh} khắc ${the}`, muc: "kha", y: "Người hỏi đủ sức xoay xở, nhưng phải chủ động." };
   if (SINH[menh] === the)
-    return { ten: `Mệnh ${menh} sinh quẻ Thể (${the})`, muc: "trung", y: "Người hỏi phải bỏ nhiều công sức, dễ hao." };
-  return { ten: `Quẻ Thể (${the}) khắc mệnh ${menh}`, muc: "xau", y: "Quẻ không hợp người hỏi, nên thận trọng." };
+    return { ten: `Mệnh phải nuôi quẻ: ${menh} sinh ra ${the}`, muc: "trung", y: "Người hỏi phải bỏ nhiều công sức, dễ mệt và hao." };
+  return { ten: `Quẻ khắc mệnh: ${the} khắc ${menh}`, muc: "xau", y: "Quẻ không hợp người hỏi, nên thận trọng." };
 }
 function queVoiNguoi(r, nguoi, cach = "ca") {
   const chiNgay = mod2(r.lunar.jd + 1, 12);
@@ -4621,6 +4711,7 @@ export {
   HANH,
   HUONG8,
   HY_THAN,
+  LOI_KHUYEN,
   LTP_Y,
   LUC_DIEU,
   MAU_HANH,
@@ -4630,6 +4721,7 @@ export {
   NGOC_HAP,
   QUAN_HE,
   QUE_64,
+  QUE_CHI_TIET,
   SAO_PHI,
   SAO_PHI_HOA_GIAI,
   SAO_PHI_Y,

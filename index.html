@@ -393,7 +393,17 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 28 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 30 (24/12/2026).
+
+  <details class="credits"><summary>Nguồn và ghi công</summary><ul>
+    <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
+    <li><b>Ngày tốt xấu:</b> quy tắc sao Ngọc Hạp, 28 tú, 12 trực, 12 thần hoàng đạo/hắc đạo theo Ngọc Hạp Thông Thư và lịch cổ truyền, đối chiếu nhiều lịch vạn niên.</li>
+    <li><b>Hướng nhà:</b> Bát Trạch (cung phi, Đông/Tây tứ mệnh) và Huyền Không phi tinh theo các quy tắc truyền thống.</li>
+    <li><b>Gieo quẻ:</b> cách lập quẻ theo Mai Hoa Dịch Số (Thiệu Khang Tiết) và Tiểu Lục Nhâm (quẻ Khổng Minh); tên 64 quẻ theo Kinh Dịch. Lời giải do app tự biên soạn.</li>
+    <li><b>Ngày nghỉ lễ:</b> theo Bộ luật Lao động và thông báo lịch nghỉ của Bộ Nội vụ.</li>
+    <li><b>Phông chữ:</b> Be Vietnam Pro và Noto Serif (Google Fonts, giấy phép SIL Open Font License).</li>
+    <li>Toàn bộ lời giải thích, kết luận, cách hoá giải, biểu tượng và giao diện do app tự biên soạn, không sao chép từ sách hay trang web khác.</li>
+  </ul></details>
 </div></footer>
 
 <script type="module">
@@ -964,26 +974,35 @@ function renderGieoQue() {
   }, 'Với người xem') + '<p class="note">Phần "Với người xem" là cách app ghép thêm tuổi và mệnh vào quẻ; sách gốc chỉ lập quẻ theo thời điểm hỏi.</p>';
   const km = r.khongMinh, LD = P.LUC_DIEU;
   $('gq-km').innerHTML = q.kind === 'mh' ? '' : concl({
-    tone: km.muc, headline: `${km.name}: ${km.y} Với việc "${cd}": ${km.viec[q.viec]}`,
-    tot: km.muc === 'tot' ? [{ text: km.name, why: km.y }] : [],
-    xau: km.muc !== 'tot' ? [{ text: km.name, why: km.y }] : [],
-    nen: [{ text: km.viec[q.viec], why: `Lời giải cho việc "${cd}".` }],
-    khongNen: km.muc === 'xau' ? [{ text: 'Quyết việc lớn ngay lúc này', why: 'Quẻ xấu; có thể gieo lại vào giờ khác hoặc chuẩn bị thêm.' }] : [],
+    tone: km.muc, headline: `Ra cung ${km.name}. ${km.y}`,
+    tot: km.muc === 'tot' ? [{ text: `${km.name} là cung tốt`, why: km.nen }] : [],
+    xau: km.muc !== 'tot' ? [{ text: `${km.name} là cung ${km.muc === 'xau' ? 'xấu' : 'chưa thuận'}`, why: km.y.split('. ').slice(1).join('. ') }] : [],
+    nen: [{ text: km.viec[q.viec], why: `Lời giải cho việc "${cd}".` }, { text: km.nen, why: 'Lời khuyên chung của cung này.' }],
+    khongNen: [{ text: km.tranh, why: km.muc === 'xau' ? 'Nếu việc không gấp, có thể gieo lại vào giờ khác.' : 'Để giữ vận tốt của quẻ.' }],
   }, 'Quẻ Khổng Minh') + `<div class="grid gq3">${[['Tháng ' + L.month, km.steps[0]], ['Ngày ' + L.day, km.steps[1]], ['Giờ ' + P.CHI[r.chiGio], km.steps[2]]].map(([t, i], k) =>
-    `<div class="tile ${MUC_TONE[LD[i].muc]} flat"><span class="tl">${k + 1}. ${esc(t)}</span><span class="tv">${LD[i].name}</span></div>`).join('')}</div>
-    <p class="note">Cách bấm: lấy Đại An làm tháng Giêng đếm tới tháng ${L.month}, từ đó làm mùng 1 đếm tới ngày ${L.day}, từ đó làm giờ Tý đếm tới giờ ${P.CHI[r.chiGio]}.</p>`;
+    `<div class="tile ${LD[i].muc} flat"><span class="tl">${k + 1}. ${esc(t)}</span><span class="tv">${LD[i].name}</span></div>`).join('')}</div>
+    <p class="note">Cách bấm quẻ: 6 cung xếp thành vòng tròn (Đại An, Lưu Niên, Tốc Hỷ, Xích Khẩu, Tiểu Cát, Không Vong). Lấy Đại An làm tháng Giêng đếm tới tháng ${L.month}; từ cung đó làm mùng 1 đếm tới ngày ${L.day}; từ cung đó làm giờ Tý đếm tới giờ ${P.CHI[r.chiGio]}. Cung cuối cùng là kết quả.</p>`;
   const mh = r.maiHoa, td = P.THE_DUNG[mh.quanHe], kc = P.THE_DUNG[mh.ketCuc];
   const tone = td.muc === 'tot' && kc.muc !== 'xau' ? 'tot' : td.muc === 'xau' && kc.muc === 'xau' ? 'xau' : td.muc === 'xau' || kc.muc === 'xau' ? 'trung' : 'kha';
-  const que = (t, x, dong) => `<div class="tile flat gqq"><span class="tl">${t}</span><div class="gqr">${hexHtml(x.lines, dong)}<div><b>${esc(x.name)}</b><span>${esc(x.y)}</span></div></div></div>`;
+  const TV = { tot: 'tốt', kha: 'khá', trung: 'trung bình', xau: 'xấu' };
+  const ben = (x) => `${x.name} (${x.tuong}, hành ${x.hanh})`;
+  const que = (t, x, dong, note) => `<div class="tile flat gqq"><span class="tl">${t}</span><div class="gqr">${hexHtml(x.lines, dong)}<div><b>${esc(x.name)}</b><span>${esc(x.y)}</span></div></div>${note ? `<p class="gqn">${note}</p>` : ''}</div>`;
   $('gq-mh').innerHTML = q.kind === 'km' ? '' : concl({
-    tone, headline: `Quẻ ${mh.chu.name}, động hào ${mh.haoDong}, biến ra ${mh.bien.name}. ${td.ten}: ${td.y}`,
-    tot: [td, kc].filter((x) => x.muc === 'tot' || x.muc === 'kha').map((x) => ({ text: x.ten, why: x.y })),
-    xau: [td, kc].filter((x) => x.muc === 'trung' || x.muc === 'xau').map((x) => ({ text: x.ten, why: x.y })),
-    nen: [{ text: `Thể là quẻ ${mh.the.name} (${mh.the.hanh}), Dụng là quẻ ${mh.dung.name} (${mh.dung.hanh})`, why: 'Thể là mình, Dụng là việc. Quẻ có hào động là Dụng.' },
-      { text: `Kết cục: ${kc.ten}`, why: `Quẻ biến ở vị trí Dụng là ${mh.bienDung.name} (${mh.bienDung.hanh}). ${kc.y}` }],
-    khongNen: [],
-  }, 'Mai Hoa Dịch Số') + `<div class="grid gq2">${que('Quẻ chủ (hiện tại)', mh.chu, mh.haoDong)}${que('Quẻ hỗ (diễn biến)', mh.ho)}${que('Quẻ biến (kết cục)', mh.bien)}</div>
-    <p class="note">Cách lập: năm ${P.CHI[r.chiNam]} (${r.chiNam + 1}) + tháng ${L.month} + ngày ${L.day} = ${mh.tong.s3}, chia 8 ra quẻ trên ${mh.chu.tren.name}; cộng giờ ${P.CHI[r.chiGio]} (${r.chiGio + 1}) = ${mh.tong.s4}, chia 8 ra quẻ dưới ${mh.chu.duoi.name}, chia 6 ra hào động ${mh.haoDong}. Lập quẻ lúc ${when}.</p>`;
+    tone, headline: `Nhìn chung quẻ ${TV[tone]}. Bây giờ: ${mh.chu.tom} Diễn biến: ${mh.ho.tom} Kết cục: ${mh.bien.tom}`,
+    tot: [{ t: 'Lúc này', x: td }, { t: 'Về sau', x: kc }].filter((o) => o.x.muc === 'tot' || o.x.muc === 'kha').map((o) => ({ text: `${o.t}: ${o.x.ten}`, why: o.x.y })),
+    xau: [{ t: 'Lúc này', x: td }, { t: 'Về sau', x: kc }].filter((o) => o.x.muc === 'trung' || o.x.muc === 'xau').map((o) => ({ text: `${o.t}: ${o.x.ten}`, why: o.x.y })),
+    nen: [{ text: P.LOI_KHUYEN[q.viec][tone], why: `Lời khuyên cho việc "${cd}".` }, { text: mh.chu.nen, why: `Theo quẻ ${mh.chu.name}.` }, { text: mh.bien.nen, why: `Để đi tới kết cục tốt (quẻ ${mh.bien.name}).` }],
+    khongNen: [{ text: mh.chu.tranh, why: `Theo quẻ ${mh.chu.name}.` }],
+  }, 'Mai Hoa Dịch Số') + `<div class="grid gq2">
+    ${que('1. Bây giờ (quẻ chủ)', mh.chu, mh.haoDong, `Nửa trên: ${ben(mh.chu.tren)}. Nửa dưới: ${ben(mh.chu.duoi)}. Vạch viền vàng là vạch đổi.`)}
+    ${que('2. Diễn biến (quẻ hỗ)', mh.ho, 0, 'Lấy 4 vạch ở giữa của quẻ chủ ghép lại, cho biết việc sẽ diễn ra thế nào.')}
+    ${que('3. Kết cục (quẻ biến)', mh.bien, 0, `Đổi vạch thứ ${mh.haoDong} (đếm từ dưới lên) của quẻ chủ thì ra quẻ này.`)}</div>
+    <details class="gqx"><summary>Cách đọc quẻ Mai Hoa (bấm để xem)</summary>
+      <p>Mỗi quẻ gồm 6 vạch, chia làm 2 nửa: nửa trên 3 vạch, nửa dưới 3 vạch. Một nửa tượng trưng cho <b>bạn (người hỏi)</b>, nửa kia tượng trưng cho <b>việc bạn hỏi</b>. Nửa nào có vạch đổi thì nửa đó là phía việc.</p>
+      <p>Lần này vạch đổi nằm ở nửa ${mh.haoDong <= 3 ? 'dưới' : 'trên'}, nên <b>phía bạn là ${ben(mh.the)}</b>, <b>phía việc là ${ben(mh.dung)}</b>.</p>
+      <p>So ngũ hành hai phía: việc sinh ra bạn là tốt nhất; cùng hành là hoà; bạn khắc được việc là làm chủ nhưng tốn công; bạn sinh ra việc là hao sức; việc khắc bạn là xấu. Sau đó xem quẻ kết cục: phía việc đổi thành ${ben(mh.bienDung)}, so với bạn thì "${kc.ten.toLowerCase()}".</p>
+    </details>
+    <p class="note">Cách lập: năm ${P.CHI[r.chiNam]} (${r.chiNam + 1}) + tháng ${L.month} + ngày ${L.day} = ${mh.tong.s3}, chia 8 dư ra nửa trên ${mh.chu.tren.name}; cộng giờ ${P.CHI[r.chiGio]} (${r.chiGio + 1}) = ${mh.tong.s4}, chia 8 dư ra nửa dưới ${mh.chu.duoi.name}; chia 6 dư ra vạch đổi thứ ${mh.haoDong}. Lập quẻ lúc ${when}.</p>`;
 }
 
 // =================== điều hướng ===================
@@ -1365,6 +1384,8 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 .qform .go button[type=submit],#f-nha .degrow button{background:linear-gradient(180deg,#2f9a6e,#1d7656 60%,#16634a);box-shadow:0 8px 16px -10px #0e4a35,inset 0 1px 0 rgba(255,255,255,.4);border:0}
 .idh .ava{background:linear-gradient(180deg,#e0574a,#c0392b 60%,#9e2c21);box-shadow:0 8px 14px -8px #7a2018,inset 0 1px 0 rgba(255,255,255,.4)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:active{transform:none}}
+/* ===== Ghi công ===== */
+.credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */
 .gqt{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.gqt summary{cursor:pointer;font-weight:600;font-size:14px}.gqtw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 #gq-ng .concl{margin-top:0}
@@ -1373,6 +1394,7 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 .gqq{background:#22324f!important;min-height:0}.gqr{display:flex;gap:12px;align-items:center}.gqr b{display:block;font-size:17px;margin-bottom:3px}.gqr span{font-size:13px;opacity:.9;line-height:1.4}
 .hex{display:flex;flex-direction:column;gap:4px;flex:none;width:44px}.hex i{display:block;height:6px;border-radius:3px;background:#E4EDF7}.hex i.a{background:linear-gradient(90deg,#E4EDF7 0 42%,transparent 42% 58%,#E4EDF7 58%)}.hex i.d{box-shadow:0 0 0 2px #F2C14E}
 #gq-mh .concl,#gq-km .concl{margin-top:16px}
+.gqn{font-size:12.5px;opacity:.85;margin:8px 0 0;line-height:1.45}.gqx{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card,#fff)}.gqx summary{cursor:pointer;font-weight:600}.gqx p{font-size:14px;line-height:1.6;margin:8px 0}
 /* ===== Cân đối trên điện thoại ===== */
 @media(max-width:600px){
   .hero .info>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
