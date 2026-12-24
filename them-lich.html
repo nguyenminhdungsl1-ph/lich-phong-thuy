@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử thêm vào Lịch iPhone</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;background:#eef1f6;color:#1f2633;line-height:1.5}
+  header{background:#1c2940;color:#fff;padding:16px 18px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:4px 0 0;font-size:14px;opacity:.85}
+  main{padding:14px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .card{background:#fff;border:1px solid #dde2ea;border-radius:14px;padding:12px 14px}
+  .card h2{margin:0 0 6px;font-size:16px}
+  .ev{background:#e6eef8;border-radius:10px;padding:8px 10px;font-size:14px}
+  .ev b{display:block}
+  button{display:block;width:100%;min-height:50px;margin-top:8px;border:0;border-radius:12px;background:#1d7656;color:#fff;font-size:16px;font-weight:700;text-align:left;padding:10px 14px}
+  button small{display:block;font-weight:400;font-size:13px;opacity:.9}
+  button.b2{background:#1F5FA8}button.b3{background:#6a4278}button.b4{background:#a8741a}button.b5{background:#3c4658}
+  .st{margin:6px 0 0;font-size:13px;color:#5d6675;min-height:1.2em}
+  ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+  .env{font-size:13px;color:#5d6675}
+</style>
+</head>
+<body>
+<header>
+  <h1>Thử thêm vào Lịch iPhone</h1>
+  <p>Trang thử riêng của Lịch phong thuỷ. Không lưu, không gửi dữ liệu đi đâu.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Cách thử</h2>
+    <ol>
+      <li>Mở trang này bằng <b>Safari</b> trên iPhone.</li>
+      <li>Bấm lần lượt từng nút A, B, C, D bên dưới.</li>
+      <li>Nút nào hiện màn hình sự kiện có chữ <b>"Thêm"</b> hoặc <b>"Thêm tất cả"</b> (Add / Add All) thì ghi lại.</li>
+      <li>Nếu bị kẹt ở màn hình khác, bấm nút quay lại góc trên trái hoặc vuốt sang phải để về trang này.</li>
+    </ol>
+    <p class="env" id="env"></p>
+  </div>
+
+  <div class="card">
+    <h2>Sự kiện mẫu</h2>
+    <div class="ev"><b>Thử Lịch phong thuỷ</b><span id="evtime"></span><br>Nhắc trước 1 giờ. Ghi chú: ngày tốt, giờ Tỵ.</div>
+  </div>
+
+  <div class="card">
+    <h2>Các cách thử</h2>
+    <button data-m="blob">A. Mở thẳng<small>Trang tự tạo sự kiện rồi mở luôn</small></button>
+    <button class="b2" data-m="data">B. Mở dạng liên kết<small>Gói sự kiện vào một đường dẫn rồi mở</small></button>
+    <button class="b3" data-m="dl">C. Tải file lịch<small>Tải file .ics như tải tài liệu</small></button>
+    <button class="b4" data-m="share">D. Chia sẻ file<small>Mở bảng Chia sẻ của iPhone với file lịch</small></button>
+    <p class="st" id="st"></p>
+  </div>
+
+  <div class="card">
+    <h2>Thử thêm: lịch giỗ theo âm lịch</h2>
+    <p style="margin:0;font-size:14px">3 sự kiện "Giỗ ông nội" ngày 16/11 âm lịch của 3 năm tới (app tự đổi sang ngày dương). Dùng cách A.</p>
+    <button class="b5" data-m="multi">E. Thêm 3 ngày giỗ<small>Kiểm tra nút "Thêm tất cả"</small></button>
+  </div>
+</main>
+<script>
+  const pad = (n) => String(n).padStart(2, '0');
+  const utc = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+  const ymd = (y, m, d) => `${y}${pad(m)}${pad(d)}`;
+  const esc = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  // Ngày mai, 9:00 giờ Việt Nam (UTC+7) = 02:00 UTC
+  const now = new Date();
+  const vn = new Date(now.getTime() + 7 * 3600e3);
+  const start = new Date(Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate() + 1, 2, 0));
+  const end = new Date(start.getTime() + 3600e3);
+  document.getElementById('evtime').textContent = `Ngày ${pad(start.getUTCDate())}/${pad(start.getUTCMonth() + 1)}/${start.getUTCFullYear()}, 9:00–10:00`;
+  document.getElementById('env').textContent = `Đang mở trong: ${navigator.standalone ? 'app trên màn hình chính' : /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent) ? 'trình duyệt khác (không phải Safari)' : 'Safari / trình duyệt'}.`;
+
+  function vevent({ uid, title, desc, s, e, allDay, alarm }) {
+    const L = ['BEGIN:VEVENT', `UID:${uid}@lich-phong-thuy`, `DTSTAMP:${utc(new Date())}`];
+    if (allDay) L.push(`DTSTART;VALUE=DATE:${s}`, `DTEND;VALUE=DATE:${e}`);
+    else L.push(`DTSTART:${utc(s)}`, `DTEND:${utc(e)}`);
+    L.push(`SUMMARY:${esc(title)}`);
+    if (desc) L.push(`DESCRIPTION:${esc(desc)}`);
+    if (alarm) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, `TRIGGER:${alarm}`, 'END:VALARM');
+    L.push('END:VEVENT');
+    return L;
+  }
+  const cal = (events) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lich phong thuy//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', ...events.flat(), 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  const one = () => cal([vevent({ uid: 'thu-' + Date.now(), title: 'Thử Lịch phong thuỷ', desc: 'Ngày tốt, giờ Tỵ. Tạo từ trang thử của app.', s: start, e: end, alarm: '-PT1H' })]);
+  // Giỗ 16/11 âm lịch: ngày dương tính sẵn theo âm lịch Việt Nam (2026: 24/12; 2027: 13/12; 2028: 31/12)
+  const GIO = [[2026, 12, 24], [2027, 12, 13], [2028, 12, 31]];
+  const multi = () => cal(GIO.map(([y, m, d], i) => {
+    const n = new Date(Date.UTC(y, m - 1, d + 1));
+    return vevent({ uid: `gio-${i}-${Date.now()}`, title: 'Giỗ ông nội (16/11 âm lịch)', desc: 'Lịch giỗ tạo từ trang thử của Lịch phong thuỷ.', s: ymd(y, m, d), e: ymd(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()), allDay: true, alarm: '-P1D' });
+  }));
+
+  const st = document.getElementById('st');
+  const say = (t) => { st.textContent = t; };
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('button[data-m]'); if (!b) return;
+    const m = b.dataset.m;
+    try {
+      if (m === 'blob' || m === 'multi') {
+        const url = URL.createObjectURL(new Blob([m === 'multi' ? multi() : one()], { type: 'text/calendar;charset=utf-8' }));
+        say(`Đã bấm ${m === 'multi' ? 'E' : 'A'}. Nếu không thấy gì sau 2 giây là cách này không chạy.`);
+        location.href = url;
+      } else if (m === 'data') {
+        say('Đã bấm B. Nếu không thấy gì sau 2 giây là cách này không chạy.');
+        location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(one());
+      } else if (m === 'dl') {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([one()], { type: 'text/calendar;charset=utf-8' }));
+        a.download = 'thu-lich-phong-thuy.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        say('Đã bấm C. iPhone có thể hỏi "Tải về?"; nếu tải được, mở file trong mục Tải về.');
+      } else if (m === 'share') {
+        const f = new File([one()], 'thu-lich-phong-thuy.ics', { type: 'text/calendar' });
+        if (!navigator.canShare || !navigator.canShare({ files: [f] })) { say('D: máy này không chia sẻ file được.'); return; }
+        await navigator.share({ files: [f], title: 'Thử Lịch phong thuỷ' });
+        say('D: đã mở bảng Chia sẻ. Xem trong đó có mục "Lịch" không.');
+      }
+    } catch (e) { say(`Lỗi: ${e.message || e}`); }
+  });
+</script>
+</body>
+</html>
