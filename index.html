@@ -231,10 +231,11 @@ details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-hei
     <div class="go"><button type="submit" id="d-go">Xem lịch</button></div>
   </form>
   <div id="day-res" hidden>
-    <div class="hero">
-      <div class="sheet"><div class="top" id="sm"></div><div class="sd" id="sd"></div><div class="wd" id="lsub"></div>
+    <div class="dstrip" id="d-strip"></div>
+    <div class="hero dhero">
+      <div class="sheet" hidden><div class="top" id="sm"></div><div class="sd" id="sd"></div><div class="wd" id="lsub"></div>
         <div class="lsheet"><div class="k">Âm lịch</div><b id="ld"></b><div id="lday"></div><div id="lm"></div><div id="ly"></div></div></div>
-      <div class="info dcard" id="day-card"><div class="dch" id="day-ch">Với tuổi</div><div class="dcb">
+      <div class="info dcard" id="day-card" hidden><div class="dch" id="day-ch">Với tuổi</div><div class="dcb">
         <div class="dcs"><span id="hd" class="seal"></span><span class="dcn">Thần trực: <b id="hdn"></b></span></div>
         <div class="facts" id="facts"></div></div>
       </div>
@@ -392,7 +393,7 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 37 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 38 (24/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
@@ -647,12 +648,13 @@ function actHint(iso, act) {
   }
   return tip;
 }
-function renderNotes(iso, L) {
+const lunarWd = (iso) => P.getDayInfo(...(() => { const d = parse(iso); return [d.day, d.month, d.year]; })()).weekday;
+function renderNotes(iso, L, mini = '') {
   const box = $('ov-notes'), ed = S.ui.nedit;
   if (ed && ed.date === iso && box.querySelector('#nf')) return; // đang nhập: giữ nguyên ô
   if (ed && ed.date !== iso) S.ui.nedit = null;
   const list = notesOn(iso, L);
-  box.innerHTML = `<div class="nbh"><h4>Lịch hẹn, ghi chú · ${fmtDate(iso).slice(0, 5)} <span class="note">(âm ${L.day}/${L.month})</span></h4><button type="button" class="nadd" data-nadd="1">+ Thêm</button></div>
+  box.innerHTML = `<div class="nbh"><h4>${WD[lunarWd(iso)]} ${fmtDate(iso).slice(0, 5)} <span class="note">· âm ${L.day}/${L.month}</span></h4><button type="button" class="nadd" data-nadd="1">+ Thêm</button></div>${mini}
     ${list.length ? list.map((n) => `<button type="button" class="nit" data-nedit="${esc(n.id)}"><span class="nt">${n.time || 'Cả ngày'}</span><span class="nb2"><b></b><small>${[n.repeat && n.repeat !== 'none' ? REP[n.repeat] + (n.repeat === 'nam_am' ? ` ${n.ld}/${n.lm}` : '') : '', n.alarm ? ALM[n.alarm] : '', n.text ? esc(n.text) : ''].filter(Boolean).join(' · ')}</small></span></button>`).join('') : '<p class="note" style="margin:4px 0 0">Chưa có lịch nào trong ngày này.</p>'}
     ${S.notes.length ? '<button type="button" class="linkb nall" data-nall="1">Đưa tất cả lịch sắp tới sang Lịch iPhone</button>' : ''}`;
   list.forEach((n, i) => { box.querySelectorAll('.nit b')[i].textContent = n.title; });
@@ -692,7 +694,8 @@ function renderOverview() {
   const nghi = P.ngayNghi(d.day, d.month, d.year);
   $('ov-card').style.setProperty('--dc', TONEC[c.tone]);
   $('ov-facts').innerHTML = verdictHtml(c.tone, `Ngày ${TONE[c.tone].toLowerCase()}`, c.general, shortHl(c.headline), `${nghi.length ? `<span class="hol">${esc(nghi.map((x) => x.name + (x.duKien ? ' (dự kiến)' : '')).join(' · '))}</span>` : ''}${iso !== todayStr() ? '<button type="button" class="ghost vbtn" data-ovd="' + todayStr() + '">Về hôm nay</button>' : ''}`);
-  renderNotes(iso, L);
+  { const g = i.gio.filter((x) => x.hoangDao && x.lyThuanPhong[0].tot).map((x) => x.name);
+    renderNotes(iso, L, `<div class="nmini"><span class="np" style="background:${TONEC[c.tone]};color:#fff">Ngày ${TONE[c.tone].toLowerCase()} · ${c.general} điểm</span><span class="np ${i.than12.hoangDao ? 'g' : 'r'}">${i.than12.hoangDao ? 'Hoàng đạo' : 'Hắc đạo'} · ${esc(i.than12.name)}</span>${g.length ? `<span class="np b">Giờ tốt: ${g.join(', ')}</span>` : ''}</div>`); }
   // lịch tháng
   const { y, m } = ym;
   const cells = ovMonth(y, m), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, today = todayStr();
@@ -758,6 +761,13 @@ function renderDay() {
   if (gioMode) $('facts').innerHTML = verdictHtml(hc.conclusion.tone, `Giờ ${hc.gio.name} ${TONE[hc.conclusion.tone].toLowerCase()}`, hc.general, `${hc.gio.range} · ${hc.gio.hoangDao ? 'hoàng đạo' : 'hắc đạo'}. Cả ngày: ${TONE[c.tone].toLowerCase()} (${c.general}).`, `<button type="button" class="ghost vbtn" data-mode="ngay">Xem cả ngày ${esc(fmtDate(q.date).slice(0, 5))}</button>`);
   else $('facts').innerHTML = verdictHtml(c.tone, `Ngày ${TONE[c.tone].toLowerCase()}`, c.general, shortHl(c.headline));
   $('day-ch').textContent = `Với tuổi ${me.tuoi}`;
+  { const tone = gioMode ? hc.conclusion.tone : c.tone, sc = gioMode ? hc.general : c.general;
+    $('d-strip').style.setProperty('--dc', TONEC[tone]);
+    $('d-strip').innerHTML = `<div class="dsh"><b>Với tuổi ${esc(me.tuoi)}</b><span>${i.than12.hoangDao ? 'Hoàng đạo' : 'Hắc đạo'} · ${esc(i.than12.name)}</span></div>
+      <div class="dsb"><div class="dsd${isOff(d.year, d.month, d.day) ? ' we' : ''}"><small>${WD[i.weekday]}</small><b>${d.day}</b><small>Tháng ${d.month}/${d.year}</small></div>
+      <div class="dsl"><small>Âm lịch</small><b>${L.day}/${L.month}${L.leap ? ' nhuận' : ''}</b><small>Ngày ${esc(i.names.day)}</small></div>
+      <div class="dss"><b>${gioMode ? 'Giờ ' + esc(hc.gio.name) + ' ' : 'Ngày '}${TONE[tone].toLowerCase()}</b><span>${sc}/100 điểm</span><span class="vbar"><i style="width:${sc}%;background:${TONEC[tone]}"></i></span></div></div>
+      <p class="dsx">${gioMode ? esc(hc.gio.range + ' · cả ngày ' + TONE[c.tone].toLowerCase() + ' (' + c.general + ' điểm)') : esc(shortHl(c.headline))}</p>${gioMode ? `<div class="dsv"><button type="button" class="ghost" data-mode="ngay">Xem cả ngày ${esc(fmtDate(q.date).slice(0, 5))}</button></div>` : ''}`; }
   $('day-card').style.setProperty('--dc', TONEC[gioMode ? hc.conclusion.tone : c.tone]);
   $('gio-d').innerHTML = `<div class="hd-card"><h4>Chi tiết giờ ${esc(hc.gio.name)}${selHour.h === hChi ? ' (giờ bạn chọn xem)' : ''}</h4><div class="hf">${hf.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>
     <p style="margin:10px 0 0">${esc(hc.ltp.y)}</p>${concl(hc.conclusion, 'Kết luận giờ')}<h4 style="font-size:16px;margin-top:4px">Điểm từng việc trong giờ này</h4>${scoreBars(hc.byActivity)}</div>`;
@@ -1309,7 +1319,7 @@ document.addEventListener('click', (e) => {
   const close = e.target.closest('.tp-x');
   if (close || e.target.id === 'scrim') { closeSheet(); return; }
   const ovd = e.target.closest('[data-ovd]');
-  if (ovd) { S.ui.ov ||= {}; S.ui.ov.date = ovd.dataset.ovd; const pd = parse(ovd.dataset.ovd); S.ui.ov.ym = { y: pd.year, m: pd.month }; run('ov'); if (!ovd.closest('#ov-cal')) $('v-tong-quan').scrollIntoView({ block: 'start', behavior: smooth() }); return; }
+  if (ovd) { const fromList = !!ovd.closest('#ov-month'); S.ui.ov ||= {}; S.ui.ov.date = ovd.dataset.ovd; const pd = parse(ovd.dataset.ovd); S.ui.ov.ym = { y: pd.year, m: pd.month }; const y0 = scrollY; run('ov'); if (fromList) $('ov-cal').scrollIntoView({ block: 'start', behavior: smooth() }); else scrollTo(0, y0); return; }
   const ovc = e.target.closest('[data-ovcal]');
   if (ovc) { S.ui.ov ||= {}; const cur = S.ui.ov.ym || { y: +todayStr().slice(0, 4), m: +todayStr().slice(5, 7) }; let mm = cur.m + +ovc.dataset.ovcal, yy = cur.y; if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; } S.ui.ov.ym = { y: yy, m: mm }; run('ov'); return; }
   if (e.target.closest('[data-nadd]')) { S.ui.nedit = { date: (S.ui.ov && S.ui.ov.date) || todayStr(), id: null }; run('ov'); return; }
@@ -1773,6 +1783,19 @@ input[type=time],input[type=date]{min-height:44px;line-height:1.4}
 .nhint b{display:inline}.nhint{margin:0;background:#f6efdf;border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.5}
 .nbt{display:flex;gap:8px}.nbt button{flex:1;min-height:44px;border-radius:10px;font-weight:700}.nbt button[type=submit]{flex:2;background:#1d7656;color:#fff;border:0}.nbt .ndel{color:#a3221a}
 .mcal .c.ov{position:relative}.mcal .c.ov .ndot{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#1F5FA8;box-shadow:0 0 0 1.5px #fff}
+/* ===== v38: dải ngày Xem ngày đẹp, dòng tóm tắt ngày ở Tổng quan ===== */
+.dstrip{--dc:#1d7656;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;margin:4px 0 12px}
+.dsh{background:var(--dc);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px}.dsh b{font-size:16px}.dsh span{font-size:13px;opacity:.92}
+.dsb{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px 6px}
+.dsd,.dsl{text-align:center;border-radius:12px;padding:6px 10px;line-height:1.15}
+.dsd{background:#1c2940;color:#fff}.dsd b{display:block;font-size:30px}.dsd small{display:block;font-size:11px;color:#fff!important;opacity:.85}.dsd.we b{color:#ff8a7a}
+.dsl{background:var(--goldsoft)}.dsl b{display:block;font-size:22px;color:#1F5FA8}.dsl small{display:block;font-size:11px;color:var(--mute)}
+.dss b{display:block;font-size:19px;color:var(--dc)}.dss span{font-size:14px;font-weight:700}.dss .vbar{display:block;margin-top:5px}
+.dsx{margin:0;padding:2px 14px 12px;font-size:13.5px;line-height:1.45}
+.dsv{padding:0 14px 12px}.dsv button{width:100%}
+@media(max-width:360px){.dsb{gap:8px;padding:10px 10px 6px}.dsd,.dsl{padding:5px 7px}.dsd b{font-size:24px}.dsl b{font-size:18px}.dss b{font-size:16px}}
+.dhero{display:block!important}.dhero>.sheet,.dhero>.dcard{display:none!important}
+.nmini{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}.np{font-size:12.5px;font-weight:700;border-radius:8px;padding:2px 8px}.np.g{background:#e3f1e9;color:#155c43}.np.r{background:#f8e3e0;color:#9a2a1c}.np.b{background:#e6eef8;color:#1F4F86}
 /* ===== Ghi công ===== */
 .credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */
