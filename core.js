@@ -4362,10 +4362,246 @@ function explainCompat(a, b, rel, viewYear) {
   const conclusion = { ...c, tone: score >= 75 ? "tot" : score >= 60 ? "kha" : score >= 45 ? "trung" : "xau", headline: `${A} và ${B}: ${lv} (${score}/100 điểm) cho quan hệ ${q.ten.toLowerCase()}.`, nen: [...c.nen, ...nen.slice(0, 2).map((x) => ({ text: x.label + ": " + x.value, why: x.body[0] }))].slice(0, 5) };
   return { score, conclusion, sections };
 }
+// src/divination.ts
+var mod2 = (a, n) => (a % n + n) % n;
+var CHU_DE = {
+  chung: "Hỏi chung",
+  cau_tai: "Cầu tài, buôn bán",
+  xuat_hanh: "Đi xa, xuất hành",
+  cong_viec: "Công việc, giấy tờ",
+  tinh_duyen: "Tình cảm, gia đạo",
+  tim_do: "Tìm đồ thất lạc"
+};
+var LUC_DIEU = [
+  {
+    name: "Đại An",
+    muc: "tot",
+    y: "Yên ổn, vững vàng. Việc tiến triển chậm mà chắc.",
+    viec: { chung: "Mọi việc bình ổn, cứ làm theo kế hoạch.", cau_tai: "Có lộc nhưng đến từ từ, không nên nóng vội.", xuat_hanh: "Đi lại bình an.", cong_viec: "Ổn định, giữ nhịp hiện tại là được.", tinh_duyen: "Êm ấm, trong nhà yên.", tim_do: "Đồ chưa đi xa, tìm quanh chỗ cũ." }
+  },
+  {
+    name: "Lưu Niên",
+    muc: "trung",
+    y: "Chậm trễ, dây dưa. Việc khó dứt điểm ngay.",
+    viec: { chung: "Việc kéo dài, nên kiên nhẫn chờ thêm.", cau_tai: "Tiền về chậm, dễ bị treo.", xuat_hanh: "Dễ trễ hẹn, phải chờ đợi.", cong_viec: "Giấy tờ lâu, nên hỏi lại cho rõ.", tinh_duyen: "Còn mập mờ, chưa rõ ràng.", tim_do: "Khó thấy ngay, phải tìm lâu." }
+  },
+  {
+    name: "Tốc Hỷ",
+    muc: "tot",
+    y: "Tin vui đến nhanh. Thời cơ đã tới.",
+    viec: { chung: "Có chuyện vui sắp đến, nên làm ngay.", cau_tai: "Có lợi, nên chốt nhanh.", xuat_hanh: "Đi thuận, có tin tốt.", cong_viec: "Việc trôi chảy, xong sớm.", tinh_duyen: "Có tin vui về tình cảm.", tim_do: "Dễ tìm lại, hỏi người gặp trên đường." }
+  },
+  {
+    name: "Xích Khẩu",
+    muc: "xau",
+    y: "Dễ có cãi vã, thị phi, lời qua tiếng lại.",
+    viec: { chung: "Cẩn thận lời ăn tiếng nói, tránh tranh cãi.", cau_tai: "Dễ tranh chấp tiền bạc, giấy tờ phải rõ ràng.", xuat_hanh: "Đi đường cẩn thận, tránh va chạm.", cong_viec: "Đề phòng hiểu lầm, bị nói ra nói vào.", tinh_duyen: "Dễ to tiếng, nên nhường nhịn.", tim_do: "Tìm gấp, để lâu khó thấy." }
+  },
+  {
+    name: "Tiểu Cát",
+    muc: "tot",
+    y: "May mắn nhỏ, có người giúp đỡ.",
+    viec: { chung: "Việc thuận, có quý nhân hỗ trợ.", cau_tai: "Có lộc nhỏ, tích dần.", xuat_hanh: "Đi thuận lợi, gặp người tốt.", cong_viec: "Được cấp trên, đồng nghiệp giúp.", tinh_duyen: "Hoà hợp, vui vẻ.", tim_do: "Hỏi người quen sẽ có manh mối." }
+  },
+  {
+    name: "Không Vong",
+    muc: "xau",
+    y: "Trống rỗng, việc khó thành, dễ hụt hẫng.",
+    viec: { chung: "Chưa nên bắt đầu việc lớn, để lúc khác.", cau_tai: "Khó có lợi, dễ mất tiền oan.", xuat_hanh: "Không nên đi lúc này nếu không gấp.", cong_viec: "Nên hoãn, chuẩn bị thêm.", tinh_duyen: "Lạnh nhạt, hứa hẹn khó thành.", tim_do: "Khó tìm lại được." }
+  }
+];
+function khongMinh(lunarMonth, lunarDay, hourChi) {
+  const m = mod2(lunarMonth - 1, 6), d = mod2(m + lunarDay - 1, 6), h = mod2(d + hourChi, 6);
+  return { steps: [m, d, h], ...LUC_DIEU[h], index: h };
+}
+var BAT_QUAI = [
+  { so: 1, name: "Càn", tuong: "Thiên", hanh: "Kim", lines: [1, 1, 1] },
+  { so: 2, name: "Đoài", tuong: "Trạch", hanh: "Kim", lines: [1, 1, 0] },
+  { so: 3, name: "Ly", tuong: "Hoả", hanh: "Hoả", lines: [1, 0, 1] },
+  { so: 4, name: "Chấn", tuong: "Lôi", hanh: "Mộc", lines: [1, 0, 0] },
+  { so: 5, name: "Tốn", tuong: "Phong", hanh: "Mộc", lines: [0, 1, 1] },
+  { so: 6, name: "Khảm", tuong: "Thuỷ", hanh: "Thuỷ", lines: [0, 1, 0] },
+  { so: 7, name: "Cấn", tuong: "Sơn", hanh: "Thổ", lines: [0, 0, 1] },
+  { so: 8, name: "Khôn", tuong: "Địa", hanh: "Thổ", lines: [0, 0, 0] }
+];
+var quaiOf = (so) => BAT_QUAI[so - 1];
+var quaiByLines = (l) => BAT_QUAI.find((q) => q.lines.every((x, i) => x === l[i]));
+var KW = [
+  [],
+  [0, 1, 43, 14, 34, 9, 5, 26, 11],
+  [0, 10, 58, 38, 54, 61, 60, 41, 19],
+  [0, 13, 49, 30, 55, 37, 63, 22, 36],
+  [0, 25, 17, 21, 51, 42, 3, 27, 24],
+  [0, 44, 28, 50, 32, 57, 48, 18, 46],
+  [0, 6, 47, 64, 40, 59, 29, 4, 7],
+  [0, 33, 31, 56, 62, 53, 39, 52, 15],
+  [0, 12, 45, 35, 16, 20, 8, 23, 2]
+];
+var QUE_64 = [
+  ["Thuần Càn", "Sức mạnh dồi dào, chủ động tiến lên nhưng tránh kiêu căng."],
+  ["Thuần Khôn", "Nhu thuận, bền bỉ; nên theo người dẫn dắt, không tranh phần trước."],
+  ["Thuỷ Lôi Truân", "Khởi đầu gian nan, cần kiên nhẫn gây dựng và tìm người giúp."],
+  ["Sơn Thuỷ Mông", "Còn mờ mịt, nên học hỏi, hỏi ý người hiểu biết."],
+  ["Thuỷ Thiên Nhu", "Chờ thời cơ, chuẩn bị kỹ, chưa nên vội."],
+  ["Thiên Thuỷ Tụng", "Dễ tranh chấp; nên hoà giải, tránh đối đầu."],
+  ["Địa Thuỷ Sư", "Cần tổ chức, kỷ luật và người dẫn đầu đúng đắn."],
+  ["Thuỷ Địa Tỷ", "Gần gũi, liên kết; hợp tác với người đáng tin."],
+  ["Phong Thiên Tiểu Súc", "Tích luỹ nhỏ, còn bị cản; làm từng bước."],
+  ["Thiên Trạch Lý", "Đi đường khó, giữ lễ độ và cẩn trọng thì qua."],
+  ["Địa Thiên Thái", "Hanh thông, trên dưới hoà hợp, thuận lợi."],
+  ["Thiên Địa Bĩ", "Bế tắc, trên dưới không thông; giữ mình, chờ thời."],
+  ["Thiên Hoả Đồng Nhân", "Đồng lòng với mọi người, làm việc chung tốt."],
+  ["Hoả Thiên Đại Hữu", "Có nhiều, thịnh vượng; giữ khiêm tốn để được lâu."],
+  ["Địa Sơn Khiêm", "Khiêm tốn thì được giúp, mọi việc êm."],
+  ["Lôi Địa Dự", "Vui vẻ, hứng khởi; chuẩn bị trước thì thành."],
+  ["Trạch Lôi Tuỳ", "Thuận theo hoàn cảnh, theo đúng người thì tốt."],
+  ["Sơn Phong Cổ", "Có việc hỏng cần sửa chữa, chỉnh đốn lại."],
+  ["Địa Trạch Lâm", "Việc đang tới gần, thời thuận để tiến."],
+  ["Phong Địa Quan", "Quan sát, xem xét kỹ trước khi làm."],
+  ["Hoả Lôi Phệ Hạp", "Có vướng mắc phải giải quyết dứt khoát, đúng lý."],
+  ["Sơn Hoả Bí", "Đẹp bề ngoài; việc nhỏ được, việc lớn cần thực chất."],
+  ["Sơn Địa Bác", "Suy giảm, bị bào mòn; nên giữ yên, không tiến."],
+  ["Địa Lôi Phục", "Trở lại, hồi phục; bắt đầu lại từ từ."],
+  ["Thiên Lôi Vô Vọng", "Thành thật, không mưu cầu sai trái thì yên."],
+  ["Sơn Thiên Đại Súc", "Tích luỹ lớn, nuôi sức để làm việc lớn."],
+  ["Sơn Lôi Di", "Nuôi dưỡng bản thân, giữ gìn lời ăn tiếng nói."],
+  ["Trạch Phong Đại Quá", "Gánh quá sức; cần bớt việc, tìm chỗ dựa."],
+  ["Thuần Khảm", "Hiểm trở chồng chất; giữ lòng vững, đi từng bước."],
+  ["Thuần Ly", "Sáng rõ; nương tựa đúng chỗ thì tốt."],
+  ["Trạch Sơn Hàm", "Cảm ứng, có duyên gặp gỡ, hợp tình cảm."],
+  ["Lôi Phong Hằng", "Bền lâu; giữ nếp đều đặn thì thành."],
+  ["Thiên Sơn Độn", "Nên lui, tránh né, giữ mình."],
+  ["Lôi Thiên Đại Tráng", "Sức mạnh lớn, nhưng tránh hấp tấp, quá đà."],
+  ["Hoả Địa Tấn", "Tiến lên, thăng tiến, được trọng dụng."],
+  ["Địa Hoả Minh Di", "Cái sáng bị che; nên kín đáo, giữ mình."],
+  ["Phong Hoả Gia Nhân", "Việc nhà, gia đạo; giữ nề nếp trong nhà."],
+  ["Hoả Trạch Khuê", "Bất đồng, ý kiến trái nhau; việc nhỏ còn được."],
+  ["Thuỷ Sơn Kiển", "Gặp khó; nên dừng lại tìm người giúp."],
+  ["Lôi Thuỷ Giải", "Được giải toả, khó khăn tan dần."],
+  ["Sơn Trạch Tổn", "Bớt đi; chịu thiệt trước, được sau."],
+  ["Phong Lôi Ích", "Có lợi, được thêm; nên làm việc lớn."],
+  ["Trạch Thiên Quải", "Quyết đoán, dứt bỏ cái không tốt."],
+  ["Thiên Phong Cấu", "Gặp gỡ bất ngờ; cẩn thận với người mới."],
+  ["Trạch Địa Tuỵ", "Tụ họp, đông người; hợp làm việc chung."],
+  ["Địa Phong Thăng", "Đi lên từ từ, thuận lợi."],
+  ["Trạch Thuỷ Khốn", "Bị bó buộc, thiếu thốn; giữ vững chờ qua."],
+  ["Thuỷ Phong Tỉnh", "Như giếng nước; giữ gìn nguồn lực sẵn có."],
+  ["Trạch Hoả Cách", "Thay đổi, đổi mới đúng lúc thì tốt."],
+  ["Hoả Phong Đỉnh", "Ổn định, gây dựng cái mới có thành quả."],
+  ["Thuần Chấn", "Biến động bất ngờ; bình tĩnh thì qua."],
+  ["Thuần Cấn", "Dừng lại, giữ tĩnh, chưa nên hành động."],
+  ["Phong Sơn Tiệm", "Tiến dần dần, chậm mà chắc."],
+  ["Lôi Trạch Quy Muội", "Việc không đúng trình tự, dễ hỏng; cẩn trọng."],
+  ["Lôi Hoả Phong", "Thịnh vượng đỉnh cao; cần giữ, đề phòng đi xuống."],
+  ["Hoả Sơn Lữ", "Xa nhà, tạm bợ; giữ khiêm nhường."],
+  ["Thuần Tốn", "Mềm mỏng, thuận theo thì được việc."],
+  ["Thuần Đoài", "Vui vẻ, giao tiếp, nói năng thuận lợi."],
+  ["Phong Thuỷ Hoán", "Phân tán; cần gắn kết lại."],
+  ["Thuỷ Trạch Tiết", "Tiết chế, giữ chừng mực."],
+  ["Phong Trạch Trung Phu", "Thành tín từ trong lòng, được tin cậy."],
+  ["Lôi Sơn Tiểu Quá", "Việc nhỏ được, việc lớn chưa nên."],
+  ["Thuỷ Hoả Ký Tế", "Đã xong; giữ gìn kẻo sinh rối."],
+  ["Hoả Thuỷ Vị Tế", "Chưa xong, sắp thành; cẩn thận đoạn cuối."]
+];
+function queOf(lines) {
+  const duoi = quaiByLines(lines.slice(0, 3)), tren = quaiByLines(lines.slice(3, 6));
+  const so = KW[duoi.so][tren.so];
+  return { so, name: QUE_64[so - 1][0], y: QUE_64[so - 1][1], tren, duoi, lines };
+}
+var SINH = { Mộc: "Hoả", Hoả: "Thổ", Thổ: "Kim", Kim: "Thuỷ", Thuỷ: "Mộc" };
+var KHAC = { Mộc: "Thổ", Thổ: "Thuỷ", Thuỷ: "Hoả", Hoả: "Kim", Kim: "Mộc" };
+var THE_DUNG = {
+  dung_sinh_the: { ten: "Dụng sinh Thể", muc: "tot", y: "Được hỗ trợ từ bên ngoài, việc dễ thành." },
+  ty_hoa: { ten: "Thể Dụng tỷ hoà", muc: "tot", y: "Cân bằng, thuận hoà, việc suôn sẻ." },
+  the_khac_dung: { ten: "Thể khắc Dụng", muc: "kha", y: "Mình làm chủ được tình thế, nhưng phải bỏ công sức." },
+  the_sinh_dung: { ten: "Thể sinh Dụng", muc: "trung", y: "Mình phải bỏ ra nhiều, dễ hao tốn, kết quả không như ý." },
+  dung_khac_the: { ten: "Dụng khắc Thể", muc: "xau", y: "Bị bên ngoài chèn ép, dễ gặp trở ngại." }
+};
+function quanHe(the, dung) {
+  if (the === dung)
+    return "ty_hoa";
+  if (SINH[dung] === the)
+    return "dung_sinh_the";
+  if (SINH[the] === dung)
+    return "the_sinh_dung";
+  if (KHAC[the] === dung)
+    return "the_khac_dung";
+  return "dung_khac_the";
+}
+function maiHoa(soNam, thang, ngay, soGio) {
+  const s3 = soNam + thang + ngay, s4 = s3 + soGio;
+  const tren = quaiOf(mod2(s3, 8) || 8), duoi = quaiOf(mod2(s4, 8) || 8), haoDong = mod2(s4, 6) || 6;
+  const lines = [...duoi.lines, ...tren.lines];
+  const chu = queOf(lines);
+  const ho = queOf([...lines.slice(1, 4), ...lines.slice(2, 5)]);
+  const bl = lines.slice();
+  bl[haoDong - 1] = 1 - bl[haoDong - 1];
+  const bien = queOf(bl);
+  const dongODuoi = haoDong <= 3;
+  const the = dongODuoi ? chu.tren : chu.duoi, dung = dongODuoi ? chu.duoi : chu.tren;
+  const bienDung = dongODuoi ? bien.duoi : bien.tren;
+  const qh = quanHe(the.hanh, dung.hanh), qhBien = quanHe(the.hanh, bienDung.hanh);
+  return { tong: { s3, s4 }, haoDong, chu, ho, bien, the, dung, bienDung, quanHe: qh, ketCuc: qhBien };
+}
+function gieoQueTheoGio(day, month, year, hour) {
+  let d = new Date(Date.UTC(year, month - 1, day));
+  if (hour >= 23)
+    d = new Date(d.getTime() + 86400000);
+  const L = solarToLunar(d.getUTCDate(), d.getUTCMonth() + 1, d.getUTCFullYear());
+  const chiGio = Math.floor((hour + 1) % 24 / 2);
+  const chiNam = mod2(L.year + 8, 12);
+  return {
+    lunar: L,
+    chiGio,
+    chiNam,
+    khongMinh: khongMinh(L.month, L.day, chiGio),
+    maiHoa: maiHoa(chiNam + 1, L.month, L.day, chiGio + 1)
+  };
+}
+var CHI_TEN = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+var DIEM = { tot: 3, kha: 2, trung: 1, xau: 0 };
+function menhVoiThe(menh, the) {
+  if (menh === the)
+    return { ten: `Quẻ Thể cùng hành ${the} với mệnh`, muc: "tot", y: "Quẻ hợp người, thuận cho người hỏi." };
+  if (SINH[the] === menh)
+    return { ten: `Quẻ Thể (${the}) sinh mệnh ${menh}`, muc: "tot", y: "Quẻ nâng đỡ người hỏi, có lợi." };
+  if (KHAC[menh] === the)
+    return { ten: `Mệnh ${menh} khắc quẻ Thể (${the})`, muc: "kha", y: "Người hỏi chế ngự được việc, nhưng phải chủ động." };
+  if (SINH[menh] === the)
+    return { ten: `Mệnh ${menh} sinh quẻ Thể (${the})`, muc: "trung", y: "Người hỏi phải bỏ nhiều công sức, dễ hao." };
+  return { ten: `Quẻ Thể (${the}) khắc mệnh ${menh}`, muc: "xau", y: "Quẻ không hợp người hỏi, nên thận trọng." };
+}
+function queVoiNguoi(r, nguoi, cach = "ca") {
+  const chiNgay = mod2(r.lunar.jd + 1, 12);
+  const xungGio = isXung(r.chiGio, nguoi.chi), xungNgay = isXung(chiNgay, nguoi.chi);
+  const menh = cach === "km" ? null : menhVoiThe(nguoi.hanhNapAm, r.maiHoa.the.hanh);
+  const mh = r.maiHoa, td = THE_DUNG[mh.quanHe].muc, kc = THE_DUNG[mh.ketCuc].muc;
+  const goc = [];
+  if (cach !== "mh")
+    goc.push(DIEM[r.khongMinh.muc]);
+  if (cach !== "km")
+    goc.push((DIEM[td] + DIEM[kc]) / 2);
+  let diem = goc.reduce((a, b) => a + b, 0) / goc.length;
+  if (menh)
+    diem += menh.muc === "tot" ? 0.75 : menh.muc === "xau" ? -0.75 : menh.muc === "trung" ? -0.25 : 0;
+  if (xungGio)
+    diem -= 0.75;
+  if (xungNgay)
+    diem -= 0.5;
+  const muc = diem >= 2.5 ? "tot" : diem >= 1.75 ? "kha" : diem >= 1 ? "trung" : "xau";
+  return {
+    muc,
+    diem: Math.round(diem * 100) / 100,
+    menh,
+    xungGio: xungGio ? `Giờ gieo (${CHI_TEN[r.chiGio]}) xung tuổi ${CHI_TEN[nguoi.chi]}` : null,
+    xungNgay: xungNgay ? `Ngày gieo (${CHI_TEN[chiNgay]}) xung tuổi ${CHI_TEN[nguoi.chi]}` : null
+  };
+}
 export {
   ACTIVITIES,
   BANH_TO_CAN,
   BANH_TO_CHI,
+  BAT_QUAI,
   BAT_TRACH,
   CAN,
   CAN_HANH,
@@ -4374,6 +4610,7 @@ export {
   CHI,
   CHI_HANH,
   CHI_Y,
+  CHU_DE,
   CUNG,
   CUNG_HUONG,
   DOI_TUONG,
@@ -4385,12 +4622,14 @@ export {
   HUONG8,
   HY_THAN,
   LTP_Y,
+  LUC_DIEU,
   MAU_HANH,
   NAP_AM,
   NAP_AM_Y,
   NGOAI_LE_NAP_AM,
   NGOC_HAP,
   QUAN_HE,
+  QUE_64,
   SAO_PHI,
   SAO_PHI_HOA_GIAI,
   SAO_PHI_Y,
@@ -4401,6 +4640,7 @@ export {
   THAN12_HOANG_DAO,
   THAN12_Y,
   THAP_THAN_Y,
+  THE_DUNG,
   TIET_KHI,
   TIET_Y,
   TRUC,
@@ -4430,6 +4670,7 @@ export {
   explainProfile,
   fmtCanChi,
   getDayInfo,
+  gieoQueTheoGio,
   hacThan,
   hanNam,
   hoaGiaiDuNien,
@@ -4447,10 +4688,13 @@ export {
   isXung,
   jdFromDate,
   jdToDate,
+  khongMinh,
   loBan,
   lunarMonthCanChi,
   lunarToSolar,
   lyThuanPhong,
+  maiHoa,
+  menhVoiThe,
   mod,
   monthlyFlyingStars,
   napAmHanh,
@@ -4460,6 +4704,7 @@ export {
   ngocHapStars,
   planDays,
   quanHeHanh,
+  queVoiNguoi,
   scoreDay,
   solarMonthChi,
   solarTermOnDay,

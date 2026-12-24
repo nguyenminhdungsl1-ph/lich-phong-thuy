@@ -111,7 +111,7 @@ nav a[aria-current=true]{border-color:var(--jade);color:var(--jade)}
   <a href="#ho-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Xem tuổi</a>
   <a href="#nha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 5.5l2 6.5-2 6.5-2-6.5z" fill="currentColor" fill-opacity=".25"/></svg><span class="nl">Xem hướng</span><span class="ns">Hướng</span></a>
   <a href="#hop-tuoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg><span class="nl">Xem tuổi hợp</span><span class="ns">Tuổi hợp</span></a>
-  <a href="#lo-ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5"/></svg>Lỗ Ban</a>
+  <a href="#gieo-que"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14M5 10h5.5M13.5 10H19M5 14h14M5 18h5.5M13.5 18H19"/></svg><span class="nl">Gieo quẻ</span><span class="ns">Gieo quẻ</span></a>
   <a href="#danh-ba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg>Danh bạ</a>
 </div></nav>
 
@@ -371,21 +371,29 @@ svg text{font-family:inherit}
   <div id="db-list" class="dbl"></div>
 </div></section>
 
-<section class="view band" id="v-lo-ban"><div class="wrap">
-  <h2>Thước Lỗ Ban</h2>
-  <form class="qform" id="f-lb">
-    <div><label for="lb-mm">Kích thước cần xem (mm)</label><input type="number" id="lb-mm" value="810" min="1"></div>
-    <div class="go"><button type="submit">Xem kích thước</button></div>
+<section class="view band" id="v-gieo-que"><div class="wrap">
+  <h2>Gieo quẻ</h2>
+  <p class="note">Chọn cách gieo, việc muốn hỏi và người cần xem rồi bấm Gieo quẻ. Quẻ lập theo đúng lúc bấm (giờ âm lịch), giống cách các cụ "bấm độn"; tuổi và mệnh của người xem dùng để giải quẻ cho hợp người đó. Kết quả mang tính tham khảo văn hoá.</p>
+  <form class="qform" id="f-gq">
+    <div class="pp" id="gq"></div>
+    <div><label for="gq-k">Cách gieo</label><select id="gq-k"><option value="ca">Cả hai cách</option><option value="km">Quẻ Khổng Minh (Tiểu Lục Nhâm)</option><option value="mh">Mai Hoa Dịch Số</option></select></div>
+    <div><label for="gq-v">Việc muốn hỏi</label><select id="gq-v"></select></div>
+    <details class="full gqt" id="gq-when"><summary>Đổi thời điểm gieo (mặc định: lúc bấm nút)</summary>
+      <div class="gqtw"><div><label for="gq-wd">Ngày</label><input type="date" id="gq-wd"></div><div><label for="gq-wt">Giờ</label><input type="time" id="gq-wt"></div></div>
+      <p class="note">Dùng khi muốn lập quẻ theo lúc người kia hỏi, ví dụ lúc họ gọi điện. Cùng một việc không nên gieo đi gieo lại trong ngày.</p>
+    </details>
+    <div class="go"><button type="submit">Gieo quẻ</button></div>
   </form>
-  <div id="lb-res" hidden>
-    <div id="lb-c"></div>
-    <div id="lb-out" class="grid"></div>
+  <div id="gq-res" hidden>
+    <div id="gq-ng"></div>
+    <div id="gq-km"></div>
+    <div id="gq-mh"></div>
   </div>
 </div></section>
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 26 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 28 (24/12/2026).
 </div></footer>
 
 <script type="module">
@@ -421,8 +429,8 @@ function toProfile(x) {
 const desc = (x) => `${x.gender === 'nam' ? 'Nam' : 'Nữ'}, ${x.birth ? 'sinh ' + fmtDate(x.birth) + (x.time ? ' lúc ' + x.time : '') : 'năm sinh ' + x.year}`;
 
 // ---- ô chọn người dùng chung: nhập trực tiếp hoặc chọn người đã lưu ----
-const PP_LABEL = { dn: 'Người xem', pr: 'Người cần xem', hn: 'Tính theo tuổi', h1: 'Người thứ nhất', h2: 'Người thứ hai' };
-const PP_KEYS = ['dn', 'pr', 'hn', 'h1', 'h2'];
+const PP_LABEL = { dn: 'Người xem', pr: 'Người cần xem', hn: 'Tính theo tuổi', h1: 'Người thứ nhất', h2: 'Người thứ hai', gq: 'Người cần xem' };
+const PP_KEYS = ['dn', 'pr', 'hn', 'h1', 'h2', 'gq'];
 const DAY_OPTS = '<option value="">—</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
 const MON_OPTS = '<option value="">—</option>' + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Tháng ${i + 1}</option>`).join('');
 /** Ghép năm + ngày + tháng (dương lịch) thành yyyy-mm-dd; '' nếu chưa đủ; lỗi nếu ngày không tồn tại. */
@@ -933,26 +941,53 @@ function renderHop() {
   ]);
 }
 
-// =================== LỖ BAN ===================
-function renderLoBan() {
-  const q = S.ui.q.lb; if (!q) return;
-  const mm = q.mm;
-  $('lb-res').hidden = false;
-  const rs = ['52.2', '42.9', '38.8'].map((t) => ({ t, r: P.loBan(mm, t) }));
-  const tot = rs.filter((x) => x.r.tot), xau = rs.filter((x) => !x.r.tot);
-  $('lb-c').innerHTML = concl({
-    tone: xau.length === 0 ? 'tot' : tot.length >= 2 ? 'kha' : tot.length ? 'trung' : 'xau',
-    headline: `${mm} mm rơi vào cung tốt ở ${tot.length}/3 loại thước. Chỉ cần đạt ở đúng loại thước dùng cho vật đó.`,
-    tot: tot.map((x) => ({ text: `Thước ${x.t} cm: cung ${x.r.cung}`, why: `Dùng cho ${x.r.dung.toLowerCase()}.` })),
-    xau: xau.map((x) => ({ text: `Thước ${x.t} cm: cung ${x.r.cung}`, why: `Dùng cho ${x.r.dung.toLowerCase()}.` })),
-    nen: xau.map((x) => ({ text: `Nếu là ${x.r.dung.split(':')[1]?.trim() || x.r.dung}: chỉnh thành ${x.r.goiYGanNhat} mm`, why: `Số gần nhất rơi vào cung tốt của thước ${x.t} cm.` })),
-    khongNen: [{ text: 'Đo theo kích thước phủ bì cho cửa', why: 'Cửa, cửa sổ đo khoảng thông thuỷ (lọt lòng) bằng thước 52,2 cm.' }],
-  }, 'Kết luận kích thước');
-  $('lb-out').innerHTML = rs.map(({ t, r }) => `<div class="tile ${r.tot ? 'tot' : 'xau'} flat"><span class="tl">Thước ${t} cm · ${esc(r.dung)}</span><span class="tv" style="font-size:26px">${r.cung}</span></div>`).join('');
+// =================== GIEO QUẺ ===================
+const MUC_TONE = { tot: 'tot', kha: 'kha', trung: 'trung', xau: 'xau' };
+const hexHtml = (lines, dong) => `<div class="hex" aria-hidden="true">${lines.map((l, i) => ({ l, i })).reverse().map(({ l, i }) => `<i class="${l ? 'y' : 'a'}${i + 1 === dong ? ' d' : ''}"></i>`).join('')}</div>`;
+function renderGieoQue() {
+  const q = S.ui.q.gq; if (!q || !q.person) return;
+  const [y, m, d] = q.date.split('-').map(Number), hh = +(q.time || '09:00').slice(0, 2);
+  const r = P.gieoQueTheoGio(d, m, y, hh), L = r.lunar, cd = P.CHU_DE[q.viec];
+  const me = toProfile(q.person), v = P.queVoiNguoi(r, me, q.kind), ten = q.person.name || "người xem";
+  const when = `giờ ${P.CHI[r.chiGio]}, ngày ${L.day}/${L.month}${L.leap ? ' nhuận' : ''} âm lịch`;
+  $('gq-res').hidden = false;
+  const VL = { tot: 'Tốt', kha: 'Khá', trung: 'Trung bình', xau: 'Xấu' };
+  const ng = [];
+  if (v.menh) ng.push({ t: v.menh.ten, w: v.menh.y, ok: v.menh.muc === 'tot' || v.menh.muc === 'kha' });
+  if (v.xungGio) ng.push({ t: v.xungGio, w: 'Quẻ dễ lệch với người này; nếu việc không gấp, gieo lại vào giờ khác.', ok: false });
+  if (v.xungNgay) ng.push({ t: v.xungNgay, w: 'Ngày gieo không thuận cho người này, nên thận trọng hơn.', ok: false });
+  if (!v.xungGio && !v.xungNgay) ng.push({ t: `Giờ và ngày gieo không xung tuổi ${me.tuoi}`, w: 'Thời điểm gieo không phạm tuổi người xem.', ok: true });
+  $('gq-ng').innerHTML = concl({
+    tone: v.muc, headline: `Với ${ten} (tuổi ${me.tuoi}, mệnh ${me.napAm}): quẻ ${VL[v.muc].toLowerCase()} cho việc "${cd}". Lập quẻ lúc ${when}.`,
+    tot: ng.filter((x) => x.ok).map((x) => ({ text: x.t, why: x.w })), xau: ng.filter((x) => !x.ok).map((x) => ({ text: x.t, why: x.w })),
+    nen: [], khongNen: [],
+  }, 'Với người xem') + '<p class="note">Phần "Với người xem" là cách app ghép thêm tuổi và mệnh vào quẻ; sách gốc chỉ lập quẻ theo thời điểm hỏi.</p>';
+  const km = r.khongMinh, LD = P.LUC_DIEU;
+  $('gq-km').innerHTML = q.kind === 'mh' ? '' : concl({
+    tone: km.muc, headline: `${km.name}: ${km.y} Với việc "${cd}": ${km.viec[q.viec]}`,
+    tot: km.muc === 'tot' ? [{ text: km.name, why: km.y }] : [],
+    xau: km.muc !== 'tot' ? [{ text: km.name, why: km.y }] : [],
+    nen: [{ text: km.viec[q.viec], why: `Lời giải cho việc "${cd}".` }],
+    khongNen: km.muc === 'xau' ? [{ text: 'Quyết việc lớn ngay lúc này', why: 'Quẻ xấu; có thể gieo lại vào giờ khác hoặc chuẩn bị thêm.' }] : [],
+  }, 'Quẻ Khổng Minh') + `<div class="grid gq3">${[['Tháng ' + L.month, km.steps[0]], ['Ngày ' + L.day, km.steps[1]], ['Giờ ' + P.CHI[r.chiGio], km.steps[2]]].map(([t, i], k) =>
+    `<div class="tile ${MUC_TONE[LD[i].muc]} flat"><span class="tl">${k + 1}. ${esc(t)}</span><span class="tv">${LD[i].name}</span></div>`).join('')}</div>
+    <p class="note">Cách bấm: lấy Đại An làm tháng Giêng đếm tới tháng ${L.month}, từ đó làm mùng 1 đếm tới ngày ${L.day}, từ đó làm giờ Tý đếm tới giờ ${P.CHI[r.chiGio]}.</p>`;
+  const mh = r.maiHoa, td = P.THE_DUNG[mh.quanHe], kc = P.THE_DUNG[mh.ketCuc];
+  const tone = td.muc === 'tot' && kc.muc !== 'xau' ? 'tot' : td.muc === 'xau' && kc.muc === 'xau' ? 'xau' : td.muc === 'xau' || kc.muc === 'xau' ? 'trung' : 'kha';
+  const que = (t, x, dong) => `<div class="tile flat gqq"><span class="tl">${t}</span><div class="gqr">${hexHtml(x.lines, dong)}<div><b>${esc(x.name)}</b><span>${esc(x.y)}</span></div></div></div>`;
+  $('gq-mh').innerHTML = q.kind === 'km' ? '' : concl({
+    tone, headline: `Quẻ ${mh.chu.name}, động hào ${mh.haoDong}, biến ra ${mh.bien.name}. ${td.ten}: ${td.y}`,
+    tot: [td, kc].filter((x) => x.muc === 'tot' || x.muc === 'kha').map((x) => ({ text: x.ten, why: x.y })),
+    xau: [td, kc].filter((x) => x.muc === 'trung' || x.muc === 'xau').map((x) => ({ text: x.ten, why: x.y })),
+    nen: [{ text: `Thể là quẻ ${mh.the.name} (${mh.the.hanh}), Dụng là quẻ ${mh.dung.name} (${mh.dung.hanh})`, why: 'Thể là mình, Dụng là việc. Quẻ có hào động là Dụng.' },
+      { text: `Kết cục: ${kc.ten}`, why: `Quẻ biến ở vị trí Dụng là ${mh.bienDung.name} (${mh.bienDung.hanh}). ${kc.y}` }],
+    khongNen: [],
+  }, 'Mai Hoa Dịch Số') + `<div class="grid gq2">${que('Quẻ chủ (hiện tại)', mh.chu, mh.haoDong)}${que('Quẻ hỗ (diễn biến)', mh.ho)}${que('Quẻ biến (kết cục)', mh.bien)}</div>
+    <p class="note">Cách lập: năm ${P.CHI[r.chiNam]} (${r.chiNam + 1}) + tháng ${L.month} + ngày ${L.day} = ${mh.tong.s3}, chia 8 ra quẻ trên ${mh.chu.tren.name}; cộng giờ ${P.CHI[r.chiGio]} (${r.chiGio + 1}) = ${mh.tong.s4}, chia 8 ra quẻ dưới ${mh.chu.duoi.name}, chia 6 ra hào động ${mh.haoDong}. Lập quẻ lúc ${when}.</p>`;
 }
 
 // =================== điều hướng ===================
-const VIEWS = ['tong-quan', 'hom-nay', 'ho-so', 'nha', 'hop-tuoi', 'lo-ban', 'danh-ba'];
+const VIEWS = ['tong-quan', 'hom-nay', 'ho-so', 'nha', 'hop-tuoi', 'gieo-que', 'danh-ba'];
 function route() {
   if (location.hash === '#chon-ngay') { history.replaceState(null, '', '#hom-nay'); S.ui.tile.day = 'viec'; }
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tong-quan';
@@ -964,8 +999,8 @@ function route() {
   $('bar-t').textContent = document.querySelector(`#tabs a[href="#${v}"] .nl`)?.textContent || document.querySelector(`#tabs a[href="#${v}"]`).textContent.trim();
   scrollTo(0, 0);
 }
-const RENDER = { ov: renderOverview, day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, lb: renderLoBan };
-const FORM = { day: 'f-day', prof: 'f-prof', nha: 'f-nha', hop: 'f-hop', lb: 'f-lb' };
+const RENDER = { ov: renderOverview, day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, gq: renderGieoQue };
+const FORM = { day: 'f-day', prof: 'f-prof', nha: 'f-nha', hop: 'f-hop', gq: 'f-gq' };
 S.ui.edit ||= {};
 const who = (x) => x.name ? x.name : `${x.gender === 'nam' ? 'Nam' : 'Nữ'} ${x.year}`;
 function summary(tab) {
@@ -974,7 +1009,7 @@ function summary(tab) {
   if (tab === 'prof') return `${who(q.person)}${q.person.birth ? ', sinh ' + fmtDate(q.person.birth) : ''} · hạn năm ${q.year}`;
   if (tab === 'nha') return `${P.DOI_TUONG[q.obj].ten} · ${q.three.length >= 2 ? 'trung bình ' + q.three.length + ' lần đo' : q.deg + '°'} · theo tuổi ${who(q.person)}`;
   if (tab === 'hop') return `${P.QUAN_HE[q.rel].ten}: ${who(q.a)} và ${who(q.b)}`;
-  if (tab === 'lb') return `Kích thước ${q.mm} mm`;
+  if (tab === 'gq') return `${who(q.person)} · ${P.CHU_DE[q.viec]} · gieo ${fmtDate(q.date)} lúc ${q.time}`;
 }
 function formState(tab) {
   const f = $(FORM[tab]); let sm = $(FORM[tab] + '-sum');
@@ -1020,7 +1055,13 @@ onSubmit('f-hop', () => {
   S.ui['h-rel'] = $('h-rel').value;
   run('hop'); show('hop-res');
 });
-onSubmit('f-lb', () => { S.ui.q.lb = { mm: +$('lb-mm').value || 0 }; run('lb'); show('lb-res'); });
+onSubmit('f-gq', () => {
+  if (!$('gq-when').open) { $('gq-wd').value = todayStr(); $('gq-wt').value = nowTime(); }
+  S.ui.q.gq = { kind: $('gq-k').value, viec: $('gq-v').value, person: ppRead('gq'), date: $('gq-wd').value || todayStr(), time: $('gq-wt').value || nowTime() };
+  S.ui['gq-k'] = $('gq-k').value; S.ui['gq-v'] = $('gq-v').value;
+  run('gq'); show('gq-res');
+});
+
 
 // ---- khởi tạo ----
 const t0 = parse(todayStr());
@@ -1029,7 +1070,9 @@ $('dt').value = S.ui.q.day?.time || nowTime();
 $('n-date').value = todayStr();
 $('p-y').value = S.ui.q.prof?.year || P.solarToLunar(t0.day, t0.month, t0.year).year;
 $('c-act').innerHTML = Object.entries(P.ACTIVITIES).map(([k, a]) => `<option value="${k}">${esc(a.name)}</option>`).join('');
-for (const id of ['c-act', 'c-n', 'c-time', 'n-degv', 'n-obj', 'h-rel', 'lb-mm']) if (S.ui[id] != null) $(id).value = S.ui[id];
+$('gq-v').innerHTML = Object.entries(P.CHU_DE).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+$('gq-wd').value = todayStr(); $('gq-wt').value = nowTime();
+for (const id of ['c-act', 'c-n', 'c-time', 'n-degv', 'n-obj', 'h-rel', 'gq-k', 'gq-v']) if (S.ui[id] != null) $(id).value = S.ui[id];
 $('n-deg').value = $('n-degv').value;
 $('db-d').innerHTML = DAY_OPTS; $('db-m').innerHTML = MON_OPTS;
 S.ui.ov = {};
@@ -1266,7 +1309,7 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 .ppc button{min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .ppc button[aria-pressed=true]{background:var(--okbg);color:var(--jade);border:2px solid var(--jade);font-weight:800}
 .ppc:empty{display:none}
-#day-res,#prof-res,#nha-res,#hop-res,#lb-res{scroll-margin-top:72px}
+#day-res,#prof-res,#nha-res,#hop-res,#gq-res{scroll-margin-top:72px}
 .idc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:16px;margin:4px 0 14px}
 .idh{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .idh .ava{flex:none;width:56px;height:56px;border-radius:16px;background:var(--cin);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
@@ -1322,6 +1365,14 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 .qform .go button[type=submit],#f-nha .degrow button{background:linear-gradient(180deg,#2f9a6e,#1d7656 60%,#16634a);box-shadow:0 8px 16px -10px #0e4a35,inset 0 1px 0 rgba(255,255,255,.4);border:0}
 .idh .ava{background:linear-gradient(180deg,#e0574a,#c0392b 60%,#9e2c21);box-shadow:0 8px 14px -8px #7a2018,inset 0 1px 0 rgba(255,255,255,.4)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:active{transform:none}}
+/* ===== Gieo quẻ ===== */
+.gqt{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.gqt summary{cursor:pointer;font-weight:600;font-size:14px}.gqtw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#gq-ng .concl{margin-top:0}
+.gq3{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-top:12px}.gq3 .tile{min-height:76px}.gq3 .tv{font-size:18px}
+.gq2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;margin-top:12px}
+.gqq{background:#22324f!important;min-height:0}.gqr{display:flex;gap:12px;align-items:center}.gqr b{display:block;font-size:17px;margin-bottom:3px}.gqr span{font-size:13px;opacity:.9;line-height:1.4}
+.hex{display:flex;flex-direction:column;gap:4px;flex:none;width:44px}.hex i{display:block;height:6px;border-radius:3px;background:#E4EDF7}.hex i.a{background:linear-gradient(90deg,#E4EDF7 0 42%,transparent 42% 58%,#E4EDF7 58%)}.hex i.d{box-shadow:0 0 0 2px #F2C14E}
+#gq-mh .concl,#gq-km .concl{margin-top:16px}
 /* ===== Cân đối trên điện thoại ===== */
 @media(max-width:600px){
   .hero .info>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
