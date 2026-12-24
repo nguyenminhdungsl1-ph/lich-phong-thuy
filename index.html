@@ -339,7 +339,7 @@ svg text{font-family:inherit}
 <section class="view band" id="v-hop-tuoi"><div class="wrap">
   <h2>Xem tuổi hợp</h2>
   <form class="qform" id="f-hop">
-    <div class="full"><label for="h-rel">Mối quan hệ</label><select id="h-rel" class="chipsel"><option value="vo_chong">Vợ chồng, người yêu</option><option value="doi_tac">Đối tác làm ăn</option><option value="cap_tren">Cấp trên – cấp dưới</option><option value="dong_nghiep">Đồng nghiệp, bạn bè</option><option value="gia_dinh">Cha mẹ – con cái</option></select></div>
+    <div class="full"><label for="h-rel">Mối quan hệ</label><select id="h-rel" class="chipsel"><option value="vo_chong">Vợ chồng, người yêu</option><option value="doi_tac">Đối tác làm ăn</option><option value="cap_tren">Cấp trên – cấp dưới</option><option value="dong_nghiep">Đồng nghiệp, bạn bè</option><option value="gia_dinh">Cha mẹ – con cái</option><option value="anh_em">Anh chị – em</option></select></div>
     <div class="pp" id="h1"></div>
     <div class="pp" id="h2"></div>
     <div class="go"><button type="submit">Xem tuổi hợp</button></div>
@@ -391,13 +391,14 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 34 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 35 (24/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
     <li><b>Ngày tốt xấu:</b> quy tắc sao Ngọc Hạp, 28 tú, 12 trực, 12 thần hoàng đạo/hắc đạo theo Ngọc Hạp Thông Thư và lịch cổ truyền, đối chiếu nhiều lịch vạn niên.</li>
     <li><b>Hướng nhà:</b> Bát Trạch (cung phi, Đông/Tây tứ mệnh) và Huyền Không phi tinh theo các quy tắc truyền thống.</li>
     <li><b>Gieo quẻ:</b> cách lập quẻ theo Mai Hoa Dịch Số (Thiệu Khang Tiết) và Tiểu Lục Nhâm (quẻ Khổng Minh); tên 64 quẻ theo Kinh Dịch. Lời giải do app tự biên soạn.</li>
+    <li><b>Sao hạn, bát hạn:</b> bảng Cửu Diệu, Bát hạn theo tuổi mụ, ngày dâng sao và thần Tam Tai theo lịch dân gian Việt Nam, đối chiếu nhiều trang tra cứu sao hạn phổ biến. Lời giải, lời khuyên do app tự viết.</li>
     <li><b>Ngày nghỉ lễ:</b> theo Bộ luật Lao động và thông báo lịch nghỉ của Bộ Nội vụ.</li>
     <li><b>Phông chữ:</b> Be Vietnam Pro và Noto Serif (Google Fonts, giấy phép SIL Open Font License).</li>
     <li>Toàn bộ lời giải thích, kết luận, cách hoá giải, biểu tượng và giao diện do app tự biên soạn, không sao chép từ sách hay trang web khác.</li>
@@ -513,7 +514,13 @@ function ppRead(k) {
   }
   return { name, ...q };
 }
-const ppAll = () => PP_KEYS.forEach(ppRender);
+const ppAll = () => { PP_KEYS.forEach(ppRender); hopLabels(); };
+/** Đổi tên hai ô chọn người ở tab Tuổi hợp theo quan hệ (ví dụ Anh/chị và Em). */
+function hopLabels() {
+  const q = P.QUAN_HE[$('h-rel').value]; if (!q) return;
+  const named = (x) => !/^Người \d$/.test(x);
+  $('h1-l').textContent = named(q.a) ? q.a : PP_LABEL.h1; $('h2-l').textContent = named(q.b) ? q.b : PP_LABEL.h2;
+}
 
 // ---- khung kết luận ----
 function concl(c, title) {
@@ -768,7 +775,8 @@ function idCard(me, q) {
   const han = P.hanNam(me.lunarBirth.year, me.input.gender, q.year);
   const hop = P.CHI.filter((_, c) => c !== me.chi && (P.isTamHop(c, me.chi) || P.isLucHop(c, me.chi)));
   const xung = [P.CHI[(me.chi + 6) % 12], ...P.CHI.filter((_, c) => c !== me.chi && c !== (me.chi + 6) % 12 && c % 3 === me.chi % 3)];
-  const hanList = [han.kimLau, han.hoangOc.xau ? han.hoangOc.name : null, han.tamTai ? 'Tam Tai' : null, ...han.thaiTue].filter(Boolean);
+  const bh = P.batHan(han.tuoiMu, me.input.gender);
+  const hanList = [bh ? 'Hạn ' + bh : null, han.kimLau, han.hoangOc.xau ? han.hoangOc.name : null, han.tamTai ? 'Tam Tai' : null, ...han.thaiTue].filter(Boolean);
   const lb = me.lunarBirth;
   const sao = `${han.saoHan.name} (${han.saoHan.muc === 'tot' ? 'tốt' : han.saoHan.muc === 'xau' ? 'xấu' : 'trung bình'})`;
   const chips = (arr, cls) => arr.map((t) => `<span class="idchip ${cls}">${t}</span>`).join('');
@@ -782,6 +790,20 @@ function idCard(me, q) {
     <div class="ids two"><div><h5>Số may mắn</h5><p><b>${SO5[h]}, ${SO5[hs]}</b></p></div><div><h5>Hạn năm ${q.year}</h5><p><b class="${hanList.length ? 'wn' : ''}">${esc(hanList.length ? hanList.join(', ') : 'Không phạm hạn lớn')}</b></p></div></div>
     ${me.tuTru ? `<div class="ids"><h5>Tứ trụ</h5><p>${esc([me.tuTru.year, me.tuTru.month, me.tuTru.day, me.tuTru.hour].filter(Boolean).join(' · '))} · nhật chủ ${esc(me.tuTru.nhatChu)}</p></div>` : ''}`;
 }
+/** Khung "Hạn năm" chi tiết: tổng kết, từng hạn (ý nghĩa, nên làm, theo dân gian), tháng cần để ý. */
+function hanPanel(me, year) {
+  const r = P.hanChiTiet(me.lunarBirth.year, me.input.gender, year);
+  const ML = { nang: ['Nặng', 'px'], nhe: ['Nhẹ', 'pm'], tot: ['Tốt', 'pt'] };
+  const TH = Object.fromEntries(r.thang.map((x) => [x.m, x]));
+  return `<div class="hanp" style="--dc:${TONEC[r.tone]}"><div class="hph"><small>${esc(me.tuoi)} · ${me.input.gender === 'nam' ? 'nam' : 'nữ'} · tuổi mụ ${r.tuoiMu} · năm ${esc(r.yearName)}</small><b>${esc(r.headline)}</b></div>
+    <div class="hpc"><span class="c1"><b>${r.dem.nang}</b>hạn nặng</span><span class="c2"><b>${r.dem.nhe}</b>hạn nhẹ</span><span class="c3"><b>${r.dem.ok}</b>không phạm / tốt</span></div>
+    ${r.items.map((x) => `<div class="hpr"><div class="hpt"><b>${esc(x.ten)}</b><span class="k">${esc(x.loai)}</span><span class="pill ${ML[x.muc][1]}">${ML[x.muc][0]}</span></div><p>${esc(x.y)}</p>
+      <div class="hpz"><div class="z1"><b>Nên làm</b>${esc(x.nen)}</div><div class="z2"><b>Theo dân gian</b>${esc(x.danGian)}</div></div></div>`).join('')}
+    ${r.khongPham.length ? `<p class="hpk">Không phạm: ${esc(r.khongPham.join(' · '))}</p>` : ''}
+    <div class="hpm"><div class="k">Tháng âm lịch cần để ý (theo sao ${esc(r.sao)})</div><div class="hmg">${Array.from({ length: 12 }, (_, i) => { const t = TH[i + 1]; return `<span class="${t ? t.kind : ''}">${i + 1}</span>`; }).join('')}</div>
+      <div class="hml"><span><i class="xau"></i>Cần cẩn thận</span><span><i class="chuY"></i>Chú ý</span><span><i class="tot"></i>Tháng thuận</span></div></div></div>
+    <p class="note">Bát hạn, ngày dâng sao và thần Tam Tai theo bảng phổ biến trong lịch dân gian; các nguồn có chỗ ghi khác nhau. Phần "Theo dân gian" là tập quán để tham khảo, không bắt buộc; phần "Nên làm" là lời khuyên thực tế.</p>`;
+}
 function renderProfile() {
   const q = S.ui.q.prof; if (!q) return;
   const me = toProfile(q.person);
@@ -793,7 +815,7 @@ function renderProfile() {
   const T = { 'ban-menh': 'Bản mệnh', huong: 'Hướng hợp, kỵ', 'mau-so': 'Màu, số, nghề', 'hop-tuoi': 'Tuổi hợp, kỵ', 'han-nam': `Hạn năm ${q.year}`, 'han-10': 'Hạn 10 năm tới', 'tu-tru': 'Tứ trụ' };
   tiles('prof', [
     { id: 'tong', wide: true, cls: 'k-w', title: `Tổng kết năm ${q.year}`, value: c.headline.split('. ').slice(1).join('. ').replace(/\.$/, '') || TONE[c.tone], tone: c.tone, color: 'gold', html: concl(c, 'Tổng kết') },
-    ...secs.map((x, n) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, cls: x.id === 'han-nam' ? 'k-w' : 'k-g', wide: secs.length % 2 === 1 && n === secs.length - 1, html: exItems(x) })),
+    ...secs.map((x, n) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, cls: x.id === 'han-nam' ? 'k-w' : 'k-g', wide: secs.length % 2 === 1 && n === secs.length - 1, html: exItems(x) })).map((t) => t.id !== 'han-nam' ? t : (() => { const hr = P.hanChiTiet(me.lunarBirth.year, me.input.gender, q.year); return { ...t, full: `Hạn năm ${hr.yearName} chi tiết`, value: [`Sao ${hr.sao}`, hr.batHan ? `hạn ${hr.batHan}` : '', ...hr.items.filter((it) => it.muc === 'nang' && it.key !== 'bathan' && it.key !== 'sao').map((it) => it.ten)].filter(Boolean).join(' · '), html: hanPanel(me, q.year) }; })()),
   ]);
 }
 
@@ -973,7 +995,9 @@ function renderHop() {
   };
   const TN = { 'cac-mat': good > bad ? 'tot' : good < bad ? 'xau' : 'trung', 'nen-lam': 'tot', 'nam-thuan': 'kha', 'hoa-giai': bad ? 'trung' : 'tot' };
   const muc = cap(r.conclusion.headline.match(/: ([^(]+) \(/)?.[1] || TONE[r.conclusion.tone]);
-  const who = (p, x) => `<div class="hp"><div class="ava2 sm" aria-hidden="true">${esc(P.CHI[p.chi])}<small>${esc(CON_GIAP[p.chi])}</small></div><b>${esc(x.name || (x === q.a ? 'Người thứ nhất' : 'Người thứ hai'))}</b><span>${esc(p.tuoi)} · ${esc(p.hanhNapAm)} · ${esc(p.cungPhi)}</span></div>`;
+  const QH = P.QUAN_HE[q.rel];
+  const roleName = (role, name, dflt) => /^Người \d$/.test(role) ? (name || dflt) : name ? `${role} · ${name}` : role;
+  const who = (p, x) => `<div class="hp"><div class="ava2 sm" aria-hidden="true">${esc(P.CHI[p.chi])}<small>${esc(CON_GIAP[p.chi])}</small></div><b>${esc(roleName(x === q.a ? QH.a : QH.b, x.name, x === q.a ? 'Người thứ nhất' : 'Người thứ hai'))}</b><span>${esc(p.tuoi)} · ${esc(p.hanhNapAm)} · ${esc(p.cungPhi)}</span></div>`;
   const AS = [['Mệnh', /^Mệnh/], ['Thiên can', /^Thiên can/], ['Địa chi', /^Địa chi/], ['Cung phi', /^Cung phi/]];
   const mk = (t) => (t === 'tot' || t === 'kha' ? ['✓', 'g'] : t === 'xau' ? ['✗', 'r'] : ['–', 'm']);
   $('hop-card').innerHTML = `<div class="hpp">${who(a, q.a)}<span class="hpx" aria-hidden="true">&amp;</span>${who(b, q.b)}</div>
@@ -1184,7 +1208,7 @@ document.addEventListener('click', (e) => {
   const ovc = e.target.closest('[data-ovcal]');
   if (ovc) { S.ui.ov ||= {}; const cur = S.ui.ov.ym || { y: +todayStr().slice(0, 4), m: +todayStr().slice(5, 7) }; let mm = cur.m + +ovc.dataset.ovcal, yy = cur.y; if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; } S.ui.ov.ym = { y: yy, m: mm }; run('ov'); return; }
   const cs = e.target.closest('[data-cs]');
-  if (cs) { const sel = $(cs.dataset.cs); sel.value = cs.dataset.v; S.ui[sel.id] = sel.value; chipSel(sel); sel.dispatchEvent(new Event('change', { bubbles: true })); save(); return; }
+  if (cs) { const sel = $(cs.dataset.cs); sel.value = cs.dataset.v; S.ui[sel.id] = sel.value; chipSel(sel); if (sel.id === 'h-rel') hopLabels(); sel.dispatchEvent(new Event('change', { bubbles: true })); save(); return; }
   const ppm = e.target.closest('[data-ppm]');
   if (ppm) { const k = ppm.dataset.ppm; if (ppm.dataset.v === 'db' && !S.people.length) { alert('Danh bạ chưa có ai. Nhập Người mới và tích "Lưu vào danh bạ", hoặc thêm ở tab Danh bạ.'); return; } S.ui[k + '-mode'] = ppm.dataset.v; S.ui[k + '-open'] = false; ppSync(k); save(); if (k === 'hn') previewNha(); return; }
   const ppo = e.target.closest('[data-ppo]');
@@ -1585,6 +1609,26 @@ input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;displa
 input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
 input[type=time],input[type=date]{min-height:44px;line-height:1.4}
 @media(max-width:360px){#f-nha .csel button{white-space:normal;line-height:1.2;font-size:12.5px}.ppf b,.idk b{font-size:12px}.tile .tl{white-space:normal;font-size:12.5px;overflow-wrap:anywhere}.tile{padding-left:11px!important;padding-right:11px!important}.pp .seg button{padding:4px 7px;font-size:12px}}
+/* ===== v35: hạn năm chi tiết ===== */
+.hanp{--dc:#a8741a;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.hph{background:var(--dc);color:#fff;padding:10px 12px}.hph small{display:block;font-size:12.5px;color:#fff!important;opacity:.92}.hph b{font-size:17px}
+.hpc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.hpc span{text-align:center;border-radius:9px;padding:5px 2px;font-size:12px;color:var(--mute)}.hpc b{display:block;font-size:18px}
+.hpc .c1{background:#f8e3e0}.hpc .c1 b{color:#9a2a1c}.hpc .c2{background:#f6efdf}.hpc .c2 b{color:#8a5e10}.hpc .c3{background:#e3f1e9}.hpc .c3 b{color:#155c43}
+.hpr{padding:10px 12px;border-bottom:1px dashed var(--line)}
+.hpt{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.hpt b{font-size:15px}.hpt .k{font-size:12px;color:var(--mute)}.hpt .pill{margin-left:auto}
+.pill.px{background:#bf3a2b}.pill.pm{background:#a8741a}.pill.pt{background:#1d7656}
+.hpr>p{margin:5px 0 0;font-size:14px;line-height:1.5}
+.hpz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:7px}
+.hpz div{border-radius:9px;padding:7px 9px;font-size:13px;line-height:1.45}.hpz b{display:block;font-size:12px;margin-bottom:2px}
+.hpz .z1{background:#e3f1e9}.hpz .z1 b{color:#155c43}.hpz .z2{background:#f6efdf}.hpz .z2 b{color:#8a5e10}
+@media(max-width:400px){.hpz{grid-template-columns:minmax(0,1fr)}}
+.hpk{margin:0;padding:8px 12px;font-size:13px;color:var(--mute);border-bottom:1px dashed var(--line)}
+.hpm{padding:9px 12px}.hpm .k{font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.hmg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}.hmg span{text-align:center;font-size:12px;border-radius:5px;padding:5px 0;background:var(--goldsoft);color:var(--mute)}
+.hmg .xau{background:#bf3a2b;color:#fff}.hmg .chuY{background:#a8741a;color:#fff}.hmg .tot{background:#1d7656;color:#fff}
+.hml{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11.5px;color:var(--mute)}.hml i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.hml i.xau{background:#bf3a2b}.hml i.chuY{background:#a8741a}.hml i.tot{background:#1d7656}
 /* ===== Ghi công ===== */
 .credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */

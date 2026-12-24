@@ -3104,14 +3104,15 @@ function concludeHouse(deg, p, date) {
   const headline = `Nhà hướng ${a.huong} ${deg}° (sơn ${a.son}) ${a.theoHuong.tot ? "hợp" : "chưa hợp"} gia chủ cung ${p.cungPhi} theo hướng cửa${a.theoHuong.tot ? "" : ` (${a.theoHuong.duNien}, cần hoá giải)`}; ${a.theoToa.hopMenh === a.theoHuong.tot ? a.theoToa.hopMenh ? "cách xét toạ cũng hợp." : "cách xét toạ cũng không hợp." : a.theoToa.hopMenh ? "nhưng theo cách xét toạ thì hợp." : "nhưng theo cách xét toạ thì không hợp."}`;
   return { analysis: a, ys, ms, yd, conclusion: { tone: t, headline, tot, xau, nen, khongNen } };
 }
-function concludeCompat(a, b) {
+function concludeCompat(a, b, w = { cp: 2, chi: 1, nh: 1, can: 1 }) {
   const cp = hopCungPhi(a.cungPhi, b.cungPhi);
   const chi = isTamHop(a.chi, b.chi) ? ["Tam hợp", 2, "cùng nhóm tam hợp"] : isLucHop(a.chi, b.chi) ? ["Lục hợp", 1.5, "cặp lục hợp"] : isXung(a.chi, b.chi) ? ["Lục xung", -2, "cặp đối xung"] : isHai(a.chi, b.chi) ? ["Lục hại", -1, "cặp lục hại"] : isHinh(a.chi, b.chi) ? ["Tương hình", -1, "thuộc nhóm hình"] : ["Bình thường", 0, "không hợp không xung"];
   const ha = HANH.indexOf(a.hanhNapAm), hb = HANH.indexOf(b.hanhNapAm);
   const rel = quanHeHanh(ha, hb);
   const nh = { dong: ["Đồng hành " + a.hanhNapAm, 0.5], sinh: [`${a.hanhNapAm} sinh ${b.hanhNapAm}`, 1], duoc_sinh: [`${b.hanhNapAm} sinh ${a.hanhNapAm}`, 1], khac: [`${a.hanhNapAm} khắc ${b.hanhNapAm}`, -1], bi_khac: [`${b.hanhNapAm} khắc ${a.hanhNapAm}`, -1] }[rel];
   const can = CAN_HOP[a.can] === b.can ? [`Can ${CAN[a.can]}–${CAN[b.can]} ngũ hợp`, 1] : isCanXung(a.can, b.can) ? [`Can ${CAN[a.can]}–${CAN[b.can]} tương xung`, -1] : ["Can bình thường", 0];
-  const total = (cp.tot ? 2 : -2) + chi[1] + nh[1] + can[1];
+  const total = (cp.tot ? w.cp : -w.cp) + chi[1] * w.chi + nh[1] * w.nh + can[1] * w.can;
+  const min = -w.cp - 2 * w.chi - w.nh - w.can, max = w.cp + 2 * w.chi + w.nh + w.can;
   const tot = [], xau = [], nen = [], khongNen = [];
   (cp.tot ? tot : xau).push({ text: `Cung phi ${a.cungPhi}–${b.cungPhi}: ${cp.duNien}`, why: cp.tot ? "Cùng nhóm Đông/Tây tứ mệnh." : "Khác nhóm Đông/Tây tứ mệnh." });
   if (chi[1] !== 0)
@@ -3133,7 +3134,7 @@ function concludeCompat(a, b) {
   khongNen.push({ text: "Dùng kết quả để đánh giá, tuyển dụng hay loại bỏ ai", why: "Đây là gợi ý văn hoá, không phải nhận xét về con người." });
   const t = total >= 3 ? "tot" : total >= 1 ? "kha" : total >= -1 ? "trung" : "xau";
   const headline = `${a.input.name || "Người 1"} (${a.tuoi}) và ${b.input.name || "Người 2"} (${b.tuoi}): ${{ tot: "rất hợp", kha: "khá hợp", trung: "trung bình", xau: "dễ xung khắc" }[t]} (${total > 0 ? "+" : ""}${total} điểm, thang −7 đến +6,5).`;
-  return { total, conclusion: { tone: t, headline, tot, xau, nen, khongNen } };
+  return { total, min, max, conclusion: { tone: t, headline, tot, xau, nen, khongNen } };
 }
 var LTP_Y = {
   "Đại An": "Yên ổn, mọi việc thuận; cầu tài, xuất hành đều tốt.",
@@ -3205,6 +3206,166 @@ function concludeHour(info, hChi, people = []) {
     conclusion: { tone: t, headline, tot, xau, nen, khongNen }
   };
 }
+// src/hanDetail.ts
+var BH_NAM = {
+  "Huỳnh Tuyền": [18, 27, 36, 45, 54, 63, 72, 81, 89, 90, 98],
+  "Tam Kheo": [11, 19, 20, 28, 37, 46, 55, 64, 73, 82, 91],
+  "Ngũ Mộ": [12, 21, 29, 30, 38, 47, 56, 65, 74, 83, 92],
+  "Thiên Tinh": [13, 22, 31, 39, 40, 48, 57, 66, 75, 84, 93],
+  "Toán Tận": [14, 23, 32, 41, 49, 50, 58, 67, 76, 85, 94],
+  "Thiên La": [15, 24, 33, 42, 51, 59, 60, 68, 77, 86, 95],
+  "Địa Võng": [16, 25, 34, 43, 52, 61, 69, 70, 78, 87, 96],
+  "Diêm Vương": [17, 26, 35, 44, 53, 62, 71, 79, 80, 88, 97]
+};
+var BH_NU = {
+  "Huỳnh Tuyền": BH_NAM["Toán Tận"],
+  "Tam Kheo": BH_NAM["Thiên Tinh"],
+  "Ngũ Mộ": BH_NAM["Ngũ Mộ"],
+  "Thiên Tinh": BH_NAM["Tam Kheo"],
+  "Toán Tận": BH_NAM["Huỳnh Tuyền"],
+  "Thiên La": BH_NAM["Diêm Vương"],
+  "Địa Võng": BH_NAM["Địa Võng"],
+  "Diêm Vương": BH_NAM["Thiên La"]
+};
+function batHan(tuoiMu, gender) {
+  const T = gender === "nam" ? BH_NAM : BH_NU;
+  for (const [k, v] of Object.entries(T))
+    if (v.includes(tuoiMu))
+      return k;
+  return null;
+}
+var BAT_HAN_INFO = {
+  "Huỳnh Tuyền": { muc: "nang", y: "Đại hạn về sức khoẻ: dễ ốm nặng, đau đầu, chóng mặt, kèm hao tài.", nen: "Khám sức khoẻ tổng quát đầu năm; hạn chế đi sông nước, buôn bán liên quan sông nước; không đứng ra bảo lãnh nợ cho người khác.", danGian: "Lễ chùa đầu năm cầu an, làm việc thiện." },
+  "Toán Tận": { muc: "nang", y: "Đại hạn về tiền bạc: dễ mất của bất ngờ, trộm cắp, tai nạn khi đi xa, thua lỗ khi làm ăn chung; nam chịu nặng hơn.", nen: "Không mang nhiều tiền, đồ quý khi đi xa; kiểm tra kỹ trước khi góp vốn, cho vay; mua bảo hiểm tài sản, xe cộ.", danGian: "Lễ chùa đầu năm, phóng sinh, bố thí." },
+  "Diêm Vương": { muc: "nang", y: "Hạn xấu: dễ nhận tin buồn từ xa, cần để ý sức khoẻ người lớn tuổi trong nhà; nặng với phụ nữ mang thai, người đang có bệnh.", nen: "Khám, chữa bệnh đúng phác đồ; hỏi thăm người thân ở xa thường xuyên; phụ nữ mang thai khám thai đều, tránh làm việc nặng.", danGian: "Lễ chùa cầu an cho cả nhà." },
+  "Thiên La": { muc: "nang", y: "Hạn xấu về gia đạo: lo âu, vợ chồng dễ ghen tuông, cãi vã, có khi xa cách.", nen: "Giữ bình tĩnh, nhường nhịn khi bất đồng; dành thời gian cho gia đình; tránh quyết định lớn khi đang căng thẳng.", danGian: "Lễ chùa cầu gia đạo yên ổn." },
+  "Địa Võng": { muc: "nang", y: "Hạn xấu về danh tiếng: dễ bị hiểu lầm, tai tiếng, vướng giấy tờ, kiện tụng.", nen: "Giữ lời nói, giấy tờ rõ ràng; hạn chế đi đêm, không cho người lạ ngủ nhờ; đọc kỹ hợp đồng trước khi ký.", danGian: "Lễ chùa đầu năm, giữ tâm an." },
+  "Thiên Tinh": { muc: "nhe", y: "Hạn nhẹ: dễ ngộ độc thức ăn, thị phi, kiện cáo nhỏ; phụ nữ mang thai dễ té ngã.", nen: "Ăn uống sạch, chín; tránh trèo cao (nhất là phụ nữ mang thai); không tranh cãi nơi đông người.", danGian: "Thành tâm cầu an, chữa bệnh vẫn theo bác sĩ." },
+  "Ngũ Mộ": { muc: "nhe", y: "Tiểu hạn về tiền: hao tài vì mua hàng kém chất lượng, bị lừa, cho người ngủ nhờ rồi mất đồ.", nen: "Mua hàng có nguồn gốc rõ ràng; cẩn thận đầu tư theo lời mời chào; không cho người lạ ngủ nhờ.", danGian: "Làm việc thiện, giữ tiết kiệm." },
+  "Tam Kheo": { muc: "nhe", y: "Tiểu hạn về sức khoẻ: đau nhức tay chân, xương khớp, đau mắt, va chạm nhỏ.", nen: "Tránh nơi ẩm thấp; tập thể dục nhẹ cho xương khớp; tránh xô xát, chỗ đông người hỗn loạn.", danGian: "Lễ chùa cầu an." }
+};
+var SAO_INFO = {
+  "La Hầu": { muc: "xau", y: 'Hung tinh, nam chịu nặng hơn nữ ("nam La Hầu"): khẩu thiệt, thị phi, kiện tụng, bệnh về máu, mắt, tai.', thang: [1, 7], nen: "Giữ lời nói, tránh tranh chấp; kiểm soát chi tiêu, không làm việc trái luật; khám sức khoẻ khi có dấu hiệu bất thường.", ngay: 8, huong: "Bắc", den: 9, baiVi: "đỏ" },
+  "Kế Đô": { muc: "xau", y: 'Hung tinh, nữ chịu nặng hơn nam ("nữ Kế Đô"): buồn phiền, tai tiếng, hao tài, ốm đau.', thang: [3, 9], nen: "Khám sức khoẻ định kỳ; lùi quyết định tài chính lớn; hạn chế tranh cãi trong gia đình.", ngay: 18, huong: "Tây", den: 21, baiVi: "vàng cam" },
+  "Thái Bạch": { muc: "xau", y: "Hung tinh về tiền bạc: hao tài vào việc không đáng, gặp tiểu nhân, kiện tụng, bệnh nội tạng.", thang: [2, 5, 8], nen: "Lập ngân sách, tránh vay mượn, đầu tư mạo hiểm; giữ giấy tờ tài chính rõ ràng.", ngay: 15, huong: "Tây", den: 8, baiVi: "trắng" },
+  "Thổ Tú": { muc: "trung", y: "Sao trung bình: dễ gặp tiểu nhân, thị phi, gia đạo kém yên, đi xa không thuận.", thang: [4, 8], nen: "Giữ hoà khí trong nhà; hạn chế đi xa vào tháng cần để ý; không nghe lời đồn mà quyết vội.", ngay: 19, huong: "Tây", den: 5, baiVi: "vàng" },
+  "Thuỷ Diệu": { muc: "trung", y: "Sao trung bình, có lộc: tài lộc, hỷ sự, nhưng kỵ sông nước; nữ cần giữ lời nói.", thang: [4, 8], nen: "Hạn chế đi sông, biển, bơi lội vào tháng cần để ý; nói năng cẩn trọng.", ngay: 21, huong: "Bắc", den: 7, baiVi: "đen" },
+  "Vân Hán": { muc: "trung", y: "Sao trung bình: nóng nảy, dễ cãi vã, vướng giấy tờ, kiện tụng nhỏ.", thang: [2, 8], nen: "Kiềm chế nóng giận; giấy tờ, hợp đồng đọc kỹ; tránh tranh chấp không cần thiết.", ngay: 29, huong: "Nam", den: 15, baiVi: "đỏ" },
+  "Thái Dương": { muc: "tot", y: "Cát tinh: công danh, tài lộc, được nâng đỡ; nam được lợi nhiều hơn, nữ cần giữ sức khoẻ, tránh nóng trong.", thang: [], thangTot: [6, 10], nen: "Tận dụng để xin việc, thăng tiến, ký kết, mở rộng làm ăn.", ngay: 27, huong: "Đông", den: 12, baiVi: "vàng" },
+  "Thái Âm": { muc: "tot", y: "Cát tinh: danh lợi, hỷ sự, tin vui về tiền bạc; nữ nên giữ sức khoẻ vào tháng 9.", thang: [], thangTot: [9], nen: "Tận dụng để cầu tài, gặp gỡ, ký kết việc nhỏ và vừa.", ngay: 26, huong: "Tây", den: 7, baiVi: "vàng" },
+  "Mộc Đức": { muc: "tot", y: "Cát tinh: hôn nhân, hỷ sự, công việc thuận; nên giữ gìn mắt và máu huyết.", thang: [], thangTot: [10, 12], nen: "Hợp cưới hỏi, khởi sự việc mới, học hành.", ngay: 25, huong: "Đông", den: 20, baiVi: "xanh" }
+};
+var TAM_TAI_THAN = {
+  0: { than: "Địa Vong", ngay: 22, huong: "Bắc" },
+  1: { than: "Địa Hình", ngay: 14, huong: "Đông Bắc" },
+  2: { than: "Thiên Linh", ngay: 15, huong: "Đông Bắc" },
+  3: { than: "Thiên Hình", ngay: 14, huong: "Đông" },
+  4: { than: "Thiên Kiếp", ngay: 13, huong: "Đông Nam" },
+  5: { than: "Hắc Sát", ngay: 11, huong: "Đông Nam" },
+  6: { than: "Âm Mưu", ngay: 20, huong: "Nam" },
+  7: { than: "Bạch Sát", ngay: 8, huong: "Tây Nam" },
+  8: { than: "Nhân Hoàng", ngay: 8, huong: "Tây Nam" },
+  9: { than: "Thiên Hoạ", ngay: 7, huong: "Tây" },
+  10: { than: "Địa Tai", ngay: 6, huong: "Tây Bắc" },
+  11: { than: "Địa Bại", ngay: 21, huong: "Tây Bắc" }
+};
+var TT_NAM = { 0: [2, 3, 4], 1: [11, 0, 1], 2: [8, 9, 10], 3: [5, 6, 7] };
+var KL_Y = {
+  "Kim Lâu Thân": "hại cho chính người đứng tên",
+  "Kim Lâu Thê": "hại cho vợ, chồng",
+  "Kim Lâu Tử": "hại cho con cái",
+  "Kim Lâu Lục Súc": "hại cho vật nuôi, của cải, việc làm ăn"
+};
+var TT_Y = {
+  "Trực Thái Tuế (năm tuổi)": ["nang", "Năm tuổi: hay có thay đổi bất ngờ, áp lực công việc, sức khoẻ."],
+  "Xung Thái Tuế": ["nang", "Năm xung tuổi: nặng nhất trong các loại Thái Tuế, dễ biến động lớn (chuyển việc, chuyển nhà, đi xa, sức khoẻ)."],
+  "Hình Thái Tuế": ["nhe", "Dễ vướng thị phi, giấy tờ, mâu thuẫn người thân."],
+  "Hại Thái Tuế": ["nhe", "Dễ gặp tiểu nhân, hiểu lầm, bị người khác gây khó."],
+  "Phá Thái Tuế": ["nhe", "Kế hoạch dễ đổ vỡ giữa chừng, hao tài."]
+};
+function hanChiTiet(birthLunarYear, gender, year) {
+  const h = hanNam(birthLunarYear, gender, year);
+  const bChi = ((birthLunarYear - 4) % 12 + 12) % 12, yChi = ((year - 4) % 12 + 12) % 12;
+  const items = [], khongPham = [];
+  const si = SAO_INFO[h.saoHan.name];
+  const saoMuc = si.muc === "xau" ? "nang" : si.muc === "trung" ? "nhe" : "tot";
+  const nangGioi = h.saoHan.name === "La Hầu" && gender === "nam" || h.saoHan.name === "Kế Đô" && gender === "nu";
+  items.push({
+    key: "sao",
+    ten: `Sao ${h.saoHan.name}`,
+    loai: "sao chiếu mệnh",
+    muc: saoMuc,
+    y: si.y + (nangGioi ? " Năm nay sao này chiếu đúng giới chịu nặng hơn." : "") + (si.thang.length ? ` Tháng cần để ý: ${si.thang.map((m) => "tháng " + m).join(", ")} âm lịch.` : si.thangTot ? ` Tháng thuận: ${si.thangTot.map((m) => "tháng " + m).join(", ")} âm lịch.` : ""),
+    nen: si.nen,
+    danGian: `Dâng sao ngày ${si.ngay} âm lịch hằng tháng (hoặc tháng Giêng), khoảng 19–23 giờ, quay mặt hướng ${si.huong}, thắp ${si.den} ngọn đèn hoặc nến, bài vị màu ${si.baiVi}.`
+  });
+  const bh = batHan(h.tuoiMu, gender);
+  if (bh) {
+    const b = BAT_HAN_INFO[bh];
+    items.push({ key: "bathan", ten: `Hạn ${bh}`, loai: "bát hạn", muc: b.muc, y: b.y, nen: b.nen, danGian: b.danGian });
+  }
+  if (h.tamTai) {
+    const ys = TT_NAM[bChi % 4], th = ys.indexOf(yChi) + 1, tt = TAM_TAI_THAN[yChi];
+    const nextOk = year + (3 - th) + 1;
+    items.push({
+      key: "tamtai",
+      ten: "Tam Tai",
+      loai: `năm thứ ${th}/3 (${ys.map((c) => CHI[c]).join(" – ")})`,
+      muc: "nang",
+      y: `Ba năm liên tiếp dễ gặp trắc trở; năm ${CHI[yChi]} là năm thứ ${th}.${th === 2 ? " Nhiều nơi coi năm giữa là năm nặng nhất." : th === 3 ? " Năm cuối: tránh kết thúc việc quan trọng đúng năm này." : ""} Dân gian kiêng làm nhà, cưới hỏi, mở công ty.`,
+      nen: `Việc lớn nên hoãn sang năm ${nextOk}; nếu buộc phải làm thì mượn tuổi người khác đứng tên và chọn kỹ ngày giờ. Cẩn thận khi đi đường, đầu tư.`,
+      danGian: `Năm ${CHI[yChi]} thần Tam Tai là ông ${tt.than}: cúng giải ngày ${tt.ngay} âm lịch hằng tháng, lạy về hướng ${tt.huong}.`
+    });
+  } else
+    khongPham.push("Tam Tai");
+  if (h.thaiTue.length) {
+    const nang = h.thaiTue.some((t) => TT_Y[t]?.[0] === "nang");
+    items.push({
+      key: "thaitue",
+      ten: h.thaiTue.map((t) => t.replace(" (năm tuổi)", "")).join(", "),
+      loai: "Thái Tuế",
+      muc: nang ? "nang" : "nhe",
+      y: h.thaiTue.map((t) => TT_Y[t]?.[1] ?? "").join(" "),
+      nen: "Giữ ổn định, tránh thay đổi lớn khi chưa chuẩn bị kỹ; không động thổ, sửa nhà ở phương của năm.",
+      danGian: "Cúng Thái Tuế đầu năm (rằm tháng Giêng hoặc lễ chùa), không ngồi quay lưng về phương năm."
+    });
+  } else
+    khongPham.push("Thái Tuế");
+  if (h.kimLau)
+    items.push({
+      key: "kimlau",
+      ten: h.kimLau,
+      loai: `tuổi mụ ${h.tuoiMu} chia 9 dư ${h.tuoiMu % 9}`,
+      muc: "nhe",
+      y: `Chỉ xét khi làm nhà${gender === "nu" ? " và khi cưới (theo tuổi cô dâu)" : ""}: ${KL_Y[h.kimLau]}.`,
+      nen: `Làm nhà thì mượn tuổi người không phạm đứng tên; sửa chữa nhỏ không ảnh hưởng.${gender === "nu" ? " Cưới hỏi nhiều nơi chọn năm khác hoặc chọn ngày giờ đại lợi cho cô dâu." : ""}`,
+      danGian: "Người được mượn tuổi làm lễ động thổ thay; gia chủ tránh mặt lúc động thổ."
+    });
+  else
+    khongPham.push("Kim Lâu");
+  if (h.hoangOc.xau)
+    items.push({
+      key: "hoangoc",
+      ten: `Hoang Ốc: ${h.hoangOc.name}`,
+      loai: "chỉ xét khi làm nhà",
+      muc: "nhe",
+      y: "Cung Hoang Ốc xấu: làm nhà năm này dễ không yên.",
+      nen: "Dời việc xây sang năm cung tốt, hoặc mượn tuổi người khác đứng tên.",
+      danGian: "Người được mượn tuổi đứng ra làm lễ động thổ, cất nóc."
+    });
+  else
+    khongPham.push(`Hoang Ốc (${h.hoangOc.name}, tốt)`);
+  const dem = { nang: items.filter((x) => x.muc === "nang").length, nhe: items.filter((x) => x.muc === "nhe").length, ok: items.filter((x) => x.muc === "tot").length + khongPham.length };
+  const tone = dem.nang >= 2 ? "xau" : dem.nang === 1 ? "trung" : dem.nhe ? "kha" : "tot";
+  const headline = { xau: "Năm cần cẩn trọng, không nên khởi sự lớn", trung: "Năm có hạn, việc lớn nên chọn kỹ thời điểm", kha: "Năm tương đối thuận, có vài điểm cần để ý", tot: "Năm thuận, không phạm hạn đáng kể" }[tone];
+  const thang = [];
+  for (const m of si.thang)
+    thang.push({ m, kind: si.muc === "xau" ? "xau" : "chuY", why: `Sao ${h.saoHan.name}` });
+  for (const m of si.thangTot ?? [])
+    thang.push({ m, kind: h.saoHan.name === "Thái Âm" && gender === "nu" ? "chuY" : "tot", why: `Sao ${h.saoHan.name}` });
+  return { year, yearName: h.yearName, tuoiMu: h.tuoiMu, tone, headline, dem, items, khongPham, thang, batHan: bh, sao: h.saoHan.name };
+}
+
 // src/explain.ts
 var THAM_KHAO = "Đây là quan niệm dân gian, nên dùng để tham khảo khi cân nhắc, không thay cho lời khuyên chuyên môn.";
 var CAN_Y = [
@@ -3315,12 +3476,12 @@ var THAI_TUE_Y = {
 var SAO_Y = {
   "La Hầu": { y: "Hung tinh, kỵ nam hơn nữ: dễ gặp khẩu thiệt, thị phi, kiện tụng, phiền muộn.", thang: "tháng Giêng và tháng 7 âm lịch", cung: 8 },
   "Kế Đô": { y: "Hung tinh, kỵ nữ hơn nam: dễ buồn phiền, tai tiếng, hao tài, đau ốm.", thang: "tháng 3 và tháng 9 âm lịch", cung: 18 },
-  "Thái Bạch": { y: "Hung tinh về tiền bạc: dễ hao tài, gặp tiểu nhân, kiện tụng.", thang: "tháng 5 âm lịch", cung: 15 },
+  "Thái Bạch": { y: "Hung tinh về tiền bạc: dễ hao tài, gặp tiểu nhân, kiện tụng.", thang: "tháng 2, 5 và 8 âm lịch", cung: 15 },
   "Thổ Tú": { y: "Sao trung bình: dễ gặp tiểu nhân, thị phi, đi xa không thuận, chăn nuôi kém.", thang: "tháng 4 và tháng 8 âm lịch", cung: 19 },
   "Thuỷ Diệu": { y: "Sao trung bình: có lộc nhưng kỵ sông nước, đi xa; nữ cần cẩn trọng lời nói.", thang: "tháng 4 và tháng 8 âm lịch", cung: 21 },
   "Vân Hán": { y: "Sao trung bình: dễ khẩu thiệt, giấy tờ, kiện tụng nhỏ; nam cần cẩn thận hơn.", thang: "tháng 2 và tháng 8 âm lịch", cung: 29 },
   "Thái Dương": { y: "Cát tinh, tốt cho nam: công danh, tài lộc, được nâng đỡ.", thang: "tháng 6 và tháng 10 âm lịch tốt nhất", cung: 27 },
-  "Thái Âm": { y: "Cát tinh, tốt cho nữ: danh lợi, hỷ sự; nữ nên giữ sức khoẻ vào tháng 9.", thang: "tháng 9 âm lịch (với nữ)", cung: 26 },
+  "Thái Âm": { y: "Cát tinh: danh lợi, hỷ sự, tin vui về tiền bạc; nữ nên giữ sức khoẻ vào tháng 9.", thang: "tháng 9 âm lịch", cung: 26 },
   "Mộc Đức": { y: "Cát tinh: hôn nhân, hỷ sự, công việc thuận; nên giữ gìn mắt và máu huyết.", thang: "tháng 10 và tháng 12 âm lịch", cung: 25 }
 };
 var THAP_THAN_Y = {
@@ -3509,6 +3670,13 @@ function explainProfile(p, viewYearLunar, yearsAhead = 10) {
         ...han.thaiTue.length ? han.thaiTue.map((t) => `${t}: ${THAI_TUE_Y[t] ?? ""}`) : ["Năm nay chi năm không xung khắc với tuổi."],
         ...han.thaiTue.length ? ["Hoá giải dân gian: cúng Thái Tuế đầu năm, giữ ổn định, tránh động thổ ở phương Thái Tuế, không ngồi quay lưng về phương năm."] : []
       ] },
+      ...(() => {
+        const bh = batHan(han.tuoiMu, p.input.gender);
+        if (!bh)
+          return [];
+        const b = BAT_HAN_INFO[bh];
+        return [{ label: "Hạn (Bát hạn)", value: bh, tone: b.muc === "nang" ? "xau" : "trung", body: [`Bát hạn gồm 8 hạn đi kèm sao chiếu mệnh, tính theo tuổi mụ và giới tính. Tuổi mụ ${han.tuoiMu} (${p.input.gender === "nam" ? "nam" : "nữ"}) gặp hạn ${bh}.`, b.y, `Nên làm: ${b.nen}`, `Theo dân gian: ${b.danGian}`] }];
+      })(),
       { label: "Sao hạn", value: han.saoHan.name, tone: han.saoHan.muc, body: [
         `Sao Cửu Diệu chiếu mệnh năm nay (tính theo tuổi mụ và giới tính): ${han.saoHan.name}.`,
         sy ? sy.y : "",
@@ -3521,13 +3689,14 @@ function explainProfile(p, viewYearLunar, yearsAhead = 10) {
   for (let y = viewYearLunar;y < viewYearLunar + yearsAhead; y++) {
     const hy = hanNam(p.lunarBirth.year, p.input.gender, y);
     const flags = [hy.kimLau, hy.hoangOc.xau ? hy.hoangOc.name : null, hy.tamTai ? "Tam Tai" : null, ...hy.thaiTue.map((t) => t.replace(" (năm tuổi)", "")), SAO_Y[hy.saoHan.name] && ["La Hầu", "Kế Đô", "Thái Bạch"].includes(hy.saoHan.name) ? `sao ${hy.saoHan.name}` : null].filter(Boolean);
+    const bhy = batHan(hy.tuoiMu, p.input.gender);
     const lamNha = !hy.kimLau && !hy.hoangOc.xau && !hy.tamTai;
     rows.push({
       label: `${y} · ${hy.yearName}`,
-      value: flags.length ? flags.join(", ") : "Không phạm hạn lớn",
+      value: (flags.length ? flags.join(", ") : "Không phạm hạn lớn") + ` · sao ${hy.saoHan.name}${bhy ? `, hạn ${bhy}` : ""}`,
       tone: flags.length === 0 ? "tot" : flags.length === 1 ? "kha" : flags.length === 2 ? "trung" : "xau",
       body: [
-        `Tuổi mụ ${hy.tuoiMu}. Kim Lâu: ${hy.kimLau ?? "không"}. Hoang Ốc: ${hy.hoangOc.name}. Tam Tai: ${hy.tamTai ? "có" : "không"}. Thái Tuế: ${hy.thaiTue.join(", ") || "không"}. Sao: ${hy.saoHan.name}.`,
+        `Tuổi mụ ${hy.tuoiMu}. Kim Lâu: ${hy.kimLau ?? "không"}. Hoang Ốc: ${hy.hoangOc.name}. Tam Tai: ${hy.tamTai ? "có" : "không"}. Thái Tuế: ${hy.thaiTue.join(", ") || "không"}. Sao: ${hy.saoHan.name}${bhy ? `, hạn ${bhy}` : ""}.`,
         lamNha ? "Làm nhà: thuận (không phạm Kim Lâu, Hoang Ốc xấu, Tam Tai)." : "Làm nhà: không thuận, nếu cần thì mượn tuổi.",
         p.input.gender === "nu" ? hy.kimLau ? "Cưới hỏi: phạm Kim Lâu, dân gian thường tránh." : "Cưới hỏi: không phạm Kim Lâu." : "Cưới hỏi: dân gian chủ yếu xét Kim Lâu theo tuổi cô dâu."
       ]
@@ -4229,7 +4398,8 @@ var QUAN_HE = {
   doi_tac: { ten: "Đối tác làm ăn", a: "Người 1", b: "Đối tác" },
   cap_tren: { ten: "Cấp trên – cấp dưới", a: "Cấp trên", b: "Cấp dưới" },
   dong_nghiep: { ten: "Đồng nghiệp, bạn bè", a: "Người 1", b: "Người 2" },
-  gia_dinh: { ten: "Cha mẹ – con cái", a: "Cha/mẹ", b: "Con" }
+  gia_dinh: { ten: "Cha mẹ – con cái", a: "Cha/mẹ", b: "Con" },
+  anh_em: { ten: "Anh chị – em", a: "Anh/chị", b: "Em" }
 };
 var VAT = ["cây xanh, đồ gỗ, màu xanh lá", "đèn sáng, màu đỏ, hồng, tím", "đá, gốm sứ, màu vàng, nâu", "đồ kim loại, màu trắng, xám, bạc", "bể cá, bình nước, màu đen, xanh dương"];
 var hIdx = (p) => HANH.indexOf(p.hanhNapAm);
@@ -4238,8 +4408,9 @@ function explainCompat(a, b, rel, viewYear) {
   const q = QUAN_HE[rel];
   const A = nm(a, q.a), B = nm(b, q.b);
   const qa = a.input.name || q.a, qb = b.input.name || q.b;
-  const base = concludeCompat(a, b);
-  const score = Math.max(0, Math.min(100, Math.round((base.total + 7) / 13.5 * 100)));
+  const W = rel === "anh_em" ? { cp: 1, chi: 1.25, nh: 1.5, can: 1 } : undefined;
+  const base = concludeCompat(a, b, W);
+  const score = W ? Math.max(0, Math.min(100, Math.round((base.total - base.min) / (base.max - base.min) * 100))) : Math.max(0, Math.min(100, Math.round((base.total + 7) / 13.5 * 100)));
   const ha = hIdx(a), hb = hIdx(b);
   const cpAB = hopCungPhi(a.cungPhi, b.cungPhi), cpBA = hopCungPhi(b.cungPhi, a.cungPhi);
   const sameGroup = a.nhom === b.nhom;
@@ -4273,7 +4444,7 @@ function explainCompat(a, b, rel, viewYear) {
     ] });
   }
   const years = [];
-  if (rel === "vo_chong" || rel === "doi_tac") {
+  if (rel === "vo_chong" || rel === "doi_tac" || rel === "anh_em") {
     for (let y = viewYear;y < viewYear + 6; y++) {
       const ha_ = hanNam(a.lunarBirth.year, a.input.gender, y), hb_ = hanNam(b.lunarBirth.year, b.input.gender, y);
       const nu = a.input.gender === "nu" ? ha_ : b.input.gender === "nu" ? hb_ : null;
@@ -4300,8 +4471,18 @@ function explainCompat(a, b, rel, viewYear) {
     `Ngày có chi ${ngayChung.join(", ")} ${hopChung.length ? "hợp cả hai tuổi" : "hợp ít nhất một người và không xung ai"}. Tránh ngày ${CHI[mod(a.chi + 6, 12)]} (xung ${qa}) và ngày ${CHI[mod(b.chi + 6, 12)]} (xung ${qb}).`,
     "Dùng tab Ngày, mục “Việc nên làm”, tích thêm người thứ hai để app chấm điểm ngày theo cả hai tuổi."
   ] });
-  if (rel === "vo_chong" || rel === "gia_dinh") {
-    nen.push({ label: "Hướng nhà, hướng giường", value: huongChung.length ? `Hướng chung: ${huongChung.map((x) => x.huong).join(", ")}` : "Không có hướng chung", tone: huongChung.length ? "tot" : "trung", body: huongChung.length ? [`Các hướng tốt với cả hai: ${huongChung.map((x) => `${x.huong} (${qa}: ${x.duNien}; ${qb}: ${b.huongTot.find((y) => y.huong === x.huong).duNien})`).join("; ")}.`, "Ưu tiên cho cửa chính, đầu giường chung, bàn thờ."] : [`Hai người khác nhóm Đông/Tây tứ mệnh. Cửa chính chọn theo người trụ cột (thường là người đứng tên nhà); đầu giường, bàn làm việc riêng của người kia quay theo hướng tốt của họ: ${qa}: ${a.huongTot.map((x) => x.huong).join(", ")}; ${qb}: ${b.huongTot.map((x) => x.huong).join(", ")}.`] });
+  if (rel === "anh_em") {
+    nen.push({ label: "Góp vốn, làm ăn chung", value: nap[1] === "xau" ? "Rõ ràng giấy tờ, phân vai" : "Thuận góp sức", tone: nap[1] === "xau" ? "trung" : "tot", body: [
+      nap[1] === "xau" ? `${nap[0]}: một người dễ lấn át người kia khi bàn chuyện tiền. Góp vốn thì ghi rõ phần mỗi người, ai quyết việc gì; tiền nong tách bạch với tình cảm.` : `${nap[0]}: hai anh em bổ trợ nhau, có thể cùng góp sức, cùng đứng tên việc chung.`,
+      "Việc lớn (mua đất, chia tài sản, mở cửa hàng) nên làm vào ngày hợp cả hai tuổi ở mục bên dưới."
+    ] });
+    nen.push({ label: "Chăm lo cha mẹ, việc họ", value: chiRel[1] === "tot" ? "Dễ đồng lòng" : chiRel[1] === "xau" ? "Nên có người lớn đứng giữa" : "Bàn bạc là được", tone: chiRel[1], body: [
+      chiRel[1] === "tot" ? `${chiRel[0]}: anh em dễ nhường nhịn, chia việc nhà, việc giỗ chạp thuận.` : chiRel[1] === "xau" ? `${chiRel[0]}: dễ bất đồng khi bàn việc gia đình. Nên họp cả nhà, có bố mẹ hoặc người lớn đứng giữa, chia việc rõ ai lo phần nào.` : "Không xung không hợp đặc biệt: cứ bàn bạc thẳng thắn, chia việc theo điều kiện mỗi người.",
+      "Phần tình cảm anh em phụ thuộc cách cư xử nhiều hơn tuổi: tuổi chỉ gợi ý chỗ dễ va chạm để chủ động tránh."
+    ] });
+  }
+  if (rel === "vo_chong" || rel === "gia_dinh" || rel === "anh_em") {
+    nen.push({ label: rel === "anh_em" ? "Nếu ở chung một nhà" : "Hướng nhà, hướng giường", value: huongChung.length ? `Hướng chung: ${huongChung.map((x) => x.huong).join(", ")}` : "Không có hướng chung", tone: huongChung.length ? "tot" : "trung", body: huongChung.length ? [`Các hướng tốt với cả hai: ${huongChung.map((x) => `${x.huong} (${qa}: ${x.duNien}; ${qb}: ${b.huongTot.find((y) => y.huong === x.huong).duNien})`).join("; ")}.`, "Ưu tiên cho cửa chính, đầu giường chung, bàn thờ."] : [`Hai người khác nhóm Đông/Tây tứ mệnh. Cửa chính chọn theo người trụ cột (thường là người đứng tên nhà); đầu giường, bàn làm việc riêng của người kia quay theo hướng tốt của họ: ${qa}: ${a.huongTot.map((x) => x.huong).join(", ")}; ${qb}: ${b.huongTot.map((x) => x.huong).join(", ")}.`] });
   }
   if (rel === "doi_tac") {
     nen.push({ label: "Ai đứng tên, ai đối ngoại", value: nap[1] === "xau" ? "Phân rõ vai trò" : "Có thể cùng đứng tên", tone: nap[1] === "xau" ? "trung" : "tot", body: [
@@ -4353,7 +4534,7 @@ function explainCompat(a, b, rel, viewYear) {
   const sections = [
     { id: "cac-mat", title: "Phân tích từng mặt", color: "blue", intro: "Mỗi mặt cộng hoặc trừ điểm. Bấm từng dòng để xem giải thích.", items: mat },
     { id: "nen-lam", title: "Nên làm gì khi đi cùng nhau", color: "jade", intro: `Gợi ý theo quan hệ: ${q.ten.toLowerCase()}.`, items: nen },
-    ...years.length ? [{ id: "nam-thuan", title: rel === "vo_chong" ? "Năm thuận cưới hỏi, làm nhà" : "Năm thuận khởi sự chung", color: "gold", intro: "Xét Kim Lâu (tuổi cô dâu), Tam Tai, Hoang Ốc của cả hai.", items: years }] : [],
+    ...years.length ? [{ id: "nam-thuan", title: rel === "vo_chong" ? "Năm thuận cưới hỏi, làm nhà" : rel === "anh_em" ? "Năm thuận làm việc chung" : "Năm thuận khởi sự chung", color: "gold", intro: "Xét Kim Lâu (tuổi cô dâu), Tam Tai, Hoang Ốc của cả hai.", items: years }] : [],
     { id: "hoa-giai", title: "Cách hoá giải", color: "red", intro: "Các cách giảm xung khắc, xếp từ quan trọng đến bổ trợ.", items: hg },
     { id: "hai-nguoi", title: "Thông tin hai người", color: "ink", items: [a, b].map((p, i) => ({ label: i === 0 ? q.a : q.b, value: `${p.input.name || ""} ${p.tuoi} · ${p.napAm} · cung ${p.cungPhi}`.trim(), body: [`Sinh năm âm lịch ${p.lunarBirth.year}, ${p.input.gender === "nam" ? "nam" : "nữ"}. Mệnh ${p.napAm} (${p.hanhNapAm}), hợp màu ${p.mauHop.join("; ")}.`, `Cung phi ${p.cungPhi}, ${p.nhom}. Hướng tốt: ${p.huongTot.map((x) => `${x.huong} (${x.duNien})`).join(", ")}.`, "Xem đầy đủ ở tab Người."] })) }
   ];
@@ -4691,6 +4872,7 @@ export {
   ACTIVITIES,
   BANH_TO_CAN,
   BANH_TO_CHI,
+  BAT_HAN_INFO,
   BAT_QUAI,
   BAT_TRACH,
   CAN,
@@ -4722,12 +4904,14 @@ export {
   QUAN_HE,
   QUE_64,
   QUE_CHI_TIET,
+  SAO_INFO,
   SAO_PHI,
   SAO_PHI_HOA_GIAI,
   SAO_PHI_Y,
   SKIP_STARS,
   SON24,
   TAI_THAN,
+  TAM_TAI_THAN,
   THAN12,
   THAN12_HOANG_DAO,
   THAN12_Y,
@@ -4744,6 +4928,7 @@ export {
   analyzeHouse,
   annualFlyingStars,
   bangPhiTinh,
+  batHan,
   buildProfile,
   ccName,
   circularMean,
@@ -4764,6 +4949,7 @@ export {
   getDayInfo,
   gieoQueTheoGio,
   hacThan,
+  hanChiTiet,
   hanNam,
   hoaGiaiDuNien,
   hoaGiapIndex,
