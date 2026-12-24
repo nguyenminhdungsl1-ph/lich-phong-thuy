@@ -106,7 +106,8 @@ nav a[aria-current=true]{border-color:var(--jade);color:var(--jade)}
 <div id="scrim" aria-hidden="true"></div>
 
 <nav aria-label="Mục"><div class="wrap" id="tabs">
-  <a href="#hom-nay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="nl">Xem ngày giờ</span><span class="ns">Ngày giờ</span></a>
+  <a href="#tong-quan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Tổng quan</a>
+  <a href="#hom-nay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="nl">Xem ngày đẹp</span><span class="ns">Ngày đẹp</span></a>
   <a href="#ho-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Xem tuổi</a>
   <a href="#nha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 5.5l2 6.5-2 6.5-2-6.5z" fill="currentColor" fill-opacity=".25"/></svg><span class="nl">Xem hướng</span><span class="ns">Hướng</span></a>
   <a href="#hop-tuoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg><span class="nl">Xem tuổi hợp</span><span class="ns">Tuổi hợp</span></a>
@@ -198,8 +199,30 @@ details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-hei
 .sbb{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;font-weight:400;width:100%}.sbb[aria-pressed=true]{border:2px solid #6d3f74}
 </style>
 <main>
+<section class="view band" id="v-tong-quan"><div class="wrap">
+  <h2>Tổng quan</h2>
+  <p class="note" style="margin:4px 0 12px">Lịch chung cho mọi người, không tính theo tuổi. Bấm một ngày trên lịch để xem ngày đó tốt xấu, nên làm gì, không nên làm gì.</p>
+  <div class="ovg">
+    <div class="ovl">
+      <div class="hero ovh">
+        <div class="sheet"><div class="top" id="ov-sm"></div><div class="sd" id="ov-sd"></div><div class="wd" id="ov-lsub"></div>
+          <div class="lsheet"><div class="k">Âm lịch</div><b id="ov-ld"></b><div id="ov-lday"></div><div id="ov-lm"></div><div id="ov-ly"></div></div></div>
+        <div class="info">
+          <div><span id="ov-hd" class="seal"></span> <span id="ov-hdn" style="font-weight:700;margin-left:6px"></span></div>
+          <div class="facts" id="ov-facts"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mcal" id="ov-cal"></div>
+  </div>
+  <div class="ovnote" id="ov-month"></div>
+  <p class="note tip" id="ov-tip">Bấm vào từng ô để xem chi tiết.</p>
+  <div class="tiles" id="ov-tiles"></div>
+  <div id="ov-panels"><div id="ov-dyn"></div></div>
+</div></section>
+
 <section class="view band" id="v-hom-nay"><div class="wrap">
-  <h2>Xem ngày giờ</h2>
+  <h2>Xem ngày đẹp</h2>
   <form class="qform" id="f-day">
     <div class="pp" id="dn"></div>
     <input type="hidden" id="d"><input type="hidden" id="dt">
@@ -335,7 +358,7 @@ svg text{font-family:inherit}
 <section class="view band" id="v-danh-ba"><div class="wrap">
   <h2>Danh bạ</h2>
   <p class="note" style="margin:6px 0 0">Lưu sẵn những người hay xem (gia chủ, vợ, chồng, con, bố mẹ, đối tác…). Ở các tab xem, chọn tên là dùng được ngay, không phải nhập lại.</p>
-  <form class="qform" id="f-db">
+  <form class="qform dbf" id="f-db">
     <div><label for="db-name">Tên gọi / vai trò</label><input id="db-name" list="db-roles" autocomplete="off" placeholder="Ví dụ: Gia chủ, Vợ, Con trai"><datalist id="db-roles"><option value="Gia chủ"><option value="Vợ"><option value="Chồng"><option value="Con trai"><option value="Con gái"><option value="Bố"><option value="Mẹ"><option value="Đối tác"><option value="Sếp"><option value="Đồng nghiệp"></datalist></div>
     <div><label for="db-g">Giới tính</label><select id="db-g"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
     <div><label for="db-y">Năm sinh</label><input type="number" id="db-y" min="1900" max="2100" inputmode="numeric" placeholder="Ví dụ 1985"></div>
@@ -362,7 +385,7 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 25 (21/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 26 (24/12/2026).
 </div></footer>
 
 <script type="module">
@@ -474,7 +497,7 @@ function tiles(tab, list) {
   syncSheet();
 }
 /** Khung chi tiết hiện dạng tấm trượt (điện thoại) / ngăn bên phải (máy tính). */
-function curTab() { return { 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop' }[location.hash.slice(1) || 'hom-nay']; }
+function curTab() { return { 'tong-quan': 'ov', 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop' }[location.hash.slice(1) || 'tong-quan']; }
 function syncSheet() { const t = curTab(); document.body.classList.toggle('sheet-open', !!(t && S.ui.tile[t])); }
 function closeSheet() {
   const tab = curTab(); if (!tab || !S.ui.tile[tab]) return;
@@ -483,6 +506,59 @@ function closeSheet() {
 }
 const lv = (s) => (s >= 75 ? 'tot' : s >= 60 ? 'kha' : s >= 45 ? 'trung' : 'xau');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// =================== TỔNG QUAN (lịch chung, không theo tuổi) ===================
+const ovCache = new Map();
+function ovMonth(y, m) {
+  const key = y + '-' + m; let cells = ovCache.get(key);
+  if (!cells) {
+    cells = [];
+    const days = new Date(y, m, 0).getDate();
+    for (let k = 1; k <= days; k++) { const i = P.getDayInfo(k, m, y), c = P.concludeDay(i); cells.push({ k, L: i.lunar, tone: c.tone, score: c.general, hd: i.than12.hoangDao, nghi: P.ngayNghi(k, m, y) }); }
+    ovCache.set(key, cells);
+  }
+  return cells;
+}
+function renderOverview() {
+  S.ui.ov ||= {};
+  const iso = S.ui.ov.date || todayStr();
+  const d = parse(iso);
+  const ym = S.ui.ov.ym || { y: d.year, m: d.month };
+  const i = P.getDayInfo(d.day, d.month, d.year), L = i.lunar;
+  $('ov-sm').textContent = `Tháng ${d.month} · ${d.year}`; $('ov-sd').textContent = d.day; $('ov-lsub').textContent = WD[i.weekday];
+  $('ov-ld').textContent = `${L.day}/${L.month}${L.leap ? ' nhuận' : ''}`; $('ov-lday').textContent = `Ngày ${i.names.day}`; $('ov-lm').textContent = `Tháng ${i.names.month}`; $('ov-ly').textContent = `Năm ${i.names.year}`;
+  $('ov-hd').textContent = i.than12.hoangDao ? 'Hoàng đạo' : 'Hắc đạo'; $('ov-hd').className = 'seal' + (i.than12.hoangDao ? ' ok' : ''); $('ov-hdn').textContent = i.than12.name;
+  const c = P.concludeDay(i);
+  const nghi = P.ngayNghi(d.day, d.month, d.year);
+  $('ov-facts').innerHTML = `<div class="verdict ${c.tone}"><b>Ngày ${TONE[c.tone].toLowerCase()}</b><span class="sc">${c.general}/100 điểm</span><span class="hl2">${esc(c.headline.replace(/^Ngày [^.]*\(\d+\/100\)\.\s*/, ''))}</span>${nghi.length ? `<span class="hol">${esc(nghi.map((x) => x.name + (x.duKien ? ' (dự kiến)' : '')).join(' · '))}</span>` : ''}${iso !== todayStr() ? '<button type="button" class="ghost vbtn" data-ovd="' + todayStr() + '">Về hôm nay</button>' : ''}</div>`;
+  // lịch tháng
+  const { y, m } = ym;
+  const cells = ovMonth(y, m), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, today = todayStr();
+  const isoOf = (k) => `${y}-${pad(m)}-${pad(k)}`;
+  const good = cells.filter((x) => x.tone === 'tot' || x.tone === 'kha');
+  $('ov-cal').innerHTML = `<div class="mh"><button type="button" class="ghost" data-ovcal="-1" aria-label="Tháng trước">‹</button><label class="mj"><b>Tháng ${m}/${y} ▾</b><input type="month" id="ov-cal-m" value="${y}-${pad(m)}" aria-label="Chọn tháng khác"></label><button type="button" class="ghost" data-ovcal="1" aria-label="Tháng sau">›</button></div>
+    <div class="mg">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((w, j) => `<div class="wdh${j === 6 ? ' sun' : ''}">${w}</div>`).join('')}${'<div></div>'.repeat(lead)}${cells.map((x) => {
+      const g = x.tone === 'tot' ? ' g1' : x.tone === 'kha' ? ' g2' : '';
+      return `<button type="button" class="c ov${g}${x.nghi.length ? ' hol' : ''}${isoOf(x.k) === today ? ' td' : ''}" data-ovd="${isoOf(x.k)}"${isoOf(x.k) === iso ? ' aria-current="date"' : ''} aria-label="Ngày ${x.k}/${m}, âm ${x.L.day}/${x.L.month}${g ? ', ngày đẹp' : ''}${x.nghi.length ? ', ' + x.nghi[0].name : ''}"><span class="s">${x.k}</span><span class="l">${x.L.day === 1 || x.k === 1 ? x.L.day + '/' + x.L.month : x.L.day}</span>${x.nghi.length ? '<span class="nb">Nghỉ</span>' : x.hd ? '<span class="hdot" aria-hidden="true"></span>' : ''}</button>`;
+    }).join('')}</div>
+    <div class="lg"><span><i style="background:#1d7656"></i>Ngày đẹp</span><span><i style="background:#7cc39a"></i>Ngày khá</span><span><i class="hdl"></i>Hoàng đạo</span><span><i style="background:#c0392b"></i>Nghỉ lễ</span><span>Số nhỏ: ngày âm</span></div>`;
+  const hol = [];
+  for (const x of cells) for (const n of x.nghi) hol.push(`<li><b>${x.k}/${m}</b> ${esc(n.name)}${n.duKien ? ' <span class="note">(dự kiến, chờ thông báo)</span>' : ''}</li>`);
+  $('ov-month').innerHTML = `<div class="ovbox"><h4>Ngày đẹp tháng ${m}/${y}</h4><p>${good.length ? good.map((x) => `<button type="button" class="dchip ${x.tone}" data-ovd="${isoOf(x.k)}">${x.k}/${m}<small>âm ${x.L.day}/${x.L.month}</small></button>`).join('') : '<span class="note">Tháng này không có ngày đẹp nổi bật.</span>'}</p></div>
+    <div class="ovbox"><h4>Ngày nghỉ lễ chính thức</h4>${hol.length ? `<ul>${hol.join('')}</ul>` : '<p class="note">Tháng này không có ngày nghỉ lễ.</p>'}<p class="note" style="margin:6px 0 0">Theo Bộ luật Lao động: 1/1, Tết âm lịch 5 ngày, Giỗ Tổ 10/3 âm, 30/4, 1/5, Quốc khánh 2 ngày, 24/11 (từ 2026), 27/7 (từ 2027). Lịch nghỉ Tết, nghỉ bù theo thông báo của Chính phủ từng năm.</p></div>`;
+  // ô chi tiết của ngày đang chọn
+  const dx = P.explainDay(i);
+  const best = i.gio.filter((g) => g.hoangDao && g.lyThuanPhong[0].tot);
+  const gioHtml = `<p class="intro">Giờ hoàng đạo là giờ tốt để khởi sự. Đánh dấu xanh: vừa hoàng đạo vừa tốt theo Lý Thuần Phong.</p><div class="glist">${i.gio.map((g) => `<div class="${g.hoangDao && g.lyThuanPhong[0].tot ? 'ok' : g.hoangDao ? 'hd' : ''}"><b>${g.name}</b><span>${g.range}</span><span>${esc(g.than)} · ${g.hoangDao ? 'hoàng đạo' : 'hắc đạo'}</span><span>${esc(g.lyThuanPhong[0].name)}</span></div>`).join('')}</div>`;
+  const top = [...c.byActivity].filter((a) => !a.blocked).sort((a, b) => b.score - a.score);
+  const T = { 'than-sao': 'Thần, trực, sao', 'kieng-ky': 'Kiêng kỵ', 'xuat-hanh': 'Hướng xuất hành', lich: 'Lịch, tiết khí, lễ' };
+  tiles('ov', [
+    { id: 'tong', title: 'Tốt xấu, nên – không nên', full: `Ngày ${fmtDate(iso)}`, value: `${TONE[c.tone]} · ${c.general}/100 điểm`, tone: c.tone, color: 'gold', html: concl(c, 'Kết luận ngày') },
+    { id: 'gio', title: 'Giờ tốt trong ngày', full: 'Giờ hoàng đạo, hắc đạo', value: best.length ? best.map((g) => g.name).join(', ') : 'Không có giờ thật tốt', tone: best.length ? 'tot' : 'trung', color: 'jade', html: gioHtml },
+    { id: 'viec', title: 'Việc nên làm', full: 'Điểm từng việc trong ngày', value: top[0] && top[0].score >= 60 ? `${top[0].name}: ${top[0].score}/100` : 'Chưa có việc lớn nào thuận', tone: top[0] ? lv(top[0].score) : 'xau', color: 'plum', html: '<p class="intro">Điểm chung cho mọi người. Muốn xét theo tuổi, vào tab Xem ngày đẹp.</p>' + scoreBars(c.byActivity) },
+    ...dx.map((x) => ({ id: x.id, title: T[x.id] || x.title, full: x.title, value: x.summary || '', tone: x.tone, color: x.color, html: exItems(x) })),
+  ]);
+}
 
 // =================== XEM NGÀY GIỜ ===================
 let selHour = { date: '', h: 4 };
@@ -876,10 +952,10 @@ function renderLoBan() {
 }
 
 // =================== điều hướng ===================
-const VIEWS = ['hom-nay', 'ho-so', 'nha', 'hop-tuoi', 'lo-ban', 'danh-ba'];
+const VIEWS = ['tong-quan', 'hom-nay', 'ho-so', 'nha', 'hop-tuoi', 'lo-ban', 'danh-ba'];
 function route() {
   if (location.hash === '#chon-ngay') { history.replaceState(null, '', '#hom-nay'); S.ui.tile.day = 'viec'; }
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'hom-nay';
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tong-quan';
   for (const x of VIEWS) $('v-' + x).classList.toggle('on', x === v);
   for (const a of document.querySelectorAll('#tabs a')) a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + v));
   if (v === 'nha') previewNha();
@@ -888,7 +964,7 @@ function route() {
   $('bar-t').textContent = document.querySelector(`#tabs a[href="#${v}"] .nl`)?.textContent || document.querySelector(`#tabs a[href="#${v}"]`).textContent.trim();
   scrollTo(0, 0);
 }
-const RENDER = { day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, lb: renderLoBan };
+const RENDER = { ov: renderOverview, day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, lb: renderLoBan };
 const FORM = { day: 'f-day', prof: 'f-prof', nha: 'f-nha', hop: 'f-hop', lb: 'f-lb' };
 S.ui.edit ||= {};
 const who = (x) => x.name ? x.name : `${x.gender === 'nam' ? 'Nam' : 'Nữ'} ${x.year}`;
@@ -905,7 +981,7 @@ function formState(tab) {
   if (!sm) { sm = document.createElement('div'); sm.className = 'qsum'; sm.id = FORM[tab] + '-sum'; sm.innerHTML = `<span></span><button type="button" class="ghost" data-edit="${tab}">Sửa thông tin</button>`; f.after(sm); }
   f.hidden = false; sm.hidden = true; sm.firstChild.textContent = summary(tab);
 }
-function run(tab) { try { RENDER[tab](); } catch (e) { console.error(tab, e); } formState(tab); save(); }
+function run(tab) { try { RENDER[tab](); } catch (e) { console.error(tab, e); } if (FORM[tab]) formState(tab); save(); }
 const show = (id) => setTimeout(() => $(id).scrollIntoView({ block: 'start', behavior: smooth() }), 30);
 
 // ---- nút Xem của từng tab ----
@@ -956,6 +1032,7 @@ $('c-act').innerHTML = Object.entries(P.ACTIVITIES).map(([k, a]) => `<option val
 for (const id of ['c-act', 'c-n', 'c-time', 'n-degv', 'n-obj', 'h-rel', 'lb-mm']) if (S.ui[id] != null) $(id).value = S.ui[id];
 $('n-deg').value = $('n-degv').value;
 $('db-d').innerHTML = DAY_OPTS; $('db-m').innerHTML = MON_OPTS;
+S.ui.ov = {};
 ppAll(); renderDB();
 
 // ---- sự kiện chung ----
@@ -974,6 +1051,10 @@ document.addEventListener('click', (e) => {
   }
   const close = e.target.closest('.tp-x');
   if (close || e.target.id === 'scrim') { closeSheet(); return; }
+  const ovd = e.target.closest('[data-ovd]');
+  if (ovd) { S.ui.ov ||= {}; S.ui.ov.date = ovd.dataset.ovd; const pd = parse(ovd.dataset.ovd); S.ui.ov.ym = { y: pd.year, m: pd.month }; run('ov'); if (!ovd.closest('#ov-cal')) $('v-tong-quan').scrollIntoView({ block: 'start', behavior: smooth() }); return; }
+  const ovc = e.target.closest('[data-ovcal]');
+  if (ovc) { S.ui.ov ||= {}; const cur = S.ui.ov.ym || { y: +todayStr().slice(0, 4), m: +todayStr().slice(5, 7) }; let mm = cur.m + +ovc.dataset.ovcal, yy = cur.y; if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; } S.ui.ov.ym = { y: yy, m: mm }; run('ov'); return; }
   const chip = e.target.closest('[data-pp]');
   if (chip) {
     const k = chip.dataset.pp;
@@ -1035,6 +1116,7 @@ document.addEventListener('change', (e) => {
     if (x) { const bd = x.birth ? parse(x.birth) : null; const same = $(k + '-g').value === x.gender && +$(k + '-y').value === +x.year && (+$(k + '-d').value || 0) === (bd ? bd.day : 0) && (+$(k + '-m').value || 0) === (bd ? bd.month : 0); if (!same) { S.ui[k + '-who'] = ''; ppSync(k); save(); } }
   }
   if (id.startsWith('hn-') || id === 'n-obj') previewNha();
+  if (id === 'ov-cal-m' && e.target.value) { const [yy, mm] = e.target.value.split('-').map(Number); S.ui.ov ||= {}; S.ui.ov.ym = { y: yy, m: mm }; run('ov'); return; }
   if (id === 'cal-act') { S.ui.calAct = e.target.value; if (e.target.value) { $('c-act').value = e.target.value; S.ui['c-act'] = e.target.value; } run('day'); $('cal-act').focus(); return; }
   if (id === 'cal-m' && e.target.value) { const [yy, mm] = e.target.value.split('-').map(Number); S.ui.calYM = { ...S.ui.calYM, y: yy, m: mm }; run('day'); return; }
   if (e.target.closest('#c-people') || id === 'c-act' || id === 'c-n' || id === 'c-time') { for (const k of ['c-act', 'c-n', 'c-time']) S.ui[k] = $(k).value; if (S.ui.q.day) run('day'); }
@@ -1193,6 +1275,64 @@ footer{background:transparent!important;border-top:1px solid var(--line)}
 .idg div{border-left:3px solid var(--line);padding-left:10px}
 .idg dt{font-size:13px;color:var(--mute);font-weight:600}.idg dd{margin:2px 0 0;font-weight:700;line-height:1.4}
 @media(max-width:600px){.idg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}.idg dd{font-size:14.5px}.idc{padding:14px}}
+
+/* ===== Tổng quan ===== */
+.ovg{display:grid;gap:16px 20px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+.ovh{grid-template-columns:minmax(0,190px) minmax(0,1fr);grid-template-areas:"sheet info";padding:0}
+@media(max-width:900px){.ovg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ovh{grid-template-columns:minmax(0,142px) minmax(0,1fr);gap:12px}
+  .hero .sheet .top{font-size:13px;padding:7px 4px;white-space:nowrap}
+  .hero .lsheet div{font-size:13px;white-space:nowrap}
+  .hero .lsheet b{font-size:26px}
+  .ovh .verdict .hl2{display:block;font-size:13.5px;line-height:1.4}
+  .ovh .info{display:flex;flex-direction:column;gap:10px}}
+.verdict .hol{display:block;margin-top:6px;color:#fff;background:linear-gradient(180deg,#d9493a,#b2301f);border-radius:10px;padding:4px 10px;font-weight:700;font-size:13.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.mcal .c.ov{background:var(--soft);color:var(--ink);border:1px solid var(--line);position:relative}
+.mcal .c.ov .l{background:transparent;color:var(--mute);padding:0}
+.mcal .c.ov.g1{background:linear-gradient(180deg,#34a374 0%,#1d7656 60%,#155c43 100%);color:#fff;border:0;box-shadow:0 6px 12px -8px #0e4a35,inset 0 1px 0 rgba(255,255,255,.45)}
+.mcal .c.ov.g2{background:linear-gradient(180deg,#bfe5cf 0%,#8fcca9 70%,#79bb95 100%);color:#0f3d2b;border:0;box-shadow:0 6px 12px -9px #2b6b4b,inset 0 1px 0 rgba(255,255,255,.6)}
+.mcal .c.ov.g1 .l{color:#e3f6ec}.mcal .c.ov.g2 .l{color:#1f5a40}
+.mcal .c.ov.hol .s{color:#c0392b}.mcal .c.ov.g1.hol .s,.mcal .c.ov.g2.hol .s{color:inherit}
+.mcal .c .nb{font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,#e25444,#b8301f);border-radius:999px;padding:0 6px;line-height:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.mcal .c .hdot{width:6px;height:6px;border-radius:50%;background:#d4a12a;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.mcal .c.ov.g1 .hdot{background:#ffd76a}
+.mcal .wdh.sun{color:#c0392b}
+.mcal .lg .hdl{background:#d4a12a!important;border-radius:50%!important;width:8px!important;height:8px!important}
+.ovnote{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:16px 0 6px}
+.ovbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--shadow)}
+.ovbox h4{margin:0 0 10px;font-size:16px}
+.ovbox ul{margin:0;padding-left:18px;display:grid;gap:4px}.ovbox p{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.dchip{display:inline-flex;flex-direction:column;align-items:center;min-width:64px;min-height:44px;padding:6px 10px;border:0;border-radius:14px;font-weight:800;font-size:15px;line-height:1.15;color:#fff;background:linear-gradient(180deg,#34a374,#1d7656 60%,#155c43);box-shadow:0 6px 12px -8px #0e4a35,inset 0 1px 0 rgba(255,255,255,.45)}
+.dchip.kha{background:linear-gradient(180deg,#bfe5cf,#8fcca9 70%,#79bb95);color:#0f3d2b}
+.dchip small{font-size:11px;font-weight:600;opacity:.92;color:inherit!important}
+.glist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.glist div{display:grid;gap:1px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:13.5px}
+.glist div b{font-size:15px}.glist div span{color:var(--mute)}
+.glist .ok{background:linear-gradient(180deg,#34a374,#1d7656 65%);border:0;color:#fff;box-shadow:0 6px 12px -8px #0e4a35,inset 0 1px 0 rgba(255,255,255,.4)}.glist .ok span{color:#e3f6ec}
+.glist .hd{border-color:#7cc39a}
+/* ===== Ô màu kiểu biểu tượng iOS: nền chuyển nhẹ, viền sáng phía trên, bóng đổ mềm ===== */
+.tile{border-radius:22px;position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 72%,#fff) 0%,var(--tc) 52%,color-mix(in srgb,var(--tc) 82%,#000) 100%);
+  box-shadow:0 12px 22px -12px color-mix(in srgb,var(--tc) 85%,#000),0 2px 5px rgba(16,24,40,.14),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 8px rgba(0,0,0,.14);transition:transform .12s ease,box-shadow .12s ease}
+.tile::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:52%;border-radius:22px 22px 50% 50%/22px 22px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.04));pointer-events:none}
+.tile:hover{filter:none;transform:translateY(-1px)}
+.tile:active{transform:scale(.97);box-shadow:0 6px 12px -10px color-mix(in srgb,var(--tc) 85%,#000),inset 0 1px 0 rgba(255,255,255,.4)}
+.tile .tl,.tile .tv{text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.mcal .c.tot,.mcal .c.kha,.mcal .c.trung,.mcal .c.xau{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%,rgba(0,0,0,.08));box-shadow:0 5px 10px -8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.qform .go button[type=submit],#f-nha .degrow button{background:linear-gradient(180deg,#2f9a6e,#1d7656 60%,#16634a);box-shadow:0 8px 16px -10px #0e4a35,inset 0 1px 0 rgba(255,255,255,.4);border:0}
+.idh .ava{background:linear-gradient(180deg,#e0574a,#c0392b 60%,#9e2c21);box-shadow:0 8px 14px -8px #7a2018,inset 0 1px 0 rgba(255,255,255,.4)}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:active{transform:none}}
+/* ===== Cân đối trên điện thoại ===== */
+@media(max-width:600px){
+  .hero .info>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .hero .info>div:first-child span[id$="hdn"],#hdn{margin-left:0!important;font-size:15px}
+  .dbf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .dbf>div:first-child,.dbf>.go,.dbf>div:has(#db-t){grid-column:1/-1}
+  .dbf .go{display:grid;grid-template-columns:2fr 1fr}.dbf .go button{white-space:nowrap}
+}
+@media(max-width:420px){nav a{font-size:10px!important;letter-spacing:-.02em}}
+/* ===== Thanh dưới 7 mục trên điện thoại ===== */
+@media(max-width:760px){nav a{font-size:11px;gap:2px;padding:6px 0 4px;letter-spacing:-.01em}nav a svg{width:22px;height:22px}}
 </style>
 <script>if ("serviceWorker" in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").then((r) => r.update()).catch(() => {}); let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done) { done = true; location.reload(); } }); }</script>
 </body>

@@ -3588,6 +3588,55 @@ function explainProfile(p, viewYearLunar, yearsAhead = 10) {
   }
   return out;
 }
+// src/holidays.ts
+var DA_CONG_BO = [
+  ...[4, 5, 6, 7, 8, 9, 10].map((d) => [2027, 2, d, "Nghỉ Tết Nguyên đán Đinh Mùi"]),
+  [2027, 9, 3, "Nghỉ Quốc khánh (ngày liền kề)"]
+];
+var NAM_CO_TET_CONG_BO = new Set([2027]);
+var NAM_CO_QK_CONG_BO = new Set([2027]);
+function ngayNghi(day, month, year) {
+  const out = [];
+  for (const [y, m, d, n] of DA_CONG_BO)
+    if (y === year && m === month && d === day)
+      out.push({ name: n });
+  if (month === 1 && day === 1)
+    out.push({ name: "Tết Dương lịch" });
+  if (month === 4 && day === 30)
+    out.push({ name: "Ngày Giải phóng miền Nam, thống nhất đất nước" });
+  if (month === 5 && day === 1)
+    out.push({ name: "Ngày Quốc tế Lao động" });
+  if (month === 9 && day === 2)
+    out.push({ name: "Quốc khánh" });
+  if (month === 9 && !NAM_CO_QK_CONG_BO.has(year) && (day === 1 || day === 3))
+    out.push({ name: "Có thể nghỉ Quốc khánh (ngày liền kề, chờ thông báo)", duKien: true });
+  if (year >= 2027 && month === 7 && day === 27)
+    out.push({ name: "Ngày Tổ quốc tri ân, Thương binh liệt sĩ" });
+  if (year >= 2026 && month === 11 && day === 24)
+    out.push({ name: "Ngày Văn hoá Việt Nam" });
+  const L = solarToLunar(day, month, year);
+  if (!L.leap && L.month === 3 && L.day === 10)
+    out.push({ name: "Giỗ Tổ Hùng Vương" });
+  const tetYear = L.month === 1 ? L.year : L.year + 1;
+  const t = lunarToSolar(1, 1, tetYear, false);
+  if (t && !NAM_CO_TET_CONG_BO.has(t.year)) {
+    const jd = jdFromDate(day, month, year), jt = jdFromDate(t.day, t.month, t.year);
+    if (jd >= jt - 1 && jd <= jt + 3)
+      out.push({ name: jd === jt ? "Tết Nguyên đán (mùng 1)" : "Nghỉ Tết Nguyên đán", duKien: true });
+  }
+  return out;
+}
+function ngayNghiThang(month, year) {
+  const out = [];
+  const days = jdToDate(jdFromDate(1, month === 12 ? 1 : month + 1, month === 12 ? year + 1 : year) - 1).day;
+  for (let d = 1;d <= days; d++) {
+    const items = ngayNghi(d, month, year);
+    if (items.length)
+      out.push({ day: d, items });
+  }
+  return out;
+}
+
 // src/explainDay.ts
 var THAN12_Y = {
   "Thanh Long": "Hoàng đạo mạnh nhất: tốt cho mọi việc, nhất là khởi sự, cưới hỏi, khai trương.",
@@ -3699,13 +3748,17 @@ var LE_DUONG = [
 ];
 function suKien(info) {
   const { lunar: L, solar: s } = info, out = [];
+  const nghi = ngayNghi(s.day, s.month, s.year);
+  for (const x of nghi)
+    out.push(`${x.name} (${x.duKien ? "dự kiến được nghỉ" : "được nghỉ chính thức"})`);
+  const coNghi = nghi.length > 0;
   if (!L.leap) {
     for (const [m, d, n] of LE_AM)
-      if (m === L.month && d === L.day)
+      if (m === L.month && d === L.day && !(coNghi && n.startsWith("Giỗ Tổ")))
         out.push(n);
   }
   for (const [m, d, n] of LE_DUONG)
-    if (m === s.month && d === s.day)
+    if (m === s.month && d === s.day && !(coNghi && [[1, 1], [4, 30], [5, 1], [9, 2], [7, 27]].some(([a, b]) => a === m && b === d && (m !== 7 || s.year >= 2027))))
       out.push(n);
   if (L.day === 1 && !(L.month === 1))
     out.push("Mùng 1 âm lịch (ngày Sóc): cúng gia tiên, thần tài");
@@ -3905,7 +3958,7 @@ function regroup(src, info) {
   out.push({
     id: "lich",
     title: "Lịch, tiết khí, ngày lễ",
-    color: "ink",
+    color: "blue",
     intro: "Can chi, ngũ hành, tiết khí và ngày lễ của ngày.",
     items: lich,
     summary: le ? le.value.split(";")[0] : `Tiết ${tietHienTai(info.jd).ten} · ${lich.find((x) => x.label.startsWith("Ngũ hành")).value.split("· ")[1]}`
@@ -4402,6 +4455,8 @@ export {
   monthlyFlyingStars,
   napAmHanh,
   ngayKy,
+  ngayNghi,
+  ngayNghiThang,
   ngocHapStars,
   planDays,
   quanHeHanh,
