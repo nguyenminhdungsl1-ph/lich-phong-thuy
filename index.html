@@ -227,7 +227,11 @@ details.ex .bd{padding:4px 14px 12px 34px}details.ex .bd p{margin:8px 0;line-hei
   <h2>Xem ngày đẹp</h2>
   <form class="qform" id="f-day">
     <div class="pp" id="dn"></div>
-    <input type="hidden" id="d"><input type="hidden" id="dt">
+    <div class="full dpick"><span class="ppl">Ngày cần xem</span>
+      <div class="dpc" role="group" aria-label="Ngày cần xem"><button type="button" data-dp="today">Hôm nay</button><button type="button" data-dp="tomorrow">Ngày mai</button><button type="button" data-dp="pick">📅 Chọn ngày</button></div>
+      <input type="date" id="d" aria-label="Chọn ngày cần xem" hidden>
+      <div class="dpv" id="dpv"></div></div>
+    <input type="hidden" id="dt">
     <div class="go"><button type="submit" id="d-go">Xem lịch</button></div>
   </form>
   <div id="day-res" hidden>
@@ -393,7 +397,7 @@ svg text{font-family:inherit}
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 38 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 39 (24/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
@@ -649,7 +653,9 @@ function actHint(iso, act) {
   return tip;
 }
 const lunarWd = (iso) => P.getDayInfo(...(() => { const d = parse(iso); return [d.day, d.month, d.year]; })()).weekday;
-function renderNotes(iso, L, mini = '') {
+let lastMini = '';
+function renderNotes(iso, L, mini = lastMini) {
+  lastMini = mini;
   const box = $('ov-notes'), ed = S.ui.nedit;
   if (ed && ed.date === iso && box.querySelector('#nf')) return; // đang nhập: giữ nguyên ô
   if (ed && ed.date !== iso) S.ui.nedit = null;
@@ -673,11 +679,20 @@ function noteForm(iso, L) {
     <div><label for="nf-x">Ghi chú</label><input id="nf-x" maxlength="200" placeholder="Mang theo hồ sơ, gọi thợ…"></div>
     <label class="ppsv"><input type="checkbox" id="nf-ip"> Thêm vào Lịch iPhone khi lưu</label>
     <div class="nbt"><button type="submit">Lưu</button>${n ? '<button type="button" class="ghost ndel" data-ndel="1">Xoá</button>' : ''}<button type="button" class="ghost" data-ncancel="1">Huỷ</button></div>`;
-  $('ov-notes').appendChild(f);
+  const anchor = $('ov-notes').querySelector('.nmini') || $('ov-notes').querySelector('.nbh'); anchor.insertAdjacentElement('afterend', f);
   $('nf-t').value = n?.title || ''; $('nf-h').value = n ? n.time : '09:00'; $('nf-cd').checked = !!n && !n.time; $('nf-h').disabled = $('nf-cd').checked;
   $('nf-a').value = n ? n.alarm : '-PT1H'; $('nf-r').value = n?.repeat || 'none'; $('nf-v').value = n?.act || ''; $('nf-x').value = n?.text || ''; $('nf-ip').checked = S.ui.nIp !== false;
   chipSel($('nf-r')); nHint(iso);
-  if (!n) $('nf-t').focus();
+  if (!n) $('nf-t').focus({ preventScroll: true });
+}
+/** Mở, đổi hoặc đóng khung nhập lịch: chỉ vẽ lại khung lịch hẹn, giữ nguyên vị trí trang. */
+function notesOnly(ed) {
+  const y0 = scrollY, iso = (S.ui.ov && S.ui.ov.date) || todayStr();
+  S.ui.nedit = ed ? { date: iso, ...ed } : null;
+  $('ov-notes').innerHTML = '';
+  renderNotes(iso, lunarOf(iso));
+  scrollTo(0, y0);
+  const f = $('nf'); if (f) { const r = f.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight - 160) f.scrollIntoView({ block: 'nearest', behavior: smooth() }); }
 }
 function nHint(iso) { const h = actHint(iso, $('nf-v').value); $('nf-hint').hidden = !h; $('nf-hint').innerHTML = h; }
 function renderOverview() {
@@ -1246,8 +1261,16 @@ function onSubmit(id, fn) {
     try { S.ui.edit[tab] = false; fn(); } catch (err) { S.ui.edit[tab] = true; formState(tab); m.textContent = err.message || 'Thông tin chưa hợp lệ.'; }
   });
 }
+function dpDate() { const m = S.ui.dp || 'today'; if (m === 'today') return todayStr(); if (m === 'tomorrow') { const t = new Date(todayStr() + 'T00:00:00'); t.setDate(t.getDate() + 1); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; } return $('d').value || todayStr(); }
+function dpSync() {
+  const m = S.ui.dp || 'today', iso = dpDate(), d = parse(iso), i = P.getDayInfo(d.day, d.month, d.year);
+  for (const b of document.querySelectorAll('[data-dp]')) b.setAttribute('aria-pressed', String(b.dataset.dp === m));
+  $('d').hidden = m !== 'pick'; if (m !== 'pick') $('d').value = iso;
+  $('dpv').innerHTML = `<b>${WD[i.weekday]} ${fmtDate(iso)}</b><span>âm ${i.lunar.day}/${i.lunar.month}${i.lunar.leap ? ' nhuận' : ''} · ${esc(i.names.day)}</span>`;
+  $('d-go').textContent = `Xem lịch ngày ${d.year === +todayStr().slice(0, 4) ? fmtDate(iso).slice(0, 5) : fmtDate(iso)}`;
+}
 onSubmit('f-day', () => {
-  const date = S.ui.q.day?.date || todayStr();
+  const date = dpDate();
   S.ui.q.day = { mode: 'ngay', person: ppRead('dn'), date, time: date === todayStr() ? nowTime() : '09:00' };
   if (S.ui.tile.day && !['tong', 'gio', 'viec'].includes(S.ui.tile.day) && !(S.ui.tile.day in { 'than-sao': 1, 'kieng-ky': 1, 'voi-tuoi': 1, 'xuat-hanh': 1, lich: 1 })) S.ui.tile.day = '';
   $('c-time').value = S.ui.q.day.time;
@@ -1282,6 +1305,9 @@ onSubmit('f-gq', () => {
 // ---- khởi tạo ----
 const t0 = parse(todayStr());
 $('d').value = S.ui.q.day?.date || todayStr();
+if (!S.ui.dp) S.ui.dp = 'today';
+if (S.ui.dp !== 'pick') $('d').value = dpDate();
+dpSync();
 $('dt').value = S.ui.q.day?.time || nowTime();
 $('n-date').value = todayStr();
 $('p-y').value = S.ui.q.prof?.year || P.solarToLunar(t0.day, t0.month, t0.year).year;
@@ -1322,12 +1348,14 @@ document.addEventListener('click', (e) => {
   if (ovd) { const fromList = !!ovd.closest('#ov-month'); S.ui.ov ||= {}; S.ui.ov.date = ovd.dataset.ovd; const pd = parse(ovd.dataset.ovd); S.ui.ov.ym = { y: pd.year, m: pd.month }; const y0 = scrollY; run('ov'); if (fromList) $('ov-cal').scrollIntoView({ block: 'start', behavior: smooth() }); else scrollTo(0, y0); return; }
   const ovc = e.target.closest('[data-ovcal]');
   if (ovc) { S.ui.ov ||= {}; const cur = S.ui.ov.ym || { y: +todayStr().slice(0, 4), m: +todayStr().slice(5, 7) }; let mm = cur.m + +ovc.dataset.ovcal, yy = cur.y; if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; } S.ui.ov.ym = { y: yy, m: mm }; run('ov'); return; }
-  if (e.target.closest('[data-nadd]')) { S.ui.nedit = { date: (S.ui.ov && S.ui.ov.date) || todayStr(), id: null }; run('ov'); return; }
+  if (e.target.closest('[data-nadd]')) { notesOnly({ id: null }); return; }
   const ne = e.target.closest('[data-nedit]');
-  if (ne) { S.ui.nedit = { date: (S.ui.ov && S.ui.ov.date) || todayStr(), id: ne.dataset.nedit }; $('ov-notes').innerHTML = ''; run('ov'); return; }
-  if (e.target.closest('[data-ncancel]')) { S.ui.nedit = null; $('ov-notes').innerHTML = ''; run('ov'); return; }
-  if (e.target.closest('[data-ndel]')) { const id = S.ui.nedit?.id, n = S.notes.find((x) => x.id === id); if (n && confirm(`Xoá "${n.title}"? Lịch đã đưa sang iPhone (nếu có) cần xoá riêng trong app Lịch.`)) { S.notes = S.notes.filter((x) => x.id !== id); S.ui.nedit = null; $('ov-notes').innerHTML = ''; run('ov'); } return; }
+  if (ne) { notesOnly({ id: ne.dataset.nedit }); return; }
+  if (e.target.closest('[data-ncancel]')) { notesOnly(null); return; }
+  if (e.target.closest('[data-ndel]')) { const id = S.ui.nedit?.id, n = S.notes.find((x) => x.id === id); if (n && confirm(`Xoá "${n.title}"? Lịch đã đưa sang iPhone (nếu có) cần xoá riêng trong app Lịch.`)) { S.notes = S.notes.filter((x) => x.id !== id); S.ui.nedit = null; $('ov-notes').innerHTML = ''; const y0 = scrollY; run('ov'); scrollTo(0, y0); } return; }
   if (e.target.closest('[data-nall]')) { const today = todayStr(); const up = S.notes.filter((n) => n.repeat !== 'none' || n.date >= today); if (!up.length) { alert('Không có lịch sắp tới.'); return; } if (confirm(`Đưa ${up.length} lịch sắp tới sang Lịch iPhone?`)) toIphone(up.map((n) => n.repeat === 'none' ? n : { ...n, date: n.date < today ? today : n.date })); return; }
+  const dp = e.target.closest('[data-dp]');
+  if (dp) { S.ui.dp = dp.dataset.dp; if (dp.dataset.dp === 'pick') { $('d').hidden = false; try { $('d').showPicker(); } catch {} } dpSync(); save(); return; }
   const cs = e.target.closest('[data-cs]');
   if (cs) { const sel = $(cs.dataset.cs); sel.value = cs.dataset.v; S.ui[sel.id] = sel.value; chipSel(sel); if (sel.id === 'h-rel') hopLabels(); sel.dispatchEvent(new Event('change', { bubbles: true })); save(); return; }
   const ppm = e.target.closest('[data-ppm]');
@@ -1349,7 +1377,7 @@ document.addEventListener('click', (e) => {
   const md = e.target.closest('[data-mode]');
   if (md) { S.ui.q.day.mode = md.dataset.mode; S.ui.tile.day = ''; run('day'); return; }
   const go = e.target.closest('[data-goto]');
-  if (go) { const inCal = !!go.closest('#mcal'); $('d').value = go.dataset.goto; S.ui.q.day.date = go.dataset.goto; S.ui.q.day.mode = 'ngay'; S.ui.q.day.time = go.dataset.goto === todayStr() ? nowTime() : '09:00'; $('c-time').value = S.ui.q.day.time; S.ui['c-time'] = S.ui.q.day.time; if (!inCal) S.ui.tile.day = 'tong'; if (inCal && S.ui.calAct) { $('c-act').value = S.ui.calAct; S.ui.tile.day = 'viec'; } run('day'); if (inCal && S.ui.calAct) setTimeout(() => $('x-chon').scrollIntoView({ block: 'start' }), 0); if (!inCal) show('day-res'); return; }
+  if (go) { const inCal = !!go.closest('#mcal'); $('d').value = go.dataset.goto; S.ui.dp = go.dataset.goto === todayStr() ? 'today' : 'pick'; dpSync(); S.ui.q.day.date = go.dataset.goto; S.ui.q.day.mode = 'ngay'; S.ui.q.day.time = go.dataset.goto === todayStr() ? nowTime() : '09:00'; $('c-time').value = S.ui.q.day.time; S.ui['c-time'] = S.ui.q.day.time; if (!inCal) S.ui.tile.day = 'tong'; if (inCal && S.ui.calAct) { $('c-act').value = S.ui.calAct; S.ui.tile.day = 'viec'; } run('day'); if (inCal && S.ui.calAct) setTimeout(() => $('x-chon').scrollIntoView({ block: 'start' }), 0); if (!inCal) show('day-res'); return; }
   const h = e.target.closest('#gio button[data-h]');
   if (h) {
     selHour.h = +h.dataset.h;
@@ -1391,10 +1419,11 @@ document.addEventListener('submit', (e) => {
   if (old) Object.assign(old, n); else S.notes.push(n);
   S.ui.nIp = $('nf-ip').checked;
   const send = $('nf-ip').checked;
-  S.ui.nedit = null; $('ov-notes').innerHTML = ''; run('ov');
+  S.ui.nedit = null; $('ov-notes').innerHTML = ''; { const y0 = scrollY; run('ov'); scrollTo(0, y0); }
   if (send) toIphone([n.repeat === 'none' ? n : { ...n, date: ed.date }]);
 });
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'd') { S.ui.dp = 'pick'; dpSync(); save(); }
   if (e.target.id === 'nf-cd') $('nf-h').disabled = e.target.checked;
   if (e.target.id === 'nf-v' && S.ui.nedit) nHint(S.ui.nedit.date);
 });
@@ -1796,6 +1825,11 @@ input[type=time],input[type=date]{min-height:44px;line-height:1.4}
 @media(max-width:360px){.dsb{gap:8px;padding:10px 10px 6px}.dsd,.dsl{padding:5px 7px}.dsd b{font-size:24px}.dsl b{font-size:18px}.dss b{font-size:16px}}
 .dhero{display:block!important}.dhero>.sheet,.dhero>.dcard{display:none!important}
 .nmini{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}.np{font-size:12.5px;font-weight:700;border-radius:8px;padding:2px 8px}.np.g{background:#e3f1e9;color:#155c43}.np.r{background:#f8e3e0;color:#9a2a1c}.np.b{background:#e6eef8;color:#1F4F86}
+.dpick{display:flex;flex-direction:column;gap:7px}
+.dpc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dpc button{min-height:40px;border-radius:10px;font-size:14px;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;white-space:nowrap;padding:4px 2px}
+.dpc button[aria-pressed=true]{background:#1c2940;color:#fff;border-color:#1c2940}
+.dpv{display:flex;flex-direction:column;gap:2px;background:var(--goldsoft);border-radius:10px;padding:8px 12px}.dpv b{font-size:15px}.dpv span{font-size:13px;color:#1F5FA8;font-weight:700}
 /* ===== Ghi công ===== */
 .credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */

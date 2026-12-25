@@ -1,5 +1,5 @@
 // Ưu tiên lấy bản mới trên mạng; chỉ dùng bản lưu sẵn khi không có mạng. Đổi VERSION mỗi lần cập nhật.
-const VERSION = 'ptp-v38';
+const VERSION = 'ptp-v39';
 const FILES = ['./', './index.html', './core.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => Promise.all(FILES.map((f) => fetch(f, { cache: 'reload' }).then((r) => r.ok && c.put(f, r)).catch(() => {})))));
