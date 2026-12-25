@@ -377,7 +377,7 @@ svg text{font-family:inherit}
 
 <section class="view band" id="v-gieo-que"><div class="wrap">
   <h2>Thần học</h2>
-  <div class="ttseg" role="group" aria-label="Chọn môn"><button type="button" data-tt="que" aria-pressed="true">🎲 Gieo quẻ</button><button type="button" data-tt="tuong" aria-pressed="false">👤 Xem tướng</button></div>
+  <div class="ttseg" role="group" aria-label="Chọn môn"><button type="button" data-tt="que" aria-pressed="true">🎲 Gieo quẻ</button><button type="button" data-tt="tuong" aria-pressed="false">👤 Xem tướng</button><button type="button" data-tt="tay" aria-pressed="false">✋ Xem tay</button></div>
   <div id="tt-que">
   <form class="qform" id="f-gq">
     <div class="pp" id="gq"></div>
@@ -426,18 +426,51 @@ svg text{font-family:inherit}
       <p class="note">Tham khảo văn hoá theo tướng thư cổ, không có cơ sở khoa học. Chưa xét: tai, nốt ruồi, khí sắc, dáng người, giọng nói.</p>
     </div>
   </div>
+  <div id="tt-tay" hidden>
+    <form class="qform" id="f-xy" onsubmit="return false">
+      <div class="pp" id="xy"></div>
+      <div class="full"><span class="xtl" id="xyh-l">Xem tay nào (nam tả nữ hữu)</span><div class="xyh" role="group" aria-labelledby="xyh-l"><button type="button" data-xyh="trai">✋ Tay trái</button><button type="button" data-xyh="phai">Tay phải 🤚</button></div></div>
+      <div class="full xtc"><span class="xtl">Chụp lòng bàn tay</span>
+        <button type="button" class="xtb main" data-camh="environment"><i aria-hidden="true">📷</i><span>Camera sau<small>Chụp tay người khác, hoặc nhờ người chụp</small></span></button>
+        <label class="xtb"><i aria-hidden="true">🖼️</i><span>Chọn ảnh có sẵn<small>Ảnh chụp thẳng lòng bàn tay</small></span><input type="file" accept="image/*" id="xy-file" class="vh"></label>
+        <button type="button" class="xtb" data-xyman><i aria-hidden="true">✍️</i><span>Tự chọn, không cần ảnh<small>Nhìn trực tiếp tay rồi chọn</small></span></button>
+      </div>
+      <p class="fmsg full" id="xy-msg" role="alert"></p>
+      <p class="full xttip"><b>Chụp sao cho rõ chỉ tay:</b> xoè phẳng tay, đủ năm ngón trong khung, ánh sáng chiếu xiên từ một bên, không bật đèn flash.</p>
+      <p class="full note">Ảnh chỉ xử lý trên máy, không lưu, không gửi đi.</p>
+      <div class="full" id="xy-saved"></div>
+    </form>
+    <div id="xy-chk" hidden>
+      <div class="xtimg xyimg" id="xy-img"><canvas id="xy-cv" aria-label="Ảnh bàn tay và các điểm đã dò"></canvas><button type="button" class="xyzoom" id="xy-zoom">Phóng to</button></div>
+      <p class="xtst" id="xy-st" role="status"></p>
+      <h3 class="xyh3">App đo được (bấm để sửa)</h3>
+      <div class="xtrows" id="xy-meas"></div>
+      <h3 class="xyh3">Chọn hình giống tay nhất</h3>
+      <div id="xy-lines"></div>
+      <p class="fmsg" id="xy-miss" role="alert"></p>
+      <div class="go xtgo"><button type="button" id="xy-go">Xem tay</button><button type="button" class="ghost" id="xy-again">Chụp lại</button></div>
+    </div>
+    <div id="xy-res" hidden>
+      <div class="gqsum" id="xy-sum"></div>
+      <p class="note tip">Bấm vào từng ô để xem giải thích chi tiết.</p>
+      <div class="tiles" id="xy-tiles"></div>
+      <div id="xy-panels"><div id="xy-dyn"></div></div>
+      <div class="go xtgo"><button type="button" id="xy-save">Lưu vào danh bạ</button><button type="button" class="ghost" id="xy-new">Xem người khác</button></div>
+      <p class="note">Sinh đạo nói về sức sống, nếp sống, không cho biết tuổi thọ. Tham khảo văn hoá, không có cơ sở khoa học.</p>
+    </div>
+  </div>
 </div></section>
 </main>
 <div id="xt-cam" class="xtcam" hidden role="dialog" aria-modal="true" aria-label="Chụp khuôn mặt">
   <div class="xch"><button type="button" id="xc-x">Huỷ</button><b id="xc-t">Camera sau</b><button type="button" id="xc-flip" aria-label="Đổi camera trước, sau">🔄 Đổi</button></div>
-  <div class="xcv" id="xc-live"><video id="xc-v" playsinline muted autoplay></video><svg class="xco" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="50" cy="48" rx="25" ry="33"/></svg>
+  <div class="xcv" id="xc-live"><video id="xc-v" playsinline muted autoplay></video><svg class="xco xco-f" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="50" cy="48" rx="25" ry="33"/></svg><svg class="xco xco-h" viewBox="0 0 60 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M14 44 V22 a3 3 0 0 1 6 0 V36 V14 a3 3 0 0 1 6 0 V35 V12 a3 3 0 0 1 6 0 V35 V16 a3 3 0 0 1 6 0 V40 L44 33 a3 3 0 0 1 5 3 L41 56 Q38 74 26 74 Q14 74 14 60 Z"/></svg><span class="xchint" id="xc-hint"></span>
     <div class="xchk" id="xc-chk" aria-live="polite"></div></div>
   <div class="xcerr" id="xc-err" hidden><p id="xc-why"></p><label class="xtb main"><i aria-hidden="true">📷</i><span>Mở app Camera</span><input type="file" accept="image/*" capture="environment" id="xc-file" class="vh"></label></div>
   <div class="xcb"><label class="xca"><input type="checkbox" id="xc-auto"> Tự chụp khi chuẩn</label><button type="button" id="xc-shot" aria-label="Chụp ảnh"></button><span class="xcs"></span></div>
 </div>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 41 (25/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 42 (25/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
@@ -445,6 +478,7 @@ svg text{font-family:inherit}
     <li><b>Hướng nhà:</b> Bát Trạch (cung phi, Đông/Tây tứ mệnh) và Huyền Không phi tinh theo các quy tắc truyền thống.</li>
     <li><b>Gieo quẻ:</b> cách lập quẻ theo Mai Hoa Dịch Số (Thiệu Khang Tiết) và Tiểu Lục Nhâm (quẻ Khổng Minh); tên 64 quẻ theo Kinh Dịch. Lời giải do app tự biên soạn.</li>
     <li><b>Xem tướng:</b> dò điểm khuôn mặt bằng MediaPipe Face Landmarker của Google (giấy phép Apache 2.0), chạy trên máy, ảnh không gửi đi; cách xem theo Ma Y Thần Tướng, Liễu Trang Thần Tướng. Lời giải do app tự viết.</li>
+    <li><b>Xem tay:</b> dò điểm bàn tay bằng MediaPipe Hand Landmarker của Google (giấy phép Apache 2.0), chạy trên máy; cách xem theo sách xem tay của Cheiro (bản cổ, hết bản quyền) và tướng thư phương Đông. Lời giải do app tự viết.</li>
     <li><b>Sao hạn, bát hạn:</b> bảng Cửu Diệu, Bát hạn theo tuổi mụ, ngày dâng sao và thần Tam Tai theo lịch dân gian Việt Nam, đối chiếu nhiều trang tra cứu sao hạn phổ biến. Lời giải, lời khuyên do app tự viết.</li>
     <li><b>Ngày nghỉ lễ:</b> theo Bộ luật Lao động và thông báo lịch nghỉ của Bộ Nội vụ.</li>
     <li><b>Phông chữ:</b> Be Vietnam Pro và Noto Serif (Google Fonts, giấy phép SIL Open Font License).</li>
@@ -488,9 +522,9 @@ function toProfile(x) {
 const desc = (x) => `${x.gender === 'nam' ? 'Nam' : 'Nữ'}, ${x.birth ? 'sinh ' + fmtDate(x.birth) + (x.time ? ' lúc ' + x.time : '') : 'năm sinh ' + x.year}`;
 
 // ---- ô chọn người dùng chung: nhập trực tiếp hoặc chọn người đã lưu ----
-const PP_LABEL = { dn: 'Người xem', pr: 'Người cần xem', hn: 'Tính theo tuổi', h1: 'Người thứ nhất', h2: 'Người thứ hai', gq: 'Người cần xem', xt: 'Xem tướng cho' };
+const PP_LABEL = { xy: 'Xem tay cho', dn: 'Người xem', pr: 'Người cần xem', hn: 'Tính theo tuổi', h1: 'Người thứ nhất', h2: 'Người thứ hai', gq: 'Người cần xem', xt: 'Xem tướng cho' };
 let dbEdit = '';
-const PP_KEYS = ['dn', 'pr', 'hn', 'h1', 'h2', 'gq', 'xt'];
+const PP_KEYS = ['dn', 'pr', 'hn', 'h1', 'h2', 'gq', 'xt', 'xy'];
 const DAY_OPTS = '<option value="">—</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
 const MON_OPTS = '<option value="">—</option>' + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Tháng ${i + 1}</option>`).join('');
 /** Ghép năm + ngày + tháng (dương lịch) thành yyyy-mm-dd; '' nếu chưa đủ; lỗi nếu ngày không tồn tại. */
@@ -594,7 +628,7 @@ function tiles(tab, list) {
   syncSheet();
 }
 /** Khung chi tiết hiện dạng tấm trượt (điện thoại) / ngăn bên phải (máy tính). */
-function curTab() { return { 'tong-quan': 'ov', 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop', 'gieo-que': S.ui.tt === 'tuong' ? 'xt' : 'gq' }[location.hash.slice(1) || 'tong-quan']; }
+function curTab() { return { 'tong-quan': 'ov', 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop', 'gieo-que': S.ui.tt === 'tuong' ? 'xt' : S.ui.tt === 'tay' ? 'xy' : 'gq' }[location.hash.slice(1) || 'tong-quan']; }
 function syncSheet() { const t = curTab(); document.body.classList.toggle('sheet-open', !!(t && S.ui.tile[t])); }
 function closeSheet() {
   const tab = curTab(); if (!tab || !S.ui.tile[tab]) return;
@@ -1269,16 +1303,21 @@ function renderGieoQue() {
 const MP_VER = '0.10.3';
 const MP_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`;
 const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
-let lmP = null;
-function getLm() {
-  if (window.__xtLm) return Promise.resolve(window.__xtLm); // dùng khi kiểm thử
-  if (!lmP) lmP = (async () => {
-    const m = await import(MP_URL), V = m.FaceLandmarker ? m : m.default;
-    const fs = await V.FilesetResolver.forVisionTasks(MP_URL + '/wasm');
-    return V.FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: MP_MODEL, delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 1 });
-  })().catch((e) => { lmP = null; throw e; });
-  return lmP;
+const MP_MODELS = { face: MP_MODEL, hand: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task' };
+let mpBaseP = null; const detP = {};
+function mpBase() {
+  if (!mpBaseP) mpBaseP = (async () => { const m = await import(MP_URL), V = m.FaceLandmarker ? m : m.default; return { V, fs: await V.FilesetResolver.forVisionTasks(MP_URL + '/wasm') }; })().catch((e) => { mpBaseP = null; throw e; });
+  return mpBaseP;
 }
+/** Bộ dò 'face' (478 điểm mặt) hoặc 'hand' (21 điểm bàn tay); tải lần đầu khi cần. */
+function getDet(kind) {
+  const mock = kind === 'hand' ? window.__xyLm : window.__xtLm; if (mock) return Promise.resolve(mock); // dùng khi kiểm thử
+  if (!detP[kind]) detP[kind] = mpBase().then(({ V, fs }) => kind === 'hand'
+    ? V.HandLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: MP_MODELS.hand, delegate: 'CPU' }, runningMode: 'IMAGE', numHands: 1 })
+    : V.FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: MP_MODELS.face, delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 1 })).catch((e) => { detP[kind] = null; throw e; });
+  return detP[kind];
+}
+const getLm = () => getDet('face');
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 
 const HANH_F = { kim: 'Kim', moc: 'Mộc', thuy: 'Thuỷ', hoa: 'Hoả', tho: 'Thổ' };
@@ -1382,11 +1421,21 @@ function xtShow(step) {
   $('f-xt').hidden = step !== 'pick'; $('xt-chk').hidden = step !== 'chk'; $('xt-res').hidden = step !== 'res';
   if (step === 'pick') xtSaved();
 }
+/** So hành của hình mặt/bàn tay (F) với hành mệnh nạp âm (M). */
+function hopHanh(F, M, w) {
+  const sinhM = Object.keys(H_SINH).find((h) => H_SINH[h] === M);
+  return F === M ? { tone: 'tot', ten: `${w.ten} hợp mệnh`, tv: `${F} gặp ${M}: hợp`, y: `${w.hinh} ${F} trùng mệnh ${M}: ${w.nho} và mệnh cùng một khí, tính cách và vận số thuận nhau.`, nen: `Dùng thêm màu, vật hợp hành ${M} để giữ cái thuận này.` }
+    : H_SINH[F] === M ? { tone: 'tot', ten: `${w.ten} sinh mệnh`, tv: `${F} sinh ${M}: tốt`, y: `${F} sinh ${M}: ${w.vat} nâng đỡ bản mệnh, làm việc gì cũng dễ có người giúp, có trợ lực.`, nen: 'Mạnh dạn theo đuổi việc mình chọn.' }
+    : H_SINH[M] === F ? { tone: 'kha', ten: `Mệnh sinh ${w.nho}`, tv: `${M} sinh ${F}: hài hoà`, y: `${M} sinh ${F}: mệnh nuôi ${w.nho}, hài hoà nhưng hay phải lo cho người khác, dễ hao sức.`, nen: 'Biết giữ sức, không ôm hết việc của người khác.' }
+    : H_KHAC[M] === F ? { tone: 'kha', ten: `Mệnh khắc ${w.nho}`, tv: `${M} khắc ${F}: có bản lĩnh`, y: `${M} khắc ${F}: bản mệnh chế ngự được ${w.nho}, có bản lĩnh nhưng dễ tự gò mình, ít khi nghỉ ngơi.`, nen: 'Sống thoải mái hơn, cho mình thời gian nghỉ.' }
+    : { tone: 'trung', ten: `${w.ten} khắc mệnh`, tv: `${F} khắc ${M}: nên lưu ý`, y: `${F} khắc ${M}: nên lưu ý giữ cân bằng cảm xúc, làm việc từ tốn, tránh nóng vội.`, nen: `Dùng màu sắc, đồ vật thuộc hành ${M} hoặc hành sinh cho ${M} (${sinhM}) để điều hoà.` };
+}
 function ttMode(m) {
-  S.ui.tt = m === 'tuong' ? 'tuong' : 'que';
+  S.ui.tt = ['tuong', 'tay'].includes(m) ? m : 'que';
   for (const b of document.querySelectorAll('[data-tt]')) b.setAttribute('aria-pressed', String(b.dataset.tt === S.ui.tt));
-  $('tt-que').hidden = S.ui.tt !== 'que'; $('tt-tuong').hidden = S.ui.tt !== 'tuong';
+  $('tt-que').hidden = S.ui.tt !== 'que'; $('tt-tuong').hidden = S.ui.tt !== 'tuong'; $('tt-tay').hidden = S.ui.tt !== 'tay';
   if (S.ui.tt === 'tuong') xtShow(S.ui.xtStep === 'res' && S.ui.q.xt?.done ? 'res' : 'pick');
+  if (S.ui.tt === 'tay') xyShow(S.ui.xyStep === 'res' && S.ui.q.xy?.done ? 'res' : 'pick');
   syncSheet();
 }
 function xtSaved() {
@@ -1447,6 +1496,16 @@ async function xtAnalyze(src) {
   const bad = Math.abs(r.m.yaw) > 0.1 || Math.abs(r.m.roll) > 8;
   st.textContent = bad ? 'Mặt trong ảnh hơi nghiêng hoặc xoay, số đo kém chính xác. Nên chụp lại nhìn thẳng.' : 'Đã dò được khuôn mặt. Xem lại từng đặc điểm, sai thì bấm để sửa.';
 }
+/** Mở file ảnh thành canvas (tối đa 1280px). */
+async function fileCanvas(file) {
+  const url = URL.createObjectURL(file), img = new Image();
+  try {
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+    const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c;
+  } finally { URL.revokeObjectURL(url); }
+}
 async function xtFromFile(file) {
   if (!file) return;
   const url = URL.createObjectURL(file), img = new Image();
@@ -1462,16 +1521,18 @@ async function xtFromFile(file) {
 
 // ---- camera trong app: khung ngắm, kiểm tra trực tiếp, tự chụp khi chuẩn ----
 const cam = { stream: null, facing: 'environment', timer: 0, ok: 0, busy: false, lm: null, lmErr: false };
-async function camOpen(facing) {
-  if (!(xtPend = xtPerson())) return;
-  cam.facing = facing; cam.ok = 0; cam.lmErr = false;
+async function camOpen(facing, mode = 'face') {
+  if (mode === 'hand') { if (!(xyPend = xyPerson())) return; } else if (!(xtPend = xtPerson())) return;
+  cam.facing = facing; cam.ok = 0; cam.lmErr = false; cam.mode = mode; cam.lm = null;
+  $('xt-cam').classList.toggle('hand', mode === 'hand'); $('xt-cam').classList.toggle('phai', mode === 'hand' && xyPend.hand === 'phai'); $('xt-cam').setAttribute('aria-label', mode === 'hand' ? 'Chụp lòng bàn tay' : 'Chụp khuôn mặt');
+  $('xc-hint').textContent = mode === 'hand' ? `Tay ${xyPend.hand === 'trai' ? 'trái' : 'phải'} · lòng bàn tay hướng vào máy` : '';
   $('xc-t').textContent = facing === 'user' ? 'Camera trước' : 'Camera sau';
   $('xt-cam').hidden = false; document.body.classList.add('camon');
   $('xc-err').hidden = true; $('xc-live').hidden = false; $('xc-auto').checked = !!S.ui.xtAuto;
   $('xc-file').setAttribute('capture', facing);
   if (!navigator.mediaDevices?.getUserMedia) { camFail('Trình duyệt này không mở được camera trong app.'); return; }
   try { await camStart(); } catch (e) { camFail(e && e.name === 'NotAllowedError' ? 'Camera chưa được cho phép.' : 'Không mở được camera trong app.'); return; }
-  getLm().then((l) => { cam.lm = l; }).catch(() => { cam.lmErr = true; });
+  getDet(mode).then((l) => { if (cam.mode === mode) cam.lm = l; }).catch(() => { cam.lmErr = true; });
   clearInterval(cam.timer); cam.timer = setInterval(camTick, 350);
 }
 async function camStart() {
@@ -1501,6 +1562,7 @@ function camTick() {
     const g = camSmall.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0, 32, 32);
     const d = g.getImageData(0, 0, 32, 32).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
     const lum = s / 1024, items = [];
+    if (cam.mode === 'hand') { camTickHand(v, lum); return; }
     let face = null;
     if (cam.lm) { try { face = cam.lm.detect(v)?.faceLandmarks?.[0] || null; } catch {} }
     if (!cam.lm) items.push([cam.lmErr ? 'w' : 'p', cam.lmErr ? 'Không tải được bộ dò mặt, vẫn chụp được' : 'Đang tải bộ dò khuôn mặt…']);
@@ -1515,19 +1577,22 @@ function camTick() {
       else if (Math.abs(p.cx - 0.5) > 0.18 || Math.abs(p.cy - 0.48) > 0.2) items.push(['w', 'Đưa mặt vào giữa khung']);
       else items.push(['ok', 'Mặt thẳng, vừa khung']);
     }
-    const allOk = !!face && items.every((x) => x[0] === 'ok');
-    $('xc-chk').innerHTML = items.map(([t, s2]) => `<span class="${t}">${t === 'ok' ? '✓' : t === 'p' ? '⏳' : '⚠'} ${esc(s2)}</span>`).join('');
-    $('xc-shot').classList.toggle('ready', allOk); $('xt-cam').classList.toggle('ready', allOk);
-    cam.ok = allOk ? cam.ok + 1 : 0;
-    if (allOk && $('xc-auto').checked && cam.ok >= 4) camShot();
+    camShow(items, !!face);
   } finally { cam.busy = false; }
+}
+function camShow(items, found) {
+  const allOk = found && items.every((x) => x[0] === 'ok');
+  $('xc-chk').innerHTML = items.map(([t, s2]) => `<span class="${t}">${t === 'ok' ? '✓' : t === 'p' ? '⏳' : '⚠'} ${esc(s2)}</span>`).join('');
+  $('xc-shot').classList.toggle('ready', allOk); $('xt-cam').classList.toggle('ready', allOk);
+  cam.ok = allOk ? cam.ok + 1 : 0;
+  if (allOk && $('xc-auto').checked && cam.ok >= 4) camShot();
 }
 function camShot() {
   const v = $('xc-v'); if (!v.videoWidth) return;
   const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
   c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
   c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-  camStop(); xtAnalyze(c);
+  camStop(); if (cam.mode === 'hand') xyAnalyze(c); else xtAnalyze(c);
 }
 
 // ---- kết quả ----
@@ -1535,11 +1600,7 @@ function renderXemTuong() {
   const q = S.ui.q.xt; if (!q || !q.done) return;
   const me = toProfile(q.person), ten = q.person.name || who(q.person), f = q.feats, O = (k) => XT[k].o[f[k]] || XT[k].o[XT_DEF[k]];
   const F = HANH_F[f.mat], M = normHanh(me.hanhNapAm);
-  const hop = F === M ? { tone: 'tot', ten: 'Tướng hợp mệnh', tv: `${F} gặp ${M}: hợp`, y: `Mặt hình ${F} trùng mệnh ${M}: tướng và mệnh cùng một khí, tính cách và vận số thuận nhau.`, nen: `Dùng thêm màu, vật hợp hành ${M} để giữ cái thuận này.` }
-    : H_SINH[F] === M ? { tone: 'tot', ten: 'Tướng sinh mệnh', tv: `${F} sinh ${M}: tốt`, y: `${F} sinh ${M}: dáng mặt nâng đỡ bản mệnh, làm việc gì cũng dễ có người giúp, có trợ lực.`, nen: 'Mạnh dạn theo đuổi việc mình chọn.' }
-    : H_SINH[M] === F ? { tone: 'kha', ten: 'Mệnh sinh tướng', tv: `${M} sinh ${F}: hài hoà`, y: `${M} sinh ${F}: mệnh nuôi tướng, hài hoà nhưng hay phải lo cho người khác, dễ hao sức.`, nen: 'Biết giữ sức, không ôm hết việc của người khác.' }
-    : H_KHAC[M] === F ? { tone: 'kha', ten: 'Mệnh khắc tướng', tv: `${M} khắc ${F}: có bản lĩnh`, y: `${M} khắc ${F}: bản mệnh chế ngự được tướng, có bản lĩnh nhưng dễ tự gò mình, ít khi nghỉ ngơi.`, nen: 'Sống thoải mái hơn, cho mình thời gian nghỉ.' }
-    : { tone: 'trung', ten: 'Tướng khắc mệnh', tv: `${F} khắc ${M}: nên lưu ý`, y: `${F} khắc ${M}: theo tướng học nên lưu ý giữ cân bằng cảm xúc, làm việc từ tốn, tránh nóng vội.`, nen: `Dùng màu sắc, đồ vật thuộc hành ${M} hoặc hành sinh cho ${M} (${Object.keys(H_SINH).find((h) => H_SINH[h] === M)}) để điều hoà.` };
+  const hop = hopHanh(F, M, { hinh: 'Mặt hình', vat: 'dáng mặt', ten: 'Tướng', nho: 'tướng' });
   const DINH_H = { can: 'tam đình khá cân', thuong: 'thượng đình trội', trung: 'trung đình trội', ha: 'hạ đình trội' };
   const N = { tot: 2, kha: 1, trung: 0 };
   const sc = (XT_KEYS.reduce((a, k) => a + N[O(k).tone], 0) + 2 * N[hop.tone]) / (XT_KEYS.length + 2);
@@ -1598,12 +1659,251 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'xc-auto') { S.ui.xtAuto = e.target.checked; cam.ok = 0; save(); }
   if (e.target.id === 'xt-file' || e.target.id === 'xc-file') {
     const file = e.target.files?.[0]; e.target.value = '';
-    if (e.target.id === 'xc-file') camStop();
+    if (e.target.id === 'xc-file') { camStop(); if (cam.mode === 'hand') { xyFromFile(file); return; } }
     else if (!(xtPend = xtPerson())) return;
     xtFromFile(file);
   }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && cam.stream) camStop(); });
+
+// =================== XEM TAY (trong tab Thần học) ===================
+// Bộ dò bàn tay của MediaPipe cho 21 điểm (khớp ngón, cổ tay): đo được hình bàn tay và tỉ lệ ngón.
+// Đường chỉ tay không dò được tự động, người xem tự chọn theo hình mẫu. Lời giải do app tự viết.
+const XY_M = {
+  hinh: { t: 'Hình bàn tay', o: {
+    kim: { ten: 'Vuông, ngón vừa · Kim', tv: 'Vuông · Kim', tone: 'tot', txt: 'Bàn tay vuông vức, ngón dài vừa phải, chắc. Tay hình Kim: người thực tế, làm có kế hoạch, giữ chữ tín, quyết đoán.', nen: 'Hợp quản lý, tài chính, kỹ thuật. Nên linh hoạt hơn khi hoàn cảnh thay đổi.' },
+    moc: { ten: 'Dài, ngón dài · Mộc', tv: 'Dài · Mộc', tone: 'tot', txt: 'Bàn tay dài, ngón dài, khớp rõ. Tay hình Mộc: người ham hiểu biết, suy nghĩ sâu, có lý tưởng.', nen: 'Hợp nghiên cứu, dạy học, viết lách. Nên biến ý tưởng thành việc làm cụ thể.' },
+    thuy: { ten: 'Dài, ngón thon · Thuỷ', tv: 'Thon · Thuỷ', tone: 'tot', txt: 'Bàn tay dài, ngón thon mềm. Tay hình Thuỷ: người tinh tế, nhạy cảm, giàu trí tưởng tượng, khéo giao tiếp.', nen: 'Hợp nghệ thuật, chăm sóc, tư vấn. Nên giữ vững chủ kiến.' },
+    hoa: { ten: 'Bàn dài, ngón ngắn · Hoả', tv: 'Ngón ngắn · Hoả', tone: 'kha', txt: 'Lòng bàn tay dài, ngón ngắn hơn. Tay hình Hoả: người nhiệt huyết, hành động nhanh, thích dẫn dắt.', nen: 'Hợp kinh doanh, khởi nghiệp. Nên kiên nhẫn, nghe thêm ý kiến trước khi làm.' },
+    tho: { ten: 'Vuông dày, ngón ngắn · Thổ', tv: 'Dày · Thổ', tone: 'tot', txt: 'Bàn tay vuông, dày, ngón ngắn chắc. Tay hình Thổ: người chăm chỉ, thật thà, bền bỉ, đáng tin.', nen: 'Hợp việc cần bền bỉ, nhà đất, sản xuất. Nên cởi mở với cái mới.' } } },
+  ngon: { t: 'Ngón tay', o: {
+    dai: { ten: 'Dài', tv: 'Dài: tỉ mỉ', tone: 'tot', txt: 'Ngón tay dài so với bàn tay: người tỉ mỉ, kỹ lưỡng, thích tìm hiểu đến nơi đến chốn.', nen: 'Khi cần quyết nhanh thì đừng sa vào tiểu tiết.' },
+    vua: { ten: 'Dài vừa', tv: 'Vừa: cân bằng', tone: 'tot', txt: 'Ngón tay cân đối với bàn tay: cân bằng giữa suy nghĩ và hành động.', nen: 'Giữ nhịp làm việc đều đặn như hiện nay.' },
+    ngan: { ten: 'Ngắn', tv: 'Ngắn: nhanh nhạy', tone: 'kha', txt: 'Ngón tay ngắn so với bàn tay: người nhìn bao quát, quyết nhanh, làm nhanh.', nen: 'Việc quan trọng nên soát lại chi tiết.' } } },
+  tro: { t: 'Ngón trỏ / áp út', o: {
+    tro: { ten: 'Ngón trỏ dài hơn', tv: 'Trỏ dài: tự tin', tone: 'tot', txt: 'Ngón trỏ dài hơn ngón áp út: sách xem tay cho là người tự tin, thích làm chủ, có tham vọng.', nen: '' },
+    bang: { ten: 'Gần bằng nhau', tv: 'Bằng: hài hoà', tone: 'tot', txt: 'Ngón trỏ và áp út gần bằng nhau: người hài hoà, biết giữ hoà khí.', nen: '' },
+    apu: { ten: 'Áp út dài hơn', tv: 'Áp út dài: dám làm', tone: 'tot', txt: 'Ngón áp út dài hơn ngón trỏ: người dám nghĩ dám làm, có khiếu thẩm mỹ, thích thử thách.', nen: '' } } },
+};
+const XY_MK = ['hinh', 'ngon', 'tro'];
+const XY_MDEF = { hinh: 'kim', ngon: 'vua', tro: 'bang' };
+/** Đường chỉ tay: hình mẫu (path SVG trên lòng bàn tay vẽ sẵn) + lời giải. need: bắt buộc chọn. */
+const XY_L = {
+  sinh: { t: 'Sinh đạo', s: 'vòng quanh gò ngón cái', need: 1, o: {
+    dai: { ten: 'Dài, rõ', d: 'M19 37 Q13 48 21 63', tv: 'Dài rõ: sức bền tốt', tone: 'tot', txt: 'Sinh đạo dài, rõ, vòng rộng quanh gò ngón cái: sức sống dồi dào, bền bỉ, nhiệt tình.', nen: 'Giữ sức khoẻ bằng nếp sống điều độ.' },
+    ngan: { ten: 'Ngắn', d: 'M19 37 Q14 43 15 48', tv: 'Ngắn: sống tự lập', tone: 'kha', txt: 'Sinh đạo ngắn: sách xem tay hiện đại cho là người độc lập, tự quyết, không thích bị ràng buộc. Đường này không cho biết tuổi thọ.', nen: 'Giữ nếp sống điều độ, ngủ đủ giấc.' },
+    dut: { ten: 'Đứt đoạn', d: 'M19 37 Q14 43 15 47 M16 52 Q17 59 21 63', tv: 'Đứt: có bước ngoặt', tone: 'kha', txt: 'Sinh đạo đứt đoạn: đời có những lần thay đổi lớn như đổi nghề, đổi chỗ ở. Không phải điềm xấu.', nen: 'Khi có thay đổi lớn, nên chuẩn bị kỹ.' },
+    nhanh: { ten: 'Có nhánh', d: 'M19 37 Q13 48 21 63 M16 50 L21 47', tv: 'Có nhánh: nhiều cơ hội', tone: 'tot', txt: 'Sinh đạo có nhánh nhỏ đi lên: thường được xem là dấu hiệu cố gắng được đền đáp, nhiều cơ hội mới.', nen: 'Mạnh dạn nắm cơ hội khi đến.' } } },
+  noi: { t: 'Chỉ tay nối liền', s: 'trí đạo và tâm đạo nhập một', o: {
+    khong: { ten: 'Không', d: 'M18 38 L36 44 M37 37 Q27 37 20 31' },
+    co: { ten: 'Có', d: 'M14 38 L38 38', tv: 'Có: ý chí mạnh', tone: 'tot', txt: 'Trí đạo và tâm đạo nhập thành một đường ngang (chỉ tay nối liền). Dân gian cho là người ý chí mạnh, tập trung cao, đã quyết thì làm đến cùng.', nen: 'Nên mềm mỏng hơn, biết lùi một bước khi cần.' } } },
+  tri: { t: 'Trí đạo', s: 'ngang giữa lòng bàn tay', need: 1, o: {
+    thang: { ten: 'Thẳng', d: 'M18 38 L36 44', tv: 'Thẳng: thực tế', tone: 'tot', txt: 'Trí đạo thẳng: suy nghĩ logic, thực tế, giỏi tính toán.', nen: 'Thỉnh thoảng thử cách làm mới.' },
+    cong: { ten: 'Cong xuống', d: 'M18 38 Q28 41 32 54', tv: 'Cong: giàu tưởng tượng', tone: 'tot', txt: 'Trí đạo cong xuống: giàu trí tưởng tượng, sáng tạo, hợp nghệ thuật.', nen: 'Ghi lại ý tưởng và làm từng bước.' },
+    ngan: { ten: 'Ngắn', d: 'M18 38 L27 41', tv: 'Ngắn: quyết nhanh', tone: 'kha', txt: 'Trí đạo ngắn: thích hành động hơn suy nghĩ lâu, quyết nhanh, nói thẳng.', nen: 'Việc lớn nên để qua một hôm rồi quyết.' },
+    che: { ten: 'Chẻ đôi', d: 'M18 38 L30 42 L36 41 M30 42 L35 48', tv: 'Chẻ đôi: linh hoạt', tone: 'tot', txt: 'Trí đạo chẻ đôi ở cuối (còn gọi là ngòi bút nhà văn): nhìn việc từ nhiều phía, linh hoạt, có khiếu viết, nói.', nen: 'Chọn một hướng chính để theo đến cùng.' } } },
+  tam: { t: 'Tâm đạo', s: 'dưới chân các ngón', need: 1, o: {
+    cong: { ten: 'Cong lên', d: 'M37 37 Q27 37 20 31', tv: 'Cong lên: ấm áp', tone: 'tot', txt: 'Tâm đạo cong lên phía ngón trỏ: tình cảm ấm áp, chủ động, quan tâm người khác.', nen: 'Nhớ dành thời gian cho bản thân.' },
+    thang: { ten: 'Thẳng', d: 'M37 37 L15 36', tv: 'Thẳng: điềm tĩnh', tone: 'tot', txt: 'Tâm đạo thẳng: tình cảm điềm tĩnh, lý trí, ít bộc lộ nhưng chung thuỷ.', nen: 'Nói ra sự quan tâm nhiều hơn.' },
+    ngan: { ten: 'Ngắn', d: 'M37 37 L28 37', tv: 'Ngắn: kín đáo', tone: 'kha', txt: 'Tâm đạo ngắn: kín đáo trong tình cảm, coi trọng tự do riêng.', nen: 'Dành thời gian cho người thân.' },
+    che: { ten: 'Chẻ ở đầu', d: 'M37 37 Q27 37 20 31 M24 35 L21 37', tv: 'Chẻ đầu: cân bằng', tone: 'tot', txt: 'Tâm đạo chẻ đôi ở đầu: cân bằng giữa lý trí và tình cảm, dễ hoà hợp.', nen: 'Giữ sự cân bằng này trong gia đình.' } } },
+  dm: { t: 'Định mệnh', s: 'dọc giữa lòng bàn tay', need: 1, o: {
+    ro: { ten: 'Rõ', d: 'M27 64 L26 37', tv: 'Rõ: hướng đi vững', tone: 'tot', txt: 'Đường định mệnh rõ: có mục tiêu rõ ràng, sự nghiệp ổn định.', nen: 'Giữ hướng đi đã chọn.' },
+    mo: { ten: 'Mờ, đứt', d: 'M27 64 L26.5 52 M26.4 48 L26 37', tv: 'Mờ: tự lập', tone: 'kha', txt: 'Định mệnh mờ hoặc đứt: sự nghiệp có lúc đổi hướng, thường tự mình tạo đường đi.', nen: 'Đặt mục tiêu rõ cho từng giai đoạn.' },
+    khong: { ten: 'Không có', d: '', tv: 'Không có: tự do', tone: 'kha', txt: 'Không thấy đường định mệnh: khá phổ biến. Người sống linh hoạt, không theo khuôn, tự quyết con đường của mình.', nen: 'Tự đặt mục tiêu dài hạn cho mình.' } } },
+  tl: { t: 'Tài lộc', s: 'dọc dưới ngón áp út', need: 1, o: {
+    ro: { ten: 'Rõ', d: 'M31 48 L31 37', tv: 'Rõ: có danh, có lộc', tone: 'tot', txt: 'Đường tài lộc (đường Mặt Trời) dưới ngón áp út rõ: dễ được ghi nhận, thành quả mang lại tiền bạc và tiếng tốt.', nen: 'Làm việc mình giỏi nhất, thành quả sẽ đến.' },
+    mo: { ten: 'Mờ, ngắn', d: 'M31 42 L31 37', tv: 'Mờ: lộc đến từ từ', tone: 'kha', txt: 'Tài lộc mờ hoặc ngắn: thành quả đến từ từ, tích luỹ dần, thường rõ hơn về trung niên.', nen: 'Kiên trì tích luỹ, tránh đầu tư liều.' },
+    khong: { ten: 'Không có', d: '', tv: 'Không có: tự gây dựng', tone: 'kha', txt: 'Không thấy đường tài lộc: nhiều người không có. Tiền bạc đến từ sự chăm chỉ và tích luỹ.', nen: 'Lập kế hoạch tiết kiệm đều đặn.' } } },
+  hn: { t: 'Hôn nhân', s: 'mép tay dưới ngón út', o: {
+    chua: { ten: 'Chưa xem', d: '', tv: 'Chưa xem', tone: 'none', txt: 'Đường hôn nhân nằm ở mép bàn tay dưới ngón út, ảnh chụp thẳng thường không thấy. Nên xem trực tiếp trên tay rồi chọn lại.', nen: '' },
+    mot: { ten: 'Một đường rõ', d: 'M36 41 L40 41', tv: 'Một đường rõ: tình sâu', tone: 'tot', txt: 'Một đường hôn nhân rõ: tình cảm sâu, coi trọng gia đình, một lòng.', nen: 'Vun đắp gia đình, đó là chỗ dựa lớn.' },
+    nhieu: { ten: 'Hai đường trở lên', d: 'M36 40 L40 40 M36.5 43 L40 43', tv: 'Nhiều đường: giàu tình cảm', tone: 'tot', txt: 'Nhiều đường hôn nhân: người giàu tình cảm, quý các mối quan hệ. Đường này không cho biết số lần kết hôn.', nen: 'Giữ sự rõ ràng trong các mối quan hệ.' },
+    mo: { ten: 'Mờ, khó thấy', d: 'M37 41 L40 41', ex: 'stroke-dasharray="1.5 1.2"', tv: 'Mờ: kín đáo', tone: 'kha', txt: 'Đường hôn nhân mờ: tình cảm kín đáo, ít bộc lộ.', nen: 'Chủ động chia sẻ với người thương.' } } },
+  m: { t: 'Chữ M', s: 'các đường ghép thành chữ M', o: {
+    khong: { ten: 'Không', d: '' },
+    co: { ten: 'Có', d: 'M20 31 Q27 37 37 37 M19 37 Q14 48 21 63 M18 38 L36 44 M27 64 L26 37', tv: 'Có chữ M: may mắn', tone: 'tot', txt: 'Có chữ M: sinh đạo, trí đạo, tâm đạo và định mệnh ghép thành chữ M. Dân gian coi là dấu hiệu tốt: người có trực giác, biết nắm cơ hội, thường khá giả về sau.', nen: 'Tin vào linh cảm nhưng vẫn tính toán kỹ.' } } },
+};
+const XY_LK = ['sinh', 'noi', 'tri', 'tam', 'dm', 'tl', 'hn', 'm'];
+const XY_LDEF = { noi: 'khong', hn: 'chua', m: 'khong' };
+const PALM_SVG = '<path d="M13 40 V22 a2.5 2.5 0 0 1 5 0 V34 V15 a2.5 2.5 0 0 1 5 0 V33 V13 a2.5 2.5 0 0 1 5 0 V33 V16 a2.5 2.5 0 0 1 5 0 V37 L40 32 a2.5 2.5 0 0 1 4.5 2.5 L37 52 Q35 66 25 66 Q13 66 13 55 Z" fill="#f3e6d8" stroke="#b9a48f" stroke-width=".9"/>';
+const palmIcon = (o) => `<svg viewBox="8 8 42 60" aria-hidden="true">${PALM_SVG}${o.d ? `<path d="${o.d}" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round" ${o.ex || ''}/>` : ''}</svg>`;
+
+let xyPend = null;
+function xyShow(step) {
+  S.ui.xyStep = step;
+  $('f-xy').hidden = step !== 'pick'; $('xy-chk').hidden = step !== 'chk'; $('xy-res').hidden = step !== 'res';
+  if (step === 'pick') { xySaved(); xyHandSync(); }
+}
+const xyCur = () => (ppMode('xy') === 'db' ? S.people.find((p) => p.id === S.ui['xy-who']) : null);
+/** Tay gợi ý: nam tay trái, nữ tay phải; người xem tự đổi thì giữ lựa chọn đó. */
+function xyHandSync() {
+  const g = xyCur()?.gender || $('xy-g')?.value || 'nam';
+  const h = S.ui.xyHandSet ? S.ui.xyHand : g === 'nu' ? 'phai' : 'trai';
+  S.ui.xyHand = h; const sug = g === 'nu' ? 'phai' : 'trai';
+  for (const b of document.querySelectorAll('[data-xyh]')) { b.setAttribute('aria-pressed', String(b.dataset.xyh === h)); b.innerHTML = (b.dataset.xyh === 'trai' ? '✋ Tay trái' : 'Tay phải 🤚') + (b.dataset.xyh === sug ? ' <small>gợi ý</small>' : ''); }
+}
+function xySaved() {
+  const x = xyCur();
+  $('xy-saved').innerHTML = x?.tay ? `<button type="button" class="ghost" data-xyold>Xem lại kết quả đã lưu của ${esc(x.name)} (${fmtDate(x.tay.date)})</button>` : '';
+}
+function xyPerson() {
+  const m = $('xy-msg'); m.textContent = '';
+  try { return { person: ppRead('xy'), hand: S.ui.xyHand || 'trai', lines: { ...XY_LDEF } }; } catch (err) { m.textContent = err.message; return null; }
+}
+function xyMeasRows(f, unsure) {
+  $('xy-meas').innerHTML = XY_MK.map((k) => `<label class="xtrw${unsure.includes(k) ? ' e' : ''}"><b>${esc(XY_M[k].t)}</b><select id="xy-f-${k}">${Object.entries(XY_M[k].o).map(([v, o]) => `<option value="${v}"${f[k] === v ? ' selected' : ''}>${esc(o.ten)}</option>`).join('')}</select></label>`).join('');
+}
+function xyLinesHtml() {
+  const L = xyPend.lines, noi = L.noi === 'co';
+  $('xy-lines').innerHTML = XY_LK.filter((k) => !(noi && (k === 'tri' || k === 'tam'))).map((k) => {
+    const g = XY_L[k], ops = Object.entries(g.o);
+    return `<div class="xyln${ops.length <= 2 ? ' yn' : ''}" id="xyl-${k}"><div class="xylt"><b>${esc(g.t)}</b><small>${esc(g.s)}</small></div><div class="xyops" role="radiogroup" aria-label="${esc(g.t)}">${ops.map(([v, o]) => `<button type="button" role="radio" class="xyop" data-xyl="${k}" data-v="${v}" aria-checked="${L[k] === v}">${palmIcon(o)}<span>${esc(o.ten)}</span></button>`).join('')}</div></div>`;
+  }).join('');
+}
+/** Đo hình bàn tay từ 21 điểm (toạ độ 0..1). */
+function xyMeasure(lm, W, H) {
+  const P = (i) => ({ x: lm[i].x * W, y: lm[i].y * H }), D = (i, j) => { const a = P(i), b = P(j); return Math.hypot(a.x - b.x, a.y - b.y); };
+  const seg = (a) => D(a, a + 1) + D(a + 1, a + 2) + D(a + 2, a + 3);
+  const pw = D(5, 17) * 1.2, pl = D(0, 9), r = pl / pw, fr = seg(9) / pl, ir = seg(5) / seg(13);
+  const sq = r < 1.15, ng = fr >= 0.88 ? 'dai' : fr < 0.76 ? 'ngan' : 'vua';
+  const f = { hinh: sq ? (ng === 'ngan' ? 'tho' : 'kim') : ng === 'ngan' ? 'hoa' : ng === 'dai' ? 'moc' : 'thuy', ngon: ng, tro: ir > 1.03 ? 'tro' : ir < 0.97 ? 'apu' : 'bang' };
+  const unsure = [];
+  if (Math.abs(r - 1.15) < 0.05 || Math.abs(fr - 0.88) < 0.03 || Math.abs(fr - 0.76) < 0.03) unsure.push('hinh');
+  if (Math.abs(fr - 0.88) < 0.03 || Math.abs(fr - 0.76) < 0.03) unsure.push('ngon');
+  if (Math.abs(ir - 1) < 0.045) unsure.push('tro');
+  const r2 = (x) => Math.round(x * 100) / 100;
+  return { f, unsure, m: { r: r2(r), fr: r2(fr), ir: r2(ir) } };
+}
+/** Kiểm tra tay: đúng tay và lòng bàn tay hướng vào máy chưa (ảnh không lật gương). */
+function xyPalmOk(lm, hand) {
+  const c = (lm[5].x - lm[0].x) * (lm[17].y - lm[0].y) - (lm[5].y - lm[0].y) * (lm[17].x - lm[0].x);
+  return hand === 'trai' ? c < 0 : c > 0;
+}
+const HAND_BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
+function xyDraw(src, lm) {
+  const cv = $('xy-cv'), W = src.width, H = src.height;
+  let sx = 0, sy = 0, sw = W, sh = H;
+  if (lm) {
+    const xs = lm.map((p) => p.x * W), ys = lm.map((p) => p.y * H);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), m = Math.max(x1 - x0, y1 - y0) * 0.12;
+    sx = Math.max(0, x0 - m); sy = Math.max(0, y0 - m); sw = Math.min(W, x1 + m) - sx; sh = Math.min(H, y1 + m) - sy;
+  }
+  const k = Math.min(1, 1000 / Math.max(sw, sh));
+  cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
+  const g = cv.getContext('2d'); g.drawImage(src, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+  if (!lm) return;
+  const T = (p) => [(p.x * W - sx) * k, (p.y * H - sy) * k], lw = Math.max(1.5, cv.width / 300);
+  g.strokeStyle = 'rgba(120,230,180,.8)'; g.lineWidth = lw;
+  for (const [a, b] of HAND_BONES) { const [x1, y1] = T(lm[a]), [x2, y2] = T(lm[b]); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+  g.fillStyle = '#4ea1ff'; for (const p of lm) { const [x, y] = T(p); g.beginPath(); g.arc(x, y, lw * 1.8, 0, 7); g.fill(); }
+}
+async function xyAnalyze(src) {
+  xyShow('chk'); $('xy-again').textContent = src ? 'Chụp lại' : 'Quay lại'; $('xy-miss').textContent = '';
+  const st = $('xy-st'); $('xy-img').hidden = !src; $('xy-img').classList.remove('big');
+  xyPend.auto = false; xyPend.m = null; xyPend.lines = { ...XY_LDEF };
+  xyMeasRows(XY_MDEF, src ? XY_MK : []); xyLinesHtml();
+  $('xy-go').disabled = !!src;
+  if (!src) { st.textContent = `Nhìn trực tiếp lòng bàn tay ${xyPend.hand === 'trai' ? 'trái' : 'phải'} rồi chọn từng mục bên dưới.`; return; }
+  xyDraw(src, null); st.textContent = 'Đang dò bàn tay… (lần đầu cần mạng để tải bộ dò)';
+  setTimeout(() => $('xy-chk').scrollIntoView({ block: 'start', behavior: smooth() }), 30);
+  let lm = null, why = '';
+  try { const L = await withTimeout(getDet('hand'), 45000); lm = L.detect(src)?.landmarks?.[0] || null; if (!lm) why = 'Không thấy bàn tay trong ảnh.'; }
+  catch (e) { why = 'Không tải được bộ dò bàn tay (cần mạng ở lần đầu).'; console.warn(e); }
+  $('xy-go').disabled = false;
+  if (!lm) { st.textContent = `${why} Vẫn xem được ảnh để chọn chỉ tay; hình bàn tay thì tự chọn ở bảng dưới.`; xyMeasRows(XY_MDEF, XY_MK); return; }
+  const r = xyMeasure(lm, src.width, src.height);
+  xyPend.auto = true; xyPend.m = r.m;
+  xyDraw(src, lm); xyMeasRows(r.f, r.unsure);
+  st.textContent = xyPalmOk(lm, xyPend.hand) ? 'Đã dò được bàn tay. Bấm "Phóng to" để nhìn rõ đường chỉ khi chọn.' : `Ảnh có thể là mu bàn tay hoặc tay ${xyPend.hand === 'trai' ? 'phải' : 'trái'}. Nếu đúng là lòng bàn tay ${xyPend.hand === 'trai' ? 'trái' : 'phải'} thì cứ chọn tiếp.`;
+}
+async function xyFromFile(file) {
+  if (!file) return;
+  try { await xyAnalyze(await fileCanvas(file)); } catch { $('xy-msg').textContent = 'Không mở được ảnh này. Thử ảnh khác (JPG, PNG, HEIC).'; xyShow('pick'); }
+}
+function camTickHand(v, lum) {
+  const items = []; let lm = null;
+  if (cam.lm) { try { lm = cam.lm.detect(v)?.landmarks?.[0] || null; } catch {} }
+  if (!cam.lm) items.push([cam.lmErr ? 'w' : 'p', cam.lmErr ? 'Không tải được bộ dò tay, vẫn chụp được' : 'Đang tải bộ dò bàn tay…']);
+  else items.push(lm ? ['ok', 'Đã thấy bàn tay'] : ['w', 'Chưa thấy bàn tay, đưa lòng bàn tay vào khung']);
+  items.push(lum < 70 ? ['w', 'Hơi tối, ra chỗ sáng hơn'] : lum > 225 ? ['w', 'Quá sáng, tránh ánh sáng chiếu thẳng'] : ['ok', 'Đủ sáng']);
+  if (lm) {
+    const ys = lm.map((p) => p.y), xs = lm.map((p) => p.x), h = Math.max(...ys) - Math.min(...ys), cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+    const W = v.videoWidth, H = v.videoHeight, d = (a, b) => Math.hypot((lm[a].x - lm[b].x) * W, (lm[a].y - lm[b].y) * H);
+    if (h < 0.4) items.push(['w', 'Tay hơi nhỏ, đưa máy lại gần']);
+    else if (h > 0.95) items.push(['w', 'Tay bị cắt, lùi máy ra một chút']);
+    else if (!xyPalmOk(lm, xyPend.hand)) items.push(['w', `Lật lòng bàn tay ${xyPend.hand === 'trai' ? 'trái' : 'phải'} về phía máy`]);
+    else if (d(8, 20) / d(5, 17) < 1.45) items.push(['w', 'Xoè rộng các ngón ra một chút']);
+    else if (Math.abs(cx - 0.5) > 0.2 || Math.abs(cy - 0.5) > 0.22) items.push(['w', 'Đưa tay vào giữa khung']);
+    else items.push(['ok', 'Tay xoè phẳng, vừa khung']);
+  }
+  camShow(items, !!lm);
+}
+function renderXemTay() {
+  const q = S.ui.q.xy; if (!q || !q.done) return;
+  const me = toProfile(q.person), ten = q.person.name || who(q.person), tay = q.hand === 'trai' ? 'trái' : 'phải';
+  const OM = (k) => XY_M[k].o[q.meas[k]] || XY_M[k].o[XY_MDEF[k]], OL = (k) => XY_L[k].o[q.lines[k]];
+  const F = HANH_F[q.meas.hinh] || 'Kim', M = normHanh(me.hanhNapAm);
+  const hop = hopHanh(F, M, { hinh: 'Bàn tay hình', vat: 'hình bàn tay', ten: 'Tay', nho: 'tay' });
+  const noi = q.lines.noi === 'co';
+  const keys = ['sinh', ...(noi ? ['noi'] : ['tri', 'tam']), 'dm', 'tl', 'hn', ...(q.lines.m === 'co' ? ['m'] : [])];
+  const N = { tot: 2, kha: 1, trung: 0 }, tones = [OM('hinh').tone, OM('ngon').tone, ...keys.map((k) => OL(k).tone).filter((t) => t in N), hop.tone, hop.tone];
+  const sc = tones.reduce((a, t) => a + N[t], 0) / tones.length, all = sc >= 1.5 ? 'tot' : sc >= 0.9 ? 'kha' : 'trung';
+  const PL = (t) => `<span class="pill p-${t}">${{ tot: 'Tốt', kha: 'Khá', trung: 'Lưu ý' }[t]}</span>`;
+  const head = `Bàn tay ${F}, ${noi ? 'chỉ tay nối liền' : 'trí đạo ' + OL('tri').ten.toLowerCase()}`;
+  const body = `${OM('hinh').txt.split(': ').slice(-1)[0].replace(/\.$/, '')}. ${hop.tv.replace(/:.*/, '')}: ${hop.tone === 'tot' ? 'hình tay nâng đỡ bản mệnh' : hop.tone === 'kha' ? 'tay và mệnh hài hoà' : 'nên giữ cân bằng'}.`;
+  $('xy-sum').style.setProperty('--dc', TONEC[all]);
+  $('xy-sum').innerHTML = `<div class="gqh"><small>Tay ${tay} của ${esc(ten)} · tuổi ${esc(me.tuoi)}, mệnh ${esc(me.napAm)}</small><b>${esc(head)}</b></div>
+    <p class="xtbd">${esc(cap(body))}</p>
+    ${[['Hình bàn tay', OM('hinh').ten, OM('hinh').tone], [noi ? 'Chỉ tay' : 'Trí đạo', noi ? 'Nối liền' : OL('tri').ten, noi ? OL('noi').tone : OL('tri').tone], ['Hợp mệnh', hop.tv, hop.tone]].map(([a, b, t]) => `<div class="gqrow"><span>${a}</span><b>${esc(b)}</b>${PL(t)}</div>`).join('')}
+    <div class="gqadv"><p><b>Nên:</b> ${esc(OM('hinh').nen)}</p><p><b>Lưu ý:</b> ${esc(hop.nen)}</p></div>`;
+  const pnl = (o, extra = '') => `<p>${esc(o.txt)}</p>${o.nen ? `<p><b>Nên:</b> ${esc(o.nen)}</p>` : ''}${extra}`;
+  const m = q.m;
+  const list = [
+    { id: 'hinh', title: 'Hình bàn tay', value: OM('hinh').tv, tone: 'none', color: 'blue', html: pnl(OM('hinh'), `<p class="note">Năm hình bàn tay theo ngũ hành: Kim vuông ngón vừa, Mộc dài ngón dài, Thuỷ dài ngón thon, Hoả bàn dài ngón ngắn, Thổ vuông dày ngón ngắn.${m ? ` Tỉ lệ dài/rộng lòng bàn tay đo được: ${String(m.r).replace('.', ',')}.` : ''}</p>`) },
+    { id: 'hop', title: 'Hợp mệnh', value: hop.tv, tone: hop.tone, full: `${hop.ten} (tay ${F}, mệnh ${me.napAm})`, html: `<p>${esc(hop.y)}</p><p><b>Nên:</b> ${esc(hop.nen)}</p><p class="note">Cách xét: lấy hành của hình bàn tay so với hành của mệnh nạp âm theo vòng sinh khắc ngũ hành.</p>` },
+    { id: 'ngon', title: 'Ngón tay', value: OM('ngon').tv, tone: OM('ngon').tone, html: pnl(OM('ngon'), `<h4 class="subh">Ngón trỏ và áp út: ${esc(OM('tro').ten.toLowerCase())}</h4><p>${esc(OM('tro').txt)}</p>${m ? `<p class="note">Ngón giữa so với lòng bàn tay: ${String(m.fr).replace('.', ',')}; ngón trỏ so với áp út: ${String(m.ir).replace('.', ',')}.</p>` : ''}`) },
+    ...keys.map((k) => ({ id: k, title: XY_L[k].t, value: OL(k).tv, tone: OL(k).tone, html: `<div class="xypi">${palmIcon(OL(k))}</div>` + pnl(OL(k), k === 'sinh' ? '<p class="note">Sinh đạo không cho biết tuổi thọ. Câu "sinh đạo ngắn là chết sớm" là hiểu sai.</p>' : '') })),
+  ];
+  if (list.length % 2) list[list.length - 1].wide = true;
+  list.push({ id: 'doc', title: 'Cách xem tay', value: 'Đo gì, chọn gì', tone: 'none', color: 'blue', cls: 'k-lich', wide: true, html: `<p>Xem tay ${tay} (lệ dân gian "nam tả nữ hữu": nam xem tay trái, nữ xem tay phải).</p>
+    <p>${q.auto ? 'App dò 21 điểm ở khớp ngón và cổ tay ngay trên máy để đo hình bàn tay và độ dài ngón, có thể đã được sửa tay.' : 'Hình bàn tay và ngón do người xem tự chọn.'} Đường chỉ tay do người xem tự chọn theo hình mẫu, vì ảnh không dò được đường chỉ một cách đáng tin.</p>
+    <p><b>Chưa xét:</b> các gò, dấu sao, chữ thập, đường sức khoẻ, đường con cái.</p>
+    <p class="note">Lời giải dựa trên sách xem tay cổ (Cheiro) và tướng thư phương Đông, đối chiếu cách hiểu dân gian Việt Nam, viết lại bằng lời thường, đã bỏ các câu phán nặng. Mang tính tham khảo văn hoá, không có cơ sở khoa học.</p>` });
+  tiles('xy', list);
+  const x = ppMode('xy') === 'db' ? S.people.find((p) => p.id === q.pid) : null;
+  $('xy-save').hidden = !x; $('xy-save').textContent = x?.tay?.date === q.date && x?.tay?.hand === q.hand ? 'Đã lưu vào danh bạ' : 'Lưu vào danh bạ';
+}
+document.addEventListener('click', (e) => {
+  const ch = e.target.closest('[data-camh]');
+  if (ch) { camOpen(ch.dataset.camh, 'hand'); return; }
+  const hb = e.target.closest('[data-xyh]');
+  if (hb) { S.ui.xyHand = hb.dataset.xyh; S.ui.xyHandSet = true; xyHandSync(); save(); return; }
+  if (e.target.closest('[data-xyman]')) { if ((xyPend = xyPerson())) xyAnalyze(null); return; }
+  const op = e.target.closest('[data-xyl]');
+  if (op) { xyPend.lines[op.dataset.xyl] = op.dataset.v; $('xy-miss').textContent = ''; const y0 = scrollY; xyLinesHtml(); scrollTo(0, y0); return; }
+  if (e.target.closest('[data-xyold]')) { const x = xyCur(); if (!x?.tay) return; S.ui.q.xy = { person: { name: x.name, gender: x.gender, year: +x.year, birth: x.birth || '', time: x.time || '' }, pid: x.id, ...x.tay, done: true }; S.ui.tile.xy = ''; run('xy'); xyShow('res'); save(); return; }
+  if (e.target.closest('[data-pp="xy"],[data-ppm="xy"]')) setTimeout(() => { xySaved(); xyHandSync(); }, 0);
+  const id = e.target.closest('button')?.id;
+  if (id === 'xy-zoom') { const b = $('xy-img').classList.toggle('big'); $('xy-zoom').textContent = b ? 'Thu nhỏ' : 'Phóng to'; return; }
+  if (id === 'xy-again') { xyShow('pick'); $('v-gieo-que').scrollIntoView({ block: 'start' }); return; }
+  if (id === 'xy-new') { S.ui.tile.xy = ''; syncSheet(); xyShow('pick'); save(); scrollTo(0, 0); return; }
+  if (id === 'xy-go') {
+    const L = xyPend.lines, need = XY_LK.filter((k) => XY_L[k].need && !(L.noi === 'co' && (k === 'tri' || k === 'tam')) && !L[k]);
+    if (need.length) { $('xy-miss').textContent = `Chưa chọn: ${need.map((k) => XY_L[k].t).join(', ')}.`; $('xyl-' + need[0]).scrollIntoView({ block: 'center', behavior: smooth() }); return; }
+    const meas = Object.fromEntries(XY_MK.map((k) => [k, $('xy-f-' + k).value]));
+    S.ui.q.xy = { person: xyPend.person, pid: ppMode('xy') === 'db' ? S.ui['xy-who'] : '', hand: xyPend.hand, meas, lines: { ...L }, auto: !!xyPend.auto, m: xyPend.m, date: todayStr(), done: true };
+    S.ui.tile.xy = ''; run('xy'); xyShow('res'); save(); show('xy-res'); return;
+  }
+  if (id === 'xy-save') {
+    const q = S.ui.q.xy, x = S.people.find((p) => p.id === q?.pid); if (!x) return;
+    x.tay = { hand: q.hand, meas: q.meas, lines: q.lines, auto: q.auto, m: q.m, date: q.date }; save(); run('xy'); return;
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'xy-g') xyHandSync();
+  if (e.target.id === 'xy-file') { const file = e.target.files?.[0]; e.target.value = ''; if ((xyPend = xyPerson())) xyFromFile(file); }
+});
 
 // =================== điều hướng ===================
 const VIEWS = ['tong-quan', 'hom-nay', 'ho-so', 'nha', 'hop-tuoi', 'gieo-que', 'danh-ba'];
@@ -1618,7 +1918,7 @@ function route() {
   $('bar-t').textContent = document.querySelector(`#tabs a[href="#${v}"] .nl`)?.textContent || document.querySelector(`#tabs a[href="#${v}"]`).textContent.trim();
   scrollTo(0, 0);
 }
-const RENDER = { ov: renderOverview, day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, gq: renderGieoQue, xt: renderXemTuong };
+const RENDER = { ov: renderOverview, day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, gq: renderGieoQue, xt: renderXemTuong, xy: renderXemTay };
 const FORM = { day: 'f-day', prof: 'f-prof', nha: 'f-nha', hop: 'f-hop', gq: 'f-gq' };
 S.ui.edit ||= {};
 const who = (x) => x.name ? x.name : `${x.gender === 'nam' ? 'Nam' : 'Nữ'} ${x.year}`;
@@ -2291,6 +2591,28 @@ body.camon{overflow:hidden}
 #xc-shot{width:74px;height:74px;min-height:0;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25);padding:0;box-shadow:none}
 #xc-shot.ready{background:#2f9a6e}
 #xc-err:not([hidden])~.xcb{display:none}
+
+/* ---- Xem tay ---- */
+.ttseg{grid-template-columns:repeat(3,1fr)}.ttseg button{font-size:14px;padding:4px 2px}
+.xyh{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.xyh button{min-height:46px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700;box-shadow:none;padding:4px 6px;font-size:15px}
+.xyh button small{font-weight:600;font-size:11.5px;color:var(--mute)}
+.xyh button[aria-pressed=true]{border:2px solid var(--jade);color:var(--jade);background:var(--okbg)}
+.xyimg{position:relative}.xyimg #xy-cv{max-height:34vh}.xyimg.big #xy-cv{max-height:80vh}
+.xyzoom{position:absolute;right:8px;bottom:8px;min-height:34px;padding:4px 12px;font-size:13px;background:rgba(20,25,35,.75);color:#fff;border:0;box-shadow:none}
+#xy-chk .xyimg.big{position:sticky;top:0;z-index:5}
+.xyh3{font-size:15px;margin:14px 0 6px}
+.xyln{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.xylt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.xylt b{font-size:15px}.xylt small{color:var(--mute);font-size:12px;text-align:right}
+.xyops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.yn .xyops{grid-template-columns:repeat(2,minmax(0,1fr))}
+.xyop{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;padding:4px 2px 6px;border-radius:11px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:12.5px;font-weight:600;line-height:1.2;box-shadow:none}
+.xyop svg{width:100%;max-width:58px;height:auto;aspect-ratio:42/60}.yn .xyop svg{max-width:46px}
+.xyop[aria-checked=true]{border:2px solid var(--jade);background:var(--okbg);color:var(--jade)}
+.xypi{float:right;width:70px;margin:0 0 6px 10px}.xypi svg{width:100%;height:auto}
+.xtcam .xco-h{display:none}.xtcam.hand .xco-h{display:block}.xtcam.hand .xco-f{display:none}.xtcam.phai .xco-h{transform:scaleX(-1)}
+.xco-h path{fill:none;stroke:#fff;stroke-width:.6;stroke-dasharray:2 1.5;vector-effect:non-scaling-stroke}
+.xtcam.ready .xco-h path{stroke:#6fe0a8;stroke-dasharray:none;stroke-width:3}
+.xchint{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:13px;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:8px;white-space:nowrap}.xchint:empty{display:none}
 </style>
 <script>if ("serviceWorker" in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").then((r) => r.update()).catch(() => {}); let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done) { done = true; location.reload(); } }); }</script>
 </body>
