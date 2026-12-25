@@ -111,7 +111,7 @@ nav a[aria-current=true]{border-color:var(--jade);color:var(--jade)}
   <a href="#ho-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Xem tuổi</a>
   <a href="#nha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 5.5l2 6.5-2 6.5-2-6.5z" fill="currentColor" fill-opacity=".25"/></svg><span class="nl">Xem hướng</span><span class="ns">Hướng</span></a>
   <a href="#hop-tuoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg><span class="nl">Xem tuổi hợp</span><span class="ns">Tuổi hợp</span></a>
-  <a href="#gieo-que"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14M5 10h5.5M13.5 10H19M5 14h14M5 18h5.5M13.5 18H19"/></svg><span class="nl">Gieo quẻ</span><span class="ns">Gieo quẻ</span></a>
+  <a href="#gieo-que"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14M5 10h5.5M13.5 10H19M5 14h14M5 18h5.5M13.5 18H19"/></svg><span class="nl">Thần học</span><span class="ns">Thần học</span></a>
   <a href="#danh-ba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg>Danh bạ</a>
 </div></nav>
 
@@ -369,14 +369,16 @@ svg text{font-family:inherit}
     <div><label for="db-y">Năm sinh</label><input type="number" id="db-y" min="1900" max="2100" inputmode="numeric" placeholder="Ví dụ 1985"></div>
     <div><label for="db-d">Ngày sinh (nếu biết)</label><select id="db-d"></select></div>
     <div><label for="db-m">Tháng sinh (nếu biết)</label><select id="db-m"></select></div>
-    <div><label for="db-t">Giờ sinh (nếu biết)</label><input type="time" id="db-t"></div>
+    <div><label for="db-t">Giờ sinh (nếu biết)</label><div class="tclr"><input type="time" id="db-t"><button type="button" class="tx" data-clr="db-t" aria-label="Xoá giờ sinh">Xoá</button></div></div>
     <div class="go"><button type="submit" id="db-save">Lưu</button><button type="button" class="ghost" id="db-clear">Huỷ</button></div>
   </form>
   <p class="note" id="db-msg" role="status"></p>
 </div></section>
 
 <section class="view band" id="v-gieo-que"><div class="wrap">
-  <h2>Gieo quẻ</h2>
+  <h2>Thần học</h2>
+  <div class="ttseg" role="group" aria-label="Chọn môn"><button type="button" data-tt="que" aria-pressed="true">🎲 Gieo quẻ</button><button type="button" data-tt="tuong" aria-pressed="false">👤 Xem tướng</button></div>
+  <div id="tt-que">
   <form class="qform" id="f-gq">
     <div class="pp" id="gq"></div>
     <div class="full"><label for="gq-v">Việc muốn hỏi</label><select id="gq-v" class="chipsel"></select></div>
@@ -393,17 +395,56 @@ svg text{font-family:inherit}
     <div class="tiles" id="gq-tiles"></div>
     <div id="gq-panels"><div id="gq-dyn"></div></div>
   </div>
+  </div>
+  <div id="tt-tuong" hidden>
+    <form class="qform" id="f-xt" onsubmit="return false">
+      <div class="pp" id="xt"></div>
+      <div class="full xtc"><span class="xtl">Chụp hoặc chọn ảnh khuôn mặt</span>
+        <button type="button" class="xtb main" data-cam="environment"><i aria-hidden="true">📷</i><span>Camera sau<small>Chụp cho người khác, ảnh nét hơn</small></span></button>
+        <button type="button" class="xtb" data-cam="user"><i aria-hidden="true">🤳</i><span>Camera trước<small>Tự chụp cho mình</small></span></button>
+        <label class="xtb"><i aria-hidden="true">🖼️</i><span>Chọn ảnh có sẵn<small>Ảnh chụp thẳng mặt</small></span><input type="file" accept="image/*" id="xt-file" class="vh"></label>
+        <button type="button" class="xtb" data-xtman><i aria-hidden="true">✍️</i><span>Tự chọn đặc điểm<small>Không cần ảnh</small></span></button>
+      </div>
+      <p class="fmsg full" id="xt-msg" role="alert"></p>
+      <p class="full xttip"><b>Chụp sao cho chuẩn:</b> nhìn thẳng, mặt tự nhiên không cười, đủ sáng, bỏ kính, vén tóc khỏi trán. Đứng cách khoảng một sải tay.</p>
+      <p class="full note">Ảnh chỉ xử lý trên máy, không lưu, không gửi đi. Xem cho người khác thì nên hỏi ý họ trước.</p>
+      <div class="full" id="xt-saved"></div>
+    </form>
+    <div id="xt-chk" hidden>
+      <div class="xtimg" id="xt-img"><canvas id="xt-cv" aria-label="Ảnh khuôn mặt và lưới điểm đã dò"></canvas></div>
+      <p class="xtst" id="xt-st" role="status"></p>
+      <div class="xtrows" id="xt-rows"></div>
+      <p class="note">Ô viền vàng: ảnh không đo chắc được, nên xem lại. Đường "Thượng*" là ước lượng vì ảnh không thấy chân tóc.</p>
+      <div class="go xtgo"><button type="button" id="xt-go">Xem tướng</button><button type="button" class="ghost" id="xt-again">Chụp lại</button></div>
+    </div>
+    <div id="xt-res" hidden>
+      <div class="gqsum" id="xt-sum"></div>
+      <p class="note tip">Bấm vào từng ô để xem giải thích chi tiết.</p>
+      <div class="tiles" id="xt-tiles"></div>
+      <div id="xt-panels"><div id="xt-dyn"></div></div>
+      <div class="go xtgo"><button type="button" id="xt-save">Lưu vào danh bạ</button><button type="button" class="ghost" id="xt-new">Xem người khác</button></div>
+      <p class="note">Tham khảo văn hoá theo tướng thư cổ, không có cơ sở khoa học. Chưa xét: tai, nốt ruồi, khí sắc, dáng người, giọng nói.</p>
+    </div>
+  </div>
 </div></section>
 </main>
+<div id="xt-cam" class="xtcam" hidden role="dialog" aria-modal="true" aria-label="Chụp khuôn mặt">
+  <div class="xch"><button type="button" id="xc-x">Huỷ</button><b id="xc-t">Camera sau</b><button type="button" id="xc-flip" aria-label="Đổi camera trước, sau">🔄 Đổi</button></div>
+  <div class="xcv" id="xc-live"><video id="xc-v" playsinline muted autoplay></video><svg class="xco" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="50" cy="48" rx="25" ry="33"/></svg>
+    <div class="xchk" id="xc-chk" aria-live="polite"></div></div>
+  <div class="xcerr" id="xc-err" hidden><p id="xc-why"></p><label class="xtb main"><i aria-hidden="true">📷</i><span>Mở app Camera</span><input type="file" accept="image/*" capture="environment" id="xc-file" class="vh"></label></div>
+  <div class="xcb"><label class="xca"><input type="checkbox" id="xc-auto"> Tự chụp khi chuẩn</label><button type="button" id="xc-shot" aria-label="Chụp ảnh"></button><span class="xcs"></span></div>
+</div>
 
 <footer class="band" style="border-top:1px solid var(--line);background:var(--goldsoft)"><div class="wrap note">
-  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 39 (24/12/2026).
+  Kết quả tính theo Ngọc Hạp Thông Thư, Bát Trạch, Huyền Không và các quy ước dân gian Việt Nam, mang tính tham khảo văn hoá, không phải dự báo. Không dùng thay lời khuyên y tế, pháp lý, tài chính. Âm lịch tính theo giờ Việt Nam (UTC+7). Dữ liệu người xem chỉ lưu trên máy này.<br>Phiên bản 41 (25/12/2026).
 
   <details class="credits"><summary>Nguồn và ghi công</summary><ul>
     <li><b>Âm lịch:</b> tính theo phương pháp của Hồ Ngọc Đức (lịch Việt Nam, múi giờ UTC+7); mã nguồn trong app được viết lại.</li>
     <li><b>Ngày tốt xấu:</b> quy tắc sao Ngọc Hạp, 28 tú, 12 trực, 12 thần hoàng đạo/hắc đạo theo Ngọc Hạp Thông Thư và lịch cổ truyền, đối chiếu nhiều lịch vạn niên.</li>
     <li><b>Hướng nhà:</b> Bát Trạch (cung phi, Đông/Tây tứ mệnh) và Huyền Không phi tinh theo các quy tắc truyền thống.</li>
     <li><b>Gieo quẻ:</b> cách lập quẻ theo Mai Hoa Dịch Số (Thiệu Khang Tiết) và Tiểu Lục Nhâm (quẻ Khổng Minh); tên 64 quẻ theo Kinh Dịch. Lời giải do app tự biên soạn.</li>
+    <li><b>Xem tướng:</b> dò điểm khuôn mặt bằng MediaPipe Face Landmarker của Google (giấy phép Apache 2.0), chạy trên máy, ảnh không gửi đi; cách xem theo Ma Y Thần Tướng, Liễu Trang Thần Tướng. Lời giải do app tự viết.</li>
     <li><b>Sao hạn, bát hạn:</b> bảng Cửu Diệu, Bát hạn theo tuổi mụ, ngày dâng sao và thần Tam Tai theo lịch dân gian Việt Nam, đối chiếu nhiều trang tra cứu sao hạn phổ biến. Lời giải, lời khuyên do app tự viết.</li>
     <li><b>Ngày nghỉ lễ:</b> theo Bộ luật Lao động và thông báo lịch nghỉ của Bộ Nội vụ.</li>
     <li><b>Phông chữ:</b> Be Vietnam Pro và Noto Serif (Google Fonts, giấy phép SIL Open Font License).</li>
@@ -447,9 +488,9 @@ function toProfile(x) {
 const desc = (x) => `${x.gender === 'nam' ? 'Nam' : 'Nữ'}, ${x.birth ? 'sinh ' + fmtDate(x.birth) + (x.time ? ' lúc ' + x.time : '') : 'năm sinh ' + x.year}`;
 
 // ---- ô chọn người dùng chung: nhập trực tiếp hoặc chọn người đã lưu ----
-const PP_LABEL = { dn: 'Người xem', pr: 'Người cần xem', hn: 'Tính theo tuổi', h1: 'Người thứ nhất', h2: 'Người thứ hai', gq: 'Người cần xem' };
+const PP_LABEL = { dn: 'Người xem', pr: 'Người cần xem', hn: 'Tính theo tuổi', h1: 'Người thứ nhất', h2: 'Người thứ hai', gq: 'Người cần xem', xt: 'Xem tướng cho' };
 let dbEdit = '';
-const PP_KEYS = ['dn', 'pr', 'hn', 'h1', 'h2', 'gq'];
+const PP_KEYS = ['dn', 'pr', 'hn', 'h1', 'h2', 'gq', 'xt'];
 const DAY_OPTS = '<option value="">—</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
 const MON_OPTS = '<option value="">—</option>' + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Tháng ${i + 1}</option>`).join('');
 /** Ghép năm + ngày + tháng (dương lịch) thành yyyy-mm-dd; '' nếu chưa đủ; lỗi nếu ngày không tồn tại. */
@@ -470,7 +511,7 @@ function ppRender(k) {
       <div><label for="${k}-y">Năm sinh</label><input type="number" id="${k}-y" min="1900" max="2100" inputmode="numeric" value="${esc(q.year)}"></div>
       <div><label for="${k}-d">Ngày sinh (nếu biết)</label><select id="${k}-d">${DAY_OPTS}</select></div>
       <div><label for="${k}-m">Tháng sinh (nếu biết)</label><select id="${k}-m">${MON_OPTS}</select></div>
-      <div><label for="${k}-t">Giờ sinh (nếu biết)</label><input type="time" id="${k}-t" value="${esc(q.time)}"></div>
+      <div><label for="${k}-t">Giờ sinh (nếu biết)</label><div class="tclr"><input type="time" id="${k}-t" value="${esc(q.time)}"><button type="button" class="tx" data-clr="${k}-t" aria-label="Xoá giờ sinh">Xoá</button></div></div>
       <div><label for="${k}-nm">Tên gọi (để lưu)</label><input id="${k}-nm" placeholder="Ví dụ: Ông A" autocomplete="off"></div>
       <label class="ppsv"><input type="checkbox" id="${k}-sv"> Lưu người này vào danh bạ</label>
       <p class="ppsum">Chỉ cần năm sinh là xem được; thêm ngày, giờ sinh để xem chi tiết hơn.</p>
@@ -478,7 +519,7 @@ function ppRender(k) {
   $(k + '-g').value = q.gender;
   const bd = q.birth ? parse(q.birth) : null;
   $(k + '-d').value = bd ? String(bd.day) : ''; $(k + '-m').value = bd ? String(bd.month) : '';
-  ppSync(k);
+  ppSync(k); tclrSync();
 }
 /** Kiểu chọn: 'db' (người trong danh bạ) hoặc 'new' (nhập người mới). */
 const ppMode = (k) => (S.people.length && S.ui[k + '-mode'] !== 'new' ? 'db' : 'new');
@@ -502,6 +543,7 @@ function ppFill(k, x) {
   $(k + '-g').value = x.gender; $(k + '-y').value = x.year;
   const bd = x.birth ? parse(x.birth) : null;
   $(k + '-d').value = bd ? String(bd.day) : ''; $(k + '-m').value = bd ? String(bd.month) : ''; $(k + '-t').value = x.time || '';
+  tclrSync();
 }
 function ppRead(k) {
   const mode = ppMode(k);
@@ -552,7 +594,7 @@ function tiles(tab, list) {
   syncSheet();
 }
 /** Khung chi tiết hiện dạng tấm trượt (điện thoại) / ngăn bên phải (máy tính). */
-function curTab() { return { 'tong-quan': 'ov', 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop', 'gieo-que': 'gq' }[location.hash.slice(1) || 'tong-quan']; }
+function curTab() { return { 'tong-quan': 'ov', 'hom-nay': 'day', 'ho-so': 'prof', nha: 'nha', 'hop-tuoi': 'hop', 'gieo-que': S.ui.tt === 'tuong' ? 'xt' : 'gq' }[location.hash.slice(1) || 'tong-quan']; }
 function syncSheet() { const t = curTab(); document.body.classList.toggle('sheet-open', !!(t && S.ui.tile[t])); }
 function closeSheet() {
   const tab = curTab(); if (!tab || !S.ui.tile[tab]) return;
@@ -694,6 +736,10 @@ function notesOnly(ed) {
   scrollTo(0, y0);
   const f = $('nf'); if (f) { const r = f.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight - 160) f.scrollIntoView({ block: 'nearest', behavior: smooth() }); }
 }
+/** Nút "Xoá" cạnh ô giờ sinh: chỉ hiện khi ô đang có giờ (iPhone không tự xoá được ô giờ). */
+function tclrSync() { for (const b of document.querySelectorAll('[data-clr]')) { const t = $(b.dataset.clr); b.hidden = !t || !t.value; } }
+document.addEventListener('input', (e) => { if (e.target.type === 'time') tclrSync(); });
+setInterval(tclrSync, 1500);
 function nHint(iso) { const h = actHint(iso, $('nf-v').value); $('nf-hint').hidden = !h; $('nf-hint').innerHTML = h; }
 function renderOverview() {
   S.ui.ov ||= {};
@@ -1217,6 +1263,348 @@ function renderGieoQue() {
   tiles('gq', list);
 }
 
+// =================== XEM TƯỚNG (trong tab Thần học) ===================
+// Dò 478 điểm trên mặt bằng MediaPipe Face Landmarker (chạy trên máy, không gửi ảnh đi), đo tỉ lệ,
+// cho người xem sửa lại từng đặc điểm, rồi giải theo tướng thư cổ (Ma Y, Liễu Trang). Ảnh không được lưu.
+const MP_VER = '0.10.3';
+const MP_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`;
+const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+let lmP = null;
+function getLm() {
+  if (window.__xtLm) return Promise.resolve(window.__xtLm); // dùng khi kiểm thử
+  if (!lmP) lmP = (async () => {
+    const m = await import(MP_URL), V = m.FaceLandmarker ? m : m.default;
+    const fs = await V.FilesetResolver.forVisionTasks(MP_URL + '/wasm');
+    return V.FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: MP_MODEL, delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 1 });
+  })().catch((e) => { lmP = null; throw e; });
+  return lmP;
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+
+const HANH_F = { kim: 'Kim', moc: 'Mộc', thuy: 'Thuỷ', hoa: 'Hoả', tho: 'Thổ' };
+const normHanh = (s) => { const t = String(s || '').normalize('NFC').toLowerCase(); return t.startsWith('k') ? 'Kim' : t.startsWith('m') ? 'Mộc' : t.startsWith('th') && /[uủ]/.test(t[2] || '') ? 'Thuỷ' : t.startsWith('h') ? 'Hoả' : 'Thổ'; };
+const H_SINH = { Kim: 'Thuỷ', Thuỷ: 'Mộc', Mộc: 'Hoả', Hoả: 'Thổ', Thổ: 'Kim' };
+const H_KHAC = { Kim: 'Mộc', Mộc: 'Thổ', Thổ: 'Thuỷ', Thuỷ: 'Hoả', Hoả: 'Kim' };
+/** Mỗi đặc điểm: các lựa chọn { ten, tv (chữ trên ô), tone, txt, nen }. Lời giải do app tự viết. */
+const XT = {
+  mat: { t: 'Khuôn mặt', o: {
+    kim: { ten: 'Vuông · Kim', tv: 'Vuông · Kim', tone: 'tot', txt: 'Mặt vuông, xương hàm rõ, trán và hàm rộng gần bằng nhau. Tướng thư xếp vào hình Kim: người cứng cỏi, nói là làm, coi trọng nguyên tắc và chữ tín.', nen: 'Hợp việc cần kỷ luật, quản lý, kỹ thuật. Khi góp ý nên mềm mỏng hơn để người khác dễ nghe.' },
+    moc: { ten: 'Dài · Mộc', tv: 'Dài · Mộc', tone: 'tot', txt: 'Mặt dài, thon, chiều dọc trội hơn chiều ngang. Hình Mộc: người ham học, có chí, thích suy nghĩ sâu, làm việc bền bỉ.', nen: 'Hợp việc chuyên môn, nghiên cứu, dạy học. Nên nghỉ ngơi đều, tránh ôm việc quá sức.' },
+    thuy: { ten: 'Tròn · Thuỷ', tv: 'Tròn · Thuỷ', tone: 'tot', txt: 'Mặt tròn, đầy, đường nét mềm. Hình Thuỷ: người linh hoạt, dễ gần, giao tiếp khéo, biết thích nghi.', nen: 'Hợp việc giao tiếp, buôn bán, kết nối. Nên giữ lập trường rõ ràng, tránh chiều theo người khác quá dễ.' },
+    hoa: { ten: 'Trán rộng, cằm nhọn · Hoả', tv: 'Cằm nhọn · Hoả', tone: 'kha', txt: 'Phần trên rộng, thon dần về cằm. Hình Hoả: người nhanh nhạy, nhiệt tình, nhiều ý tưởng, cảm xúc mạnh.', nen: 'Hợp việc sáng tạo, khởi xướng. Nên kiên nhẫn theo việc đến cùng, giữ bình tĩnh lúc nóng giận.' },
+    tho: { ten: 'Dày, hàm rộng · Thổ', tv: 'Đầy đặn · Thổ', tone: 'tot', txt: 'Mặt dày dặn, nửa dưới rộng, hàm và cằm chắc. Hình Thổ: người điềm tĩnh, thật thà, đáng tin, giữ được của.', nen: 'Hợp việc cần sự ổn định, tài chính, nhà đất. Nên mạnh dạn hơn khi có cơ hội mới.' } } },
+  dinh: { t: 'Tam đình', o: {
+    can: { ten: 'Khá cân', tv: 'Cân: đời ổn định', tone: 'tot', txt: 'Trán, giữa mặt (từ mày đến chân mũi) và dưới mặt (từ chân mũi đến cằm) gần bằng nhau. Tướng thư coi tam đình cân là tướng tốt: đời sống ổn định, ít thăng trầm lớn.', nen: 'Giữ nếp sống đều đặn, việc gì cũng làm từng bước.' },
+    thuong: { ten: 'Thượng đình dài', tv: 'Trội trán: lợi tuổi trẻ', tone: 'tot', txt: 'Phần trán chiếm nhiều hơn. Thượng đình ứng với khoảng 15–30 tuổi, chủ về trí tuệ và sự nâng đỡ của cha mẹ: thường học hành thuận, sớm có nền tảng.', nen: 'Tận dụng tuổi trẻ để học và tích luỹ, về sau sẽ nhẹ nhàng hơn.' },
+    trung: { ten: 'Trung đình dài', tv: 'Trội giữa: trung niên vượng', tone: 'tot', txt: 'Phần giữa mặt dài hơn. Trung đình ứng với khoảng 31–50 tuổi, chủ về sự nghiệp và ý chí: trung niên dễ tự lập, làm nên việc.', nen: 'Khoảng 31–50 tuổi nên dồn sức cho sự nghiệp, đó là lúc thuận nhất.' },
+    ha: { ten: 'Hạ đình dài', tv: 'Trội cằm: hậu vận tốt', tone: 'tot', txt: 'Phần dưới mặt dài và đầy. Hạ đình ứng với tuổi từ 51 trở đi, chủ về hậu vận, nhà cửa, con cháu: về già thường an ổn.', nen: 'Chăm lo gia đạo, tích luỹ dần cho tuổi già.' } } },
+  tran: { t: 'Trán (ước lượng)', o: {
+    cao: { ten: 'Cao, rộng', tv: 'Cao rộng: sáng dạ', tone: 'tot', txt: 'Trán cao, rộng, tướng thư gọi là thiên đình đầy đặn: người thông minh, hiểu biết rộng, thường được người trên giúp đỡ.', nen: 'Hợp việc cần suy nghĩ, lập kế hoạch.' },
+    vua: { ten: 'Vừa', tv: 'Vừa: thực tế', tone: 'kha', txt: 'Trán cân đối với khuôn mặt: suy nghĩ thực tế, biết cân nhắc trước khi làm.', nen: 'Giữ thói quen học hỏi đều đặn.' },
+    thap: { ten: 'Thấp, hẹp', tv: 'Thấp: tự lực', tone: 'kha', txt: 'Trán thấp hoặc hẹp: người thực tế, thích làm hơn nói, thường tự lực đi lên hơn là dựa vào người khác.', nen: 'Nên học thêm, chịu khó tìm người đi trước hướng dẫn.' } } },
+  may: { t: 'Lông mày', o: {
+    dai_cong: { ten: 'Dài, cong', tv: 'Dài, cong: hoà nhã', tone: 'tot', txt: 'Lông mày dài quá đuôi mắt, cong nhẹ. Tướng thư cho là người hiền hoà, trọng tình cảm, anh em bạn bè đông và hay giúp nhau.', nen: 'Giữ các mối quan hệ tốt, đó là chỗ dựa lớn.' },
+    dai_thang: { ten: 'Dài, thẳng', tv: 'Dài, thẳng: cương trực', tone: 'tot', txt: 'Lông mày dài, nét thẳng: người thẳng thắn, có chính kiến, làm việc có kế hoạch, được bạn bè tin cậy.', nen: 'Khi bất đồng nên nói nhẹ nhàng hơn.' },
+    ngan_cong: { ten: 'Ngắn, cong', tv: 'Ngắn, cong: tình cảm', tone: 'kha', txt: 'Lông mày ngắn hơn mắt, cong: người giàu tình cảm, nhạy cảm, hợp làm việc độc lập.', nen: 'Nên chủ động giữ liên lạc với anh em, bạn bè.' },
+    ngan_thang: { ten: 'Ngắn, thẳng', tv: 'Ngắn, thẳng: quyết đoán', tone: 'kha', txt: 'Lông mày ngắn, thẳng: người làm nhanh, quyết nhanh, tự lập sớm.', nen: 'Nên lắng nghe thêm trước khi quyết việc lớn.' } } },
+  mt: { t: 'Mắt', o: {
+    to: { ten: 'To, sáng', tv: 'To: cởi mở', tone: 'tot', txt: 'Mắt to, mở rộng: người cởi mở, nhiệt tình, dễ biểu lộ cảm xúc, có duyên giao tiếp.', nen: 'Nên cẩn trọng hơn trước khi tin người.' },
+    vua: { ten: 'Vừa', tv: 'Vừa: hài hoà', tone: 'tot', txt: 'Mắt cân đối với khuôn mặt: người hài hoà, biết điều, nhìn việc khá thấu đáo.', nen: 'Giữ sự điềm tĩnh vốn có.' },
+    nho: { ten: 'Nhỏ, dài', tv: 'Nhỏ dài: sâu sắc', tone: 'kha', txt: 'Mắt nhỏ, dài: người kín đáo, quan sát tốt, suy nghĩ sâu, làm việc cẩn thận.', nen: 'Nên chia sẻ suy nghĩ nhiều hơn để người khác hiểu mình.' },
+    xa: { ten: 'Hai mắt cách xa', tv: 'Cách xa: rộng lượng', tone: 'kha', txt: 'Hai mắt cách xa hơn một chiều dài mắt: người rộng lượng, phóng khoáng, nhìn xa, không câu nệ tiểu tiết.', nen: 'Việc quan trọng nên soát kỹ chi tiết.' },
+    gan: { ten: 'Hai mắt gần nhau', tv: 'Gần: tập trung', tone: 'kha', txt: 'Hai mắt gần nhau: người tập trung, để ý chi tiết, làm việc tỉ mỉ.', nen: 'Lúc áp lực nên thư giãn, nhìn việc rộng hơn.' } } },
+  mui: { t: 'Mũi', o: {
+    can: { ten: 'Thẳng, cân đối', tv: 'Cân: tài lộc đều', tone: 'tot', txt: 'Sống mũi thẳng, cánh mũi cân với khuôn mặt. Mũi là cung Tài trong tướng học: mũi cân đối chủ tài lộc đều đặn, làm ăn có kế hoạch.', nen: 'Giữ cách chi tiêu có kế hoạch như hiện nay.' },
+    tron: { ten: 'Cánh mũi nở, đầu tròn', tv: 'Tròn: giữ được tiền', tone: 'tot', txt: 'Đầu mũi tròn, cánh mũi đầy: tướng thư cho là người biết kiếm và giữ tiền, có của để dành.', nen: 'Nên dùng tiền để dành cho việc lâu dài.' },
+    hep: { ten: 'Hẹp, sống cao', tv: 'Hẹp cao: có chí', tone: 'kha', txt: 'Mũi hẹp, sống mũi cao: người có chí, tự trọng, cầu toàn trong công việc.', nen: 'Nên mạnh dạn hợp tác, chi tiêu có kế hoạch.' },
+    dai: { ten: 'Dài', tv: 'Dài: thận trọng', tone: 'tot', txt: 'Mũi dài: người thận trọng, có trách nhiệm, làm việc chắc chắn.', nen: 'Có cơ hội tốt thì nên quyết nhanh hơn một chút.' } } },
+  mieng: { t: 'Miệng', o: {
+    rong_day: { ten: 'Rộng, môi dày', tv: 'Rộng: hào sảng', tone: 'tot', txt: 'Miệng rộng, môi dày: người hào sảng, ăn nói có sức thuyết phục, trọng tình cảm.', nen: 'Hợp việc cần nói chuyện, thuyết phục người khác.' },
+    rong_mong: { ten: 'Rộng, môi mỏng', tv: 'Rộng, mỏng: hoạt ngôn', tone: 'kha', txt: 'Miệng rộng, môi mỏng: người nói giỏi, lanh lợi, hợp việc giao tiếp.', nen: 'Nên giữ lời nói chừng mực.' },
+    nho_day: { ten: 'Nhỏ, môi dày', tv: 'Nhỏ, dày: chân thành', tone: 'tot', txt: 'Miệng nhỏ, môi dày: người chân thành, tình cảm, giữ lời hứa.', nen: 'Nên nói rõ mong muốn của mình hơn.' },
+    nho_mong: { ten: 'Nhỏ, môi mỏng', tv: 'Nhỏ, mỏng: kín đáo', tone: 'kha', txt: 'Miệng nhỏ, môi mỏng: người kín đáo, cẩn thận lời ăn tiếng nói, tiết kiệm.', nen: 'Nên cởi mở hơn với người thân.' },
+    vua: { ten: 'Vừa, cân đối', tv: 'Cân: được lòng người', tone: 'tot', txt: 'Miệng cân đối với mũi và khuôn mặt: ăn nói hài hoà, được lòng người.', nen: 'Giữ cách ăn nói ôn hoà.' } } },
+  cam: { t: 'Cằm', o: {
+    day: { ten: 'Đầy đặn, tròn', tv: 'Đầy đặn: hậu vận ổn', tone: 'tot', txt: 'Cằm đầy, tròn: tướng thư cho là hậu vận an ổn, nhà cửa vững, con cháu đông vui.', nen: 'Chăm lo gia đình, đó là phúc lớn về sau.' },
+    vuong: { ten: 'Vuông, rộng', tv: 'Vuông: bền chí', tone: 'tot', txt: 'Cằm vuông, rộng: người bền chí, chịu được việc khó, về già vẫn tự chủ.', nen: 'Biết nhờ người khác giúp khi cần.' },
+    thon: { ten: 'Thon, nhọn', tv: 'Thon: nhạy bén', tone: 'kha', txt: 'Cằm thon: người nhạy bén, tinh tế, thích đổi mới.', nen: 'Nên tích luỹ sớm cho tuổi già, giữ nếp sống điều độ.' } } },
+};
+const XT_KEYS = ['mat', 'dinh', 'tran', 'may', 'mt', 'mui', 'mieng', 'cam'];
+const XT_DEF = { mat: 'thuy', dinh: 'can', tran: 'vua', may: 'dai_cong', mt: 'vua', mui: 'can', mieng: 'vua', cam: 'day' };
+
+/** Góc nghiêng, xoay, cỡ mặt trong khung (toạ độ 0..1 của MediaPipe). */
+function xtPose(lm, W, H) {
+  const a = lm[33], b = lm[263], n = lm[1], l = lm[234], r = lm[454];
+  const roll = Math.atan2((b.y - a.y) * H, (b.x - a.x) * W) * 180 / Math.PI;
+  const yaw = (n.x - l.x) / ((r.x - l.x) || 1e-6) - 0.5;
+  const size = Math.abs(r.x - l.x), cx = (l.x + r.x) / 2, cy = (lm[10].y + lm[152].y) / 2;
+  return { roll, yaw, size, cx, cy };
+}
+/** Đo tỉ lệ từ 478 điểm. Trả về đặc điểm đoán được, các ô không chắc và số đo. */
+function xtMeasure(lm, W, H) {
+  const ps = xtPose(lm, W, H), ang = -ps.roll * Math.PI / 180, cs = Math.cos(ang), sn = Math.sin(ang);
+  const P0 = (i) => { const x = lm[i].x * W, y = lm[i].y * H; return { x: x * cs - y * sn, y: x * sn + y * cs }; };
+  const D = (i, j) => { const a = P0(i), b = P0(j); return Math.hypot(a.x - b.x, a.y - b.y); };
+  const Y = (i) => P0(i).y;
+  const faceW = D(234, 454), up = 1.15 * (Y(9) - Y(10)), mid = Y(2) - Y(9), low = Y(152) - Y(2), len = up + mid + low, mean = len / 3;
+  const L = len / faceW, rj = D(172, 397) / faceW, rf = D(54, 284) / faceW, rc = D(176, 400) / faceW;
+  const eyeW = (D(33, 133) + D(263, 362)) / 2, io = D(133, 362) / eyeW, ew = eyeW / faceW, open = (D(159, 145) + D(386, 374)) / 2 / eyeW;
+  const browLen = (D(70, 107) + D(300, 336)) / 2 / eyeW;
+  const arch = (o, mids, inn) => { const a = P0(o), b = P0(inn), dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1; return Math.max(...mids.map((i) => { const p = P0(i); return Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) / l; })) / l; };
+  const curve = (arch(70, [63, 105, 66], 107) + arch(300, [293, 334, 296], 336)) / 2;
+  const noseW = D(129, 358), nw = noseW / D(133, 362), nl = (Y(2) - Y(168)) / low;
+  const mouthW = D(61, 291), mw = mouthW / noseW, lip = (D(0, 13) + D(14, 17)) / mouthW;
+  const f = {}, unsure = new Set(['tran']);
+  // khuôn mặt
+  f.mat = L >= 1.5 ? 'moc' : rc < 0.33 && rj < 0.8 ? 'hoa' : rj >= 0.9 && low > mean * 1.05 ? 'tho' : rj >= 0.88 ? 'kim' : L < 1.36 ? 'thuy' : 'moc';
+  if (Math.abs(L - 1.5) < 0.04 || Math.abs(L - 1.36) < 0.03 || Math.abs(rj - 0.88) < 0.02) unsure.add('mat');
+  // tam đình
+  const dev = [['thuong', up], ['trung', mid], ['ha', low]].map(([k, v]) => [k, v / mean - 1]).sort((a, b) => b[1] - a[1]);
+  f.dinh = dev[0][1] > 0.1 ? dev[0][0] : 'can';
+  if (f.dinh === 'thuong' || dev[0][1] > 0.06 && dev[0][1] <= 0.14) unsure.add('dinh');
+  f.tran = up > mean * 1.06 && rf > 0.76 ? 'cao' : up < mean * 0.9 ? 'thap' : 'vua';
+  f.may = (browLen >= 1.45 ? 'dai_' : 'ngan_') + (curve >= 0.12 ? 'cong' : 'thang');
+  if (Math.abs(browLen - 1.45) < 0.06 || Math.abs(curve - 0.12) < 0.02) unsure.add('may');
+  f.mt = io > 1.2 ? 'xa' : io < 0.88 ? 'gan' : ew >= 0.235 && open >= 0.28 ? 'to' : open < 0.22 ? 'nho' : 'vua';
+  f.mui = nw > 1.12 ? 'tron' : nw < 0.9 ? 'hep' : nl > 1.12 ? 'dai' : 'can';
+  const big = mw >= 1.6, small = mw < 1.35, thick = lip >= 0.36, thin = lip < 0.24;
+  f.mieng = !big && !small && !thick && !thin ? 'vua' : (big || (!small && mw >= 1.47) ? 'rong_' : 'nho_') + (thick || (!thin && lip >= 0.3) ? 'day' : 'mong');
+  f.cam = rc < 0.34 ? 'thon' : rj >= 0.88 && rc >= 0.42 ? 'vuong' : 'day';
+  if (Math.abs(ps.yaw) > 0.1 || Math.abs(ps.roll) > 8) for (const k of XT_KEYS) unsure.add(k);
+  const r2 = (x) => Math.round(x * 100) / 100;
+  return { f, unsure: [...unsure], m: { L: r2(L), dinh: [up, mid, low].map((v) => Math.round(v / len * 100)), io: r2(io), brow: r2(browLen), nw: r2(nw), mw: r2(mw), yaw: r2(ps.yaw), roll: Math.round(ps.roll) } };
+}
+
+// ---- trạng thái màn hình xem tướng: 'pick' (chọn người, chụp) | 'chk' (sửa đặc điểm) | 'res' (kết quả) ----
+let xtPend = null;
+function xtShow(step) {
+  S.ui.xtStep = step;
+  $('f-xt').hidden = step !== 'pick'; $('xt-chk').hidden = step !== 'chk'; $('xt-res').hidden = step !== 'res';
+  if (step === 'pick') xtSaved();
+}
+function ttMode(m) {
+  S.ui.tt = m === 'tuong' ? 'tuong' : 'que';
+  for (const b of document.querySelectorAll('[data-tt]')) b.setAttribute('aria-pressed', String(b.dataset.tt === S.ui.tt));
+  $('tt-que').hidden = S.ui.tt !== 'que'; $('tt-tuong').hidden = S.ui.tt !== 'tuong';
+  if (S.ui.tt === 'tuong') xtShow(S.ui.xtStep === 'res' && S.ui.q.xt?.done ? 'res' : 'pick');
+  syncSheet();
+}
+function xtSaved() {
+  const el = $('xt-saved'); if (!el) return;
+  const x = ppMode('xt') === 'db' ? S.people.find((p) => p.id === S.ui['xt-who']) : null;
+  el.innerHTML = x?.tuong ? `<button type="button" class="ghost" data-xtold>Xem lại kết quả đã lưu của ${esc(x.name)} (${fmtDate(x.tuong.date)})</button>` : '';
+}
+function xtPerson() {
+  const m = $('xt-msg'); m.textContent = '';
+  try { return { person: ppRead('xt') }; } catch (err) { m.textContent = err.message; return null; }
+}
+function xtRows(f, unsure) {
+  $('xt-rows').innerHTML = XT_KEYS.map((k) => `<label class="xtrw${unsure.includes(k) ? ' e' : ''}"><b>${esc(XT[k].t)}</b><select id="xt-f-${k}">${Object.entries(XT[k].o).map(([v, o]) => `<option value="${v}"${f[k] === v ? ' selected' : ''}>${esc(o.ten)}</option>`).join('')}</select></label>`).join('');
+}
+/** Vẽ ảnh (cắt quanh mặt) kèm lưới điểm và 4 đường tam đình. */
+function xtDraw(src, lm) {
+  const cv = $('xt-cv'), W = src.width, H = src.height;
+  let sx = 0, sy = 0, sw = W, sh = H;
+  if (lm) {
+    const xs = lm.map((p) => p.x * W), ys = lm.map((p) => p.y * H);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), mw = (x1 - x0) * 0.35, mh = (y1 - y0) * 0.3;
+    sx = Math.max(0, x0 - mw); sy = Math.max(0, y0 - mh * 1.4); sw = Math.min(W, x1 + mw) - sx; sh = Math.min(H, y1 + mh) - sy;
+  }
+  const k = Math.min(1, 720 / Math.max(sw, sh));
+  cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
+  const g = cv.getContext('2d'); g.drawImage(src, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+  if (!lm) return;
+  const T = (p) => [(p.x * W - sx) * k, (p.y * H - sy) * k];
+  g.fillStyle = 'rgba(120,230,180,.85)';
+  for (const p of lm) { const [x, y] = T(p); g.fillRect(x - 1, y - 1, 2, 2); }
+  const [, y10] = T(lm[10]), [, y9] = T(lm[9]), [, y2] = T(lm[2]), [, y152] = T(lm[152]);
+  const yh = y9 - 1.15 * (y9 - y10), [xl] = T(lm[234]), [xr] = T(lm[454]), pad = (xr - xl) * 0.12;
+  g.setLineDash([6, 5]); g.lineWidth = 2; g.strokeStyle = '#4ea1ff';
+  for (const y of [yh, y9, y2, y152]) { g.beginPath(); g.moveTo(xl - pad, y); g.lineTo(xr + pad, y); g.stroke(); }
+  g.setLineDash([]); g.font = `600 ${Math.max(12, cv.width / 34)}px system-ui,sans-serif`; g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 3;
+  g.textAlign = 'right';
+  const lab = (t, y) => { g.strokeText(t, cv.width - 6, y); g.fillText(t, cv.width - 6, y); };
+  lab('Thượng*', (yh + y9) / 2 + 5); lab('Trung', (y9 + y2) / 2 + 5); lab('Hạ', (y2 + y152) / 2 + 5); g.textAlign = 'left';
+}
+/** Có ảnh (canvas): dò mặt, đo, hiện bảng sửa. src = null là tự chọn không cần ảnh. */
+async function xtAnalyze(src) {
+  xtShow('chk'); $('xt-again').textContent = src ? 'Chụp lại' : 'Quay lại';
+  const st = $('xt-st'), cv = $('xt-cv'); cv.hidden = !src; $('xt-img').hidden = !src;
+  xtPend.auto = false; xtPend.m = null;
+  xtRows(XT_DEF, src ? XT_KEYS : []);
+  $('xt-go').disabled = !!src;
+  if (!src) { st.textContent = 'Chọn từng đặc điểm theo người cần xem rồi bấm Xem tướng.'; return; }
+  xtDraw(src, null); st.textContent = 'Đang dò khuôn mặt… (lần đầu cần mạng để tải bộ dò, khoảng vài MB)';
+  setTimeout(() => $('xt-chk').scrollIntoView({ block: 'start', behavior: smooth() }), 30);
+  let lm = null, why = '';
+  try { const L = await withTimeout(getLm(), 45000); const r = L.detect(src); lm = r?.faceLandmarks?.[0] || null; if (!lm) why = 'Không thấy khuôn mặt trong ảnh.'; }
+  catch (e) { why = 'Không tải được bộ dò khuôn mặt (cần mạng ở lần đầu).'; console.warn(e); }
+  $('xt-go').disabled = false;
+  if (!lm) { st.textContent = `${why} Bấm Chụp lại, hoặc tự chọn từng đặc điểm bên dưới.`; xtRows(XT_DEF, XT_KEYS); return; }
+  const r = xtMeasure(lm, src.width, src.height);
+  xtPend.auto = true; xtPend.m = r.m;
+  xtDraw(src, lm); xtRows(r.f, r.unsure);
+  const bad = Math.abs(r.m.yaw) > 0.1 || Math.abs(r.m.roll) > 8;
+  st.textContent = bad ? 'Mặt trong ảnh hơi nghiêng hoặc xoay, số đo kém chính xác. Nên chụp lại nhìn thẳng.' : 'Đã dò được khuôn mặt. Xem lại từng đặc điểm, sai thì bấm để sửa.';
+}
+async function xtFromFile(file) {
+  if (!file) return;
+  const url = URL.createObjectURL(file), img = new Image();
+  try {
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+    const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    await xtAnalyze(c);
+  } catch { $('xt-msg').textContent = 'Không mở được ảnh này. Thử ảnh khác (JPG, PNG, HEIC).'; xtShow('pick'); }
+  finally { URL.revokeObjectURL(url); }
+}
+
+// ---- camera trong app: khung ngắm, kiểm tra trực tiếp, tự chụp khi chuẩn ----
+const cam = { stream: null, facing: 'environment', timer: 0, ok: 0, busy: false, lm: null, lmErr: false };
+async function camOpen(facing) {
+  if (!(xtPend = xtPerson())) return;
+  cam.facing = facing; cam.ok = 0; cam.lmErr = false;
+  $('xc-t').textContent = facing === 'user' ? 'Camera trước' : 'Camera sau';
+  $('xt-cam').hidden = false; document.body.classList.add('camon');
+  $('xc-err').hidden = true; $('xc-live').hidden = false; $('xc-auto').checked = !!S.ui.xtAuto;
+  $('xc-file').setAttribute('capture', facing);
+  if (!navigator.mediaDevices?.getUserMedia) { camFail('Trình duyệt này không mở được camera trong app.'); return; }
+  try { await camStart(); } catch (e) { camFail(e && e.name === 'NotAllowedError' ? 'Camera chưa được cho phép.' : 'Không mở được camera trong app.'); return; }
+  getLm().then((l) => { cam.lm = l; }).catch(() => { cam.lmErr = true; });
+  clearInterval(cam.timer); cam.timer = setInterval(camTick, 350);
+}
+async function camStart() {
+  camStop(false);
+  cam.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: cam.facing }, width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false });
+  const v = $('xc-v'); v.srcObject = cam.stream; v.classList.toggle('mir', cam.facing === 'user');
+  await v.play().catch(() => {});
+  $('xc-t').textContent = cam.facing === 'user' ? 'Camera trước' : 'Camera sau';
+}
+function camStop(all = true) {
+  cam.stream?.getTracks().forEach((t) => t.stop()); cam.stream = null;
+  if (!all) return;
+  clearInterval(cam.timer); cam.timer = 0; $('xc-v').srcObject = null;
+  $('xt-cam').hidden = true; document.body.classList.remove('camon');
+}
+function camFail(why) {
+  clearInterval(cam.timer); cam.stream?.getTracks().forEach((t) => t.stop()); cam.stream = null;
+  $('xc-live').hidden = true; $('xc-err').hidden = false;
+  $('xc-why').textContent = `${why} Bấm nút dưới để chụp bằng app Camera của máy, chụp xong sẽ quay về đây.`;
+}
+let camSmall = null;
+function camTick() {
+  const v = $('xc-v'); if (!v.videoWidth || cam.busy || $('xt-cam').hidden) return;
+  cam.busy = true;
+  try {
+    camSmall ||= document.createElement('canvas'); camSmall.width = camSmall.height = 32;
+    const g = camSmall.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0, 32, 32);
+    const d = g.getImageData(0, 0, 32, 32).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    const lum = s / 1024, items = [];
+    let face = null;
+    if (cam.lm) { try { face = cam.lm.detect(v)?.faceLandmarks?.[0] || null; } catch {} }
+    if (!cam.lm) items.push([cam.lmErr ? 'w' : 'p', cam.lmErr ? 'Không tải được bộ dò mặt, vẫn chụp được' : 'Đang tải bộ dò khuôn mặt…']);
+    else items.push(face ? ['ok', 'Đã thấy khuôn mặt'] : ['w', 'Chưa thấy khuôn mặt, đưa mặt vào khung']);
+    items.push(lum < 70 ? ['w', 'Hơi tối, ra chỗ sáng hơn'] : lum > 225 ? ['w', 'Quá sáng, tránh ánh sáng chiếu thẳng'] : ['ok', 'Đủ sáng']);
+    if (face) {
+      const p = xtPose(face, v.videoWidth, v.videoHeight);
+      if (p.size < 0.28) items.push(['w', 'Mặt hơi nhỏ, lại gần hơn']);
+      else if (p.size > 0.8) items.push(['w', 'Mặt quá to, lùi ra một chút']);
+      else if (Math.abs(p.roll) > 7) items.push(['w', 'Đầu đang nghiêng, giữ thẳng đầu']);
+      else if (Math.abs(p.yaw) > 0.08) items.push(['w', 'Mặt đang xoay, nhìn thẳng vào máy']);
+      else if (Math.abs(p.cx - 0.5) > 0.18 || Math.abs(p.cy - 0.48) > 0.2) items.push(['w', 'Đưa mặt vào giữa khung']);
+      else items.push(['ok', 'Mặt thẳng, vừa khung']);
+    }
+    const allOk = !!face && items.every((x) => x[0] === 'ok');
+    $('xc-chk').innerHTML = items.map(([t, s2]) => `<span class="${t}">${t === 'ok' ? '✓' : t === 'p' ? '⏳' : '⚠'} ${esc(s2)}</span>`).join('');
+    $('xc-shot').classList.toggle('ready', allOk); $('xt-cam').classList.toggle('ready', allOk);
+    cam.ok = allOk ? cam.ok + 1 : 0;
+    if (allOk && $('xc-auto').checked && cam.ok >= 4) camShot();
+  } finally { cam.busy = false; }
+}
+function camShot() {
+  const v = $('xc-v'); if (!v.videoWidth) return;
+  const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+  c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  camStop(); xtAnalyze(c);
+}
+
+// ---- kết quả ----
+function renderXemTuong() {
+  const q = S.ui.q.xt; if (!q || !q.done) return;
+  const me = toProfile(q.person), ten = q.person.name || who(q.person), f = q.feats, O = (k) => XT[k].o[f[k]] || XT[k].o[XT_DEF[k]];
+  const F = HANH_F[f.mat], M = normHanh(me.hanhNapAm);
+  const hop = F === M ? { tone: 'tot', ten: 'Tướng hợp mệnh', tv: `${F} gặp ${M}: hợp`, y: `Mặt hình ${F} trùng mệnh ${M}: tướng và mệnh cùng một khí, tính cách và vận số thuận nhau.`, nen: `Dùng thêm màu, vật hợp hành ${M} để giữ cái thuận này.` }
+    : H_SINH[F] === M ? { tone: 'tot', ten: 'Tướng sinh mệnh', tv: `${F} sinh ${M}: tốt`, y: `${F} sinh ${M}: dáng mặt nâng đỡ bản mệnh, làm việc gì cũng dễ có người giúp, có trợ lực.`, nen: 'Mạnh dạn theo đuổi việc mình chọn.' }
+    : H_SINH[M] === F ? { tone: 'kha', ten: 'Mệnh sinh tướng', tv: `${M} sinh ${F}: hài hoà`, y: `${M} sinh ${F}: mệnh nuôi tướng, hài hoà nhưng hay phải lo cho người khác, dễ hao sức.`, nen: 'Biết giữ sức, không ôm hết việc của người khác.' }
+    : H_KHAC[M] === F ? { tone: 'kha', ten: 'Mệnh khắc tướng', tv: `${M} khắc ${F}: có bản lĩnh`, y: `${M} khắc ${F}: bản mệnh chế ngự được tướng, có bản lĩnh nhưng dễ tự gò mình, ít khi nghỉ ngơi.`, nen: 'Sống thoải mái hơn, cho mình thời gian nghỉ.' }
+    : { tone: 'trung', ten: 'Tướng khắc mệnh', tv: `${F} khắc ${M}: nên lưu ý`, y: `${F} khắc ${M}: theo tướng học nên lưu ý giữ cân bằng cảm xúc, làm việc từ tốn, tránh nóng vội.`, nen: `Dùng màu sắc, đồ vật thuộc hành ${M} hoặc hành sinh cho ${M} (${Object.keys(H_SINH).find((h) => H_SINH[h] === M)}) để điều hoà.` };
+  const DINH_H = { can: 'tam đình khá cân', thuong: 'thượng đình trội', trung: 'trung đình trội', ha: 'hạ đình trội' };
+  const N = { tot: 2, kha: 1, trung: 0 };
+  const sc = (XT_KEYS.reduce((a, k) => a + N[O(k).tone], 0) + 2 * N[hop.tone]) / (XT_KEYS.length + 2);
+  const all = sc >= 1.5 ? 'tot' : sc >= 0.9 ? 'kha' : 'trung';
+  const PL = (t) => `<span class="pill p-${t}">${{ tot: 'Tốt', kha: 'Khá', trung: 'Lưu ý' }[t]}</span>`;
+  const body = `${O('mat').txt.split(': ').slice(-1)[0].replace(/\.$/, '')}; ${O('dinh').tv.split(': ')[1]}.`;
+  $('xt-sum').style.setProperty('--dc', TONEC[all]);
+  $('xt-sum').innerHTML = `<div class="gqh"><small>Tướng của ${esc(ten)} · tuổi ${esc(me.tuoi)}, mệnh ${esc(me.napAm)}</small><b>Mặt ${esc(F)}, ${DINH_H[f.dinh]}</b></div>
+    <p class="xtbd">${esc(cap(body))}</p>
+    ${[['Khuôn mặt', O('mat').ten, O('mat').tone], ['Tam đình', O('dinh').ten, O('dinh').tone], ['Hợp mệnh', hop.tv, hop.tone]].map(([a, b, t]) => `<div class="gqrow"><span>${a}</span><b>${esc(b)}</b>${PL(t)}</div>`).join('')}
+    <div class="gqadv"><p><b>Nên:</b> ${esc(O('mat').nen)}</p><p><b>Lưu ý:</b> ${esc(hop.nen)}</p></div>`;
+  const pnl = (k, extra = '') => `<p>${esc(O(k).txt)}</p><p><b>Nên:</b> ${esc(O(k).nen)}</p>${extra}`;
+  const m = q.m, src = q.auto ? 'Đo tự động từ ảnh, có thể đã được sửa tay.' : 'Đặc điểm do người xem tự chọn.';
+  const list = [
+    { id: 'mat', title: 'Khuôn mặt', value: O('mat').tv, tone: 'none', color: 'blue', html: pnl('mat', `<p class="note">Năm hình mặt theo ngũ hành: Kim vuông, Mộc dài, Thuỷ tròn, Hoả trên rộng dưới nhọn, Thổ dày nặng phần dưới.${m ? ` Tỉ lệ dài/rộng đo được: ${String(m.L).replace('.', ',')}.` : ''}</p>`) },
+    { id: 'hop', title: 'Hợp mệnh', value: hop.tv, tone: hop.tone, full: `${hop.ten} (mặt ${F}, mệnh ${me.napAm})`, html: `<p>${esc(hop.y)}</p><p><b>Nên:</b> ${esc(hop.nen)}</p><p class="note">Cách xét: lấy hành của hình mặt so với hành của mệnh nạp âm theo vòng sinh khắc ngũ hành.</p>` },
+    { id: 'dinh', title: 'Tam đình', value: O('dinh').tv, tone: O('dinh').tone, html: pnl('dinh', `<h4 class="subh">Trán: ${esc(O('tran').ten.toLowerCase())}</h4><p>${esc(O('tran').txt)}</p><p class="note">${m ? `Tỉ lệ đo được (trên / giữa / dưới): ${m.dinh.join(' / ')}. ` : ''}Ảnh không thấy chân tóc nên phần trán chỉ là ước lượng.</p>`) },
+    ...['may', 'mt', 'mui', 'mieng', 'cam'].map((k) => ({ id: k, title: XT[k].t, value: O(k).tv, tone: O(k).tone, html: pnl(k) })),
+    { id: 'doc', title: 'Cách xem tướng', value: 'Đo những gì, chưa xét gì', tone: 'none', color: 'blue', cls: 'k-lich', wide: true, html: `<p>${src}</p>
+      <p>App dò 478 điểm trên khuôn mặt ngay trên máy, rồi đo tỉ lệ: dài và rộng của mặt, độ rộng hàm, trán, cằm; chia mặt làm ba phần (tam đình); đo lông mày, mắt, mũi, miệng so với nhau. Mỗi số đo được xếp vào một kiểu trong tướng thư.</p>
+      <p><b>Chưa xét:</b> tai, nốt ruồi, khí sắc, nếp nhăn, dáng người, giọng nói. Những phần này không đo được từ một ảnh chính diện.</p>
+      <p class="note">Lời giải dựa trên tướng thư cổ (Ma Y Thần Tướng, Liễu Trang Thần Tướng), viết lại bằng lời thường, đã bỏ các câu phán nặng. Mang tính tham khảo văn hoá, không có cơ sở khoa học, không dùng để đánh giá người khác.</p>` },
+  ];
+  tiles('xt', list);
+  const x = ppMode('xt') === 'db' ? S.people.find((p) => p.id === q.pid) : null;
+  $('xt-save').hidden = !x; $('xt-save').textContent = x?.tuong?.date === q.date ? 'Đã lưu vào danh bạ' : 'Lưu vào danh bạ';
+}
+// ---- sự kiện riêng của xem tướng ----
+document.addEventListener('click', (e) => {
+  const tt = e.target.closest('[data-tt]');
+  if (tt) { ttMode(tt.dataset.tt); save(); return; }
+  const cb = e.target.closest('[data-cam]');
+  if (cb) { camOpen(cb.dataset.cam); return; }
+  if (e.target.closest('[data-xtman]')) { if ((xtPend = xtPerson())) xtAnalyze(null); return; }
+  if (e.target.closest('[data-xtold]')) { const x = S.people.find((p) => p.id === S.ui['xt-who']); if (!x?.tuong) return; S.ui.q.xt = { person: { name: x.name, gender: x.gender, year: +x.year, birth: x.birth || '', time: x.time || '' }, pid: x.id, ...x.tuong, done: true }; S.ui.tile.xt = ''; run('xt'); xtShow('res'); save(); return; }
+  if (e.target.closest('[data-pp="xt"]')) setTimeout(xtSaved, 0);
+  if (e.target.closest('[data-ppm="xt"]')) setTimeout(xtSaved, 0);
+  const id = e.target.closest('button')?.id;
+  if (id === 'xc-x') { camStop(); return; }
+  if (id === 'xc-flip') { cam.facing = cam.facing === 'user' ? 'environment' : 'user'; $('xc-file').setAttribute('capture', cam.facing); camStart().catch(() => camFail('Không đổi được camera.')); return; }
+  if (id === 'xc-shot') { camShot(); return; }
+  if (id === 'xt-again') { xtShow('pick'); $('v-gieo-que').scrollIntoView({ block: 'start' }); return; }
+  if (id === 'xt-new') { S.ui.tile.xt = ''; syncSheet(); xtShow('pick'); save(); scrollTo(0, 0); return; }
+  if (id === 'xt-go') {
+    const feats = Object.fromEntries(XT_KEYS.map((k) => [k, $('xt-f-' + k).value]));
+    S.ui.q.xt = { person: xtPend.person, pid: ppMode('xt') === 'db' ? S.ui['xt-who'] : '', feats, auto: !!xtPend.auto, m: xtPend.m, date: todayStr(), done: true };
+    S.ui.tile.xt = ''; run('xt'); xtShow('res'); save(); show('xt-res'); return;
+  }
+  if (id === 'xt-save') {
+    const q = S.ui.q.xt, x = S.people.find((p) => p.id === q?.pid); if (!x) return;
+    x.tuong = { feats: q.feats, auto: q.auto, m: q.m, date: q.date }; save(); run('xt');
+    $('xt-save').textContent = 'Đã lưu vào danh bạ'; return;
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'xc-auto') { S.ui.xtAuto = e.target.checked; cam.ok = 0; save(); }
+  if (e.target.id === 'xt-file' || e.target.id === 'xc-file') {
+    const file = e.target.files?.[0]; e.target.value = '';
+    if (e.target.id === 'xc-file') camStop();
+    else if (!(xtPend = xtPerson())) return;
+    xtFromFile(file);
+  }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && cam.stream) camStop(); });
+
 // =================== điều hướng ===================
 const VIEWS = ['tong-quan', 'hom-nay', 'ho-so', 'nha', 'hop-tuoi', 'gieo-que', 'danh-ba'];
 function route() {
@@ -1230,7 +1618,7 @@ function route() {
   $('bar-t').textContent = document.querySelector(`#tabs a[href="#${v}"] .nl`)?.textContent || document.querySelector(`#tabs a[href="#${v}"]`).textContent.trim();
   scrollTo(0, 0);
 }
-const RENDER = { ov: renderOverview, day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, gq: renderGieoQue };
+const RENDER = { ov: renderOverview, day: renderDay, prof: renderProfile, nha: renderHouse, hop: renderHop, gq: renderGieoQue, xt: renderXemTuong };
 const FORM = { day: 'f-day', prof: 'f-prof', nha: 'f-nha', hop: 'f-hop', gq: 'f-gq' };
 S.ui.edit ||= {};
 const who = (x) => x.name ? x.name : `${x.gender === 'nam' ? 'Nam' : 'Nữ'} ${x.year}`;
@@ -1356,6 +1744,8 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-nall]')) { const today = todayStr(); const up = S.notes.filter((n) => n.repeat !== 'none' || n.date >= today); if (!up.length) { alert('Không có lịch sắp tới.'); return; } if (confirm(`Đưa ${up.length} lịch sắp tới sang Lịch iPhone?`)) toIphone(up.map((n) => n.repeat === 'none' ? n : { ...n, date: n.date < today ? today : n.date })); return; }
   const dp = e.target.closest('[data-dp]');
   if (dp) { S.ui.dp = dp.dataset.dp; if (dp.dataset.dp === 'pick') { $('d').hidden = false; try { $('d').showPicker(); } catch {} } dpSync(); save(); return; }
+  const clr = e.target.closest('[data-clr]');
+  if (clr) { const t = $(clr.dataset.clr); t.value = ''; t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); tclrSync(); return; }
   const cs = e.target.closest('[data-cs]');
   if (cs) { const sel = $(cs.dataset.cs); sel.value = cs.dataset.v; S.ui[sel.id] = sel.value; chipSel(sel); if (sel.id === 'h-rel') hopLabels(); sel.dispatchEvent(new Event('change', { bubbles: true })); save(); return; }
   const ppm = e.target.closest('[data-ppm]');
@@ -1394,7 +1784,7 @@ function renderDB() {
 }
 function dbOpen(x) { dbFill(x); $('f-db').hidden = false; $('db-ft').textContent = x ? `Sửa: ${x.name}` : 'Thêm người mới'; $('db-clear').hidden = !S.people.length; }
 function dbClose() { dbFill(null); if (S.people.length) $('f-db').hidden = true; }
-function dbFill(x) { dbEdit = x ? x.id : ''; $('db-name').value = x?.name || ''; $('db-g').value = x?.gender || 'nam'; $('db-y').value = x?.year || ''; const bd = x?.birth ? parse(x.birth) : null; $('db-d').value = bd ? String(bd.day) : ''; $('db-m').value = bd ? String(bd.month) : ''; $('db-t').value = x?.time || ''; $('db-save').textContent = x ? 'Lưu thay đổi' : 'Lưu'; }
+function dbFill(x) { dbEdit = x ? x.id : ''; $('db-name').value = x?.name || ''; $('db-g').value = x?.gender || 'nam'; $('db-y').value = x?.year || ''; const bd = x?.birth ? parse(x.birth) : null; $('db-d').value = bd ? String(bd.day) : ''; $('db-m').value = bd ? String(bd.month) : ''; $('db-t').value = x?.time || ''; $('db-save').textContent = x ? 'Lưu thay đổi' : 'Lưu';  tclrSync(); }
 $('f-db').addEventListener('submit', (e) => {
   e.preventDefault();
   const year = +$('db-y').value;
@@ -1455,6 +1845,8 @@ addEventListener('hashchange', route);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 route();
 for (const t of Object.keys(RENDER)) run(t);
+ttMode(S.ui.tt);
+  tclrSync();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
@@ -1830,6 +2222,8 @@ input[type=time],input[type=date]{min-height:44px;line-height:1.4}
 .dpc button{min-height:40px;border-radius:10px;font-size:14px;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;white-space:nowrap;padding:4px 2px}
 .dpc button[aria-pressed=true]{background:#1c2940;color:#fff;border-color:#1c2940}
 .dpv{display:flex;flex-direction:column;gap:2px;background:var(--goldsoft);border-radius:10px;padding:8px 12px}.dpv b{font-size:15px}.dpv span{font-size:13px;color:#1F5FA8;font-weight:700}
+.tclr{position:relative}.tclr input{padding-right:58px}
+.tclr .tx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;min-height:32px;padding:2px 10px;border-radius:8px;font-size:13px;font-weight:700;background:var(--goldsoft);color:#a3221a;border:1px solid var(--line);box-shadow:none}
 /* ===== Ghi công ===== */
 .credits{margin-top:10px}.credits summary{cursor:pointer;font-weight:600}.credits ul{margin:8px 0 0;padding-left:18px}.credits li{margin:4px 0}
 /* ===== Gieo quẻ ===== */
@@ -1852,6 +2246,51 @@ input[type=time],input[type=date]{min-height:44px;line-height:1.4}
 @media(max-width:420px){nav a{font-size:10px!important;letter-spacing:-.02em}}
 /* ===== Thanh dưới 7 mục trên điện thoại ===== */
 @media(max-width:760px){nav a{font-size:11px;gap:2px;padding:6px 0 4px;letter-spacing:-.01em}nav a svg{width:22px;height:22px}}
+
+/* ---- Thần học: chuyển Gieo quẻ / Xem tướng ---- */
+.vh{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.ttseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:10px 0 0}
+.ttseg button{min-height:42px;border-radius:10px;background:transparent;color:var(--mute);font-weight:700;font-size:15px;box-shadow:none;border:0;padding:6px}
+.ttseg button[aria-pressed=true]{background:#1c2940;color:#fff}
+.xtc{display:grid;gap:8px}.xtl{font-size:13px;font-weight:700;color:var(--mute)}
+.xtb{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 14px;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700;font-size:15.5px;text-align:left;cursor:pointer;box-shadow:none;position:relative}
+.xtb i{font-style:normal;font-size:24px;width:30px;text-align:center}.xtb small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}
+.xtb.main{background:linear-gradient(180deg,#2f9a6e,#1d7656 60%,#16634a);color:#fff;border:0}.xtb.main small{color:#e3f4ec}
+.xtb:focus-within{outline:2px solid var(--jade);outline-offset:2px}
+.xttip{background:var(--goldsoft);border-radius:12px;padding:9px 12px;margin:0;font-size:14px;line-height:1.5}
+#xt-saved:empty{display:none}#xt-saved button{width:100%}
+.xtimg{background:#11151c;border-radius:16px;overflow:hidden;margin:14px 0 6px;display:flex;justify-content:center}
+#xt-cv{display:block;max-width:100%;max-height:52vh;width:auto;height:auto}
+.xtst{font-size:14px;margin:6px 0 10px;line-height:1.45}
+.xtrows{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 12px}
+.xtrw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.xtrw:last-child{border-bottom:0}.xtrw b{font-weight:700;flex:0 0 auto}
+.xtrw select{max-width:62%;min-height:38px;border-radius:10px;font-size:14px;padding:4px 8px;text-overflow:ellipsis}
+.xtrw.e select{border:2px solid #a8741a;background:light-dark(#f8efdc,#3a2d14)}
+.xtgo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.xtgo button{min-height:50px;font-size:16px}
+#xt-go{background:linear-gradient(180deg,#2f9a6e,#1d7656 60%,#16634a);color:#fff}
+.xtbd{margin:0;padding:10px 14px 4px;font-size:14.5px;line-height:1.5}
+/* camera trong app */
+body.camon{overflow:hidden}
+.xtcam{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.xtcam[hidden]{display:none}
+.xch{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}
+.xch button{background:rgba(255,255,255,.14);color:#fff;min-height:38px;padding:6px 14px;font-size:15px;box-shadow:none;border:0}
+.xcv{position:relative;flex:1;min-height:0;overflow:hidden}
+.xcv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.xcv video.mir{transform:scaleX(-1)}
+.xco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xco ellipse{fill:none;stroke:#fff;stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+.xtcam.ready .xco ellipse{stroke:#6fe0a8;stroke-dasharray:none;stroke-width:3}
+.xchk{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:5px}
+.xchk span{align-self:flex-start;font-size:14px;font-weight:600;padding:5px 10px;border-radius:9px;background:rgba(20,20,20,.7)}
+.xchk .ok{background:rgba(29,118,86,.9)}.xchk .w{background:rgba(168,116,26,.95)}
+.xcerr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:20px}
+.xcerr p{font-size:16px;line-height:1.5;margin:0}
+.xcb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 16px 18px;gap:10px}
+.xca{font-size:14px;display:flex;align-items:center;gap:8px}.xca input{width:22px;height:22px}
+#xc-shot{width:74px;height:74px;min-height:0;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25);padding:0;box-shadow:none}
+#xc-shot.ready{background:#2f9a6e}
+#xc-err:not([hidden])~.xcb{display:none}
 </style>
 <script>if ("serviceWorker" in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").then((r) => r.update()).catch(() => {}); let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done) { done = true; location.reload(); } }); }</script>
 </body>
