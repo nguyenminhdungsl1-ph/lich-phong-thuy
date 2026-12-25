@@ -1,5 +1,5 @@
 // Ưu tiên lấy bản mới trên mạng; chỉ dùng bản lưu sẵn khi không có mạng. Đổi VERSION mỗi lần cập nhật.
-const VERSION = 'ptp-v42';
+const VERSION = 'ptp-v43';
 const FILES = ['./', './index.html', './core.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 // Bộ dò khuôn mặt (thư viện + mô hình, vài MB) lưu riêng, không xoá khi đổi phiên bản, để xem tướng không cần mạng.
 const ML = 'ptp-ml-1';
